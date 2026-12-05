@@ -1,0 +1,122 @@
+"""Üretilen videoyu Instagram'a Reels olarak yayınlar (Instagram API with Instagram Login).
+
+Akış: video herkese açık adreste hazır mı → paylaşım saatini bekle → konteyner oluştur → işlenmesini bekle → yayınla.
+Kullanım: python araclar/instagram.py --bilgi site/il01_adana.json --taban https://kullanici.github.io/hertelden-otomasyon/
+          [--kuru] [--hemen]
+"""
+import argparse, json, os, sys, time
+from datetime import datetime
+from zoneinfo import ZoneInfo
+import requests
+
+SURUM = os.environ.get('IG_API_VERSION', 'v25.0')
+API = f'https://graph.instagram.com/{SURUM}'
+TZ = ZoneInfo('Europe/Istanbul')
+KOK = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+
+
+def hata(r):
+    try:
+        e = r.json().get('error', {})
+        return f"HTTP {r.status_code}: {e.get('message')} (kod {e.get('code')}, alt kod {e.get('error_subcode')})"
+    except Exception:
+        return f'HTTP {r.status_code}: {r.text[:300]}'
+
+
+def adres_hazir_mi(url, sure=420):
+    bitis = time.time() + sure
+    while time.time() < bitis:
+        try:
+            r = requests.head(url, timeout=20, allow_redirects=True)
+            if r.status_code == 200:
+                print(f'Video yayında: {url}')
+                return
+        except requests.RequestException:
+            pass
+        time.sleep(15)
+    raise RuntimeError(f'Video adresi açılmadı: {url}')
+
+
+def saati_bekle(zaman, en_fazla=45 * 60):
+    hedef = datetime.strptime(zaman, '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
+    kalan = (hedef - datetime.now(TZ)).total_seconds()
+    if kalan > 0:
+        kalan = min(kalan, en_fazla)
+        print(f'Paylaşım saatine {int(kalan)} sn var, bekleniyor…')
+        time.sleep(kalan)
+
+
+def yayinla(video_url, aciklama, token, kim='me'):
+    r = requests.post(f'{API}/{kim}/media', data={'media_type': 'REELS', 'video_url': video_url, 'caption': aciklama,
+                                                    'share_to_feed': 'true', 'access_token': token}, timeout=60)
+    if r.status_code != 200:
+        raise RuntimeError('Konteyner oluşturulamadı: ' + hata(r))
+    kap = r.json()['id']
+    print(f'Konteyner: {kap}')
+    bitis = time.time() + 15 * 60
+    durum = ''
+    while time.time() < bitis:
+        time.sleep(20)
+        r = requests.get(f'{API}/{kap}', params={'fields': 'status_code,status', 'access_token': token}, timeout=30)
+        if r.status_code != 200:
+            print('Durum okunamadı: ' + hata(r))
+            continue
+        durum = r.json().get('status_code', '')
+        print(f'Durum: {durum}')
+        if durum == 'FINISHED':
+            break
+        if durum in ('ERROR', 'EXPIRED'):
+            raise RuntimeError(f"Instagram videoyu işleyemedi: {r.json().get('status')}")
+    if durum != 'FINISHED':
+        raise RuntimeError('Video 15 dakikada işlenmedi.')
+    r = requests.post(f'{API}/{kim}/media_publish', data={'creation_id': kap, 'access_token': token}, timeout=60)
+    if r.status_code != 200:
+        raise RuntimeError('Yayınlanamadı: ' + hata(r))
+    return r.json()['id']
+
+
+def yorum_yaz(medya, metin, token):
+    if not metin:
+        return
+    r = requests.post(f'{API}/{medya}/comments', data={'message': metin, 'access_token': token}, timeout=30)
+    print('İlk yorum yazıldı.' if r.status_code == 200 else 'İlk yorum yazılamadı (izin yoksa normal): ' + hata(r))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--bilgi', required=True)
+    ap.add_argument('--taban', required=True, help='GitHub Pages adresi')
+    ap.add_argument('--kayit', default=os.path.join(KOK, 'yayinlananlar.json'))
+    ap.add_argument('--kuru', action='store_true', help='Her şeyi yap ama Instagram’a gönderme')
+    ap.add_argument('--hemen', action='store_true', help='Paylaşım saatini bekleme')
+    a = ap.parse_args()
+    b = json.load(open(a.bilgi, encoding='utf-8'))
+    url = a.taban.rstrip('/') + '/' + b['video']
+    adres_hazir_mi(url)
+    token = os.environ.get('IG_TOKEN')
+    kim = None
+    if token:
+        r = requests.get(f'{API}/me', params={'fields': 'user_id,username', 'access_token': token}, timeout=30)
+        if r.status_code != 200:
+            sys.exit('Instagram anahtarı çalışmıyor: ' + hata(r))
+        kim = os.environ.get('IG_USER_ID') or r.json().get('user_id') or 'me'
+        print(f"Instagram hesabı: @{r.json().get('username')} (kimlik {kim})")
+    if a.kuru:
+        print('KURU ÇALIŞMA — Instagram’a gönderilmedi.\n--- Açıklama ---\n' + b['aciklama'])
+        return
+    if not token:
+        sys.exit('IG_TOKEN tanımlı değil (GitHub > Settings > Secrets).')
+    if not a.hemen:
+        saati_bekle(b['zaman'])
+    medya = yayinla(url, b['aciklama'], token, kim)
+    print(f'Yayınlandı! Medya kimliği: {medya}')
+    if os.environ.get('ILK_YORUM', '1') == '1':
+        yorum_yaz(medya, b.get('ilk_yorum', ''), token)
+    kayit = json.load(open(a.kayit, encoding='utf-8')) if os.path.exists(a.kayit) else {}
+    kayit[b['kimlik']] = {'medya': medya, 'yayin': datetime.now(TZ).strftime('%Y-%m-%d %H:%M')}
+    with open(a.kayit, 'w', encoding='utf-8') as f:
+        json.dump(kayit, f, ensure_ascii=False, indent=2)
+
+
+if __name__ == '__main__':
+    main()

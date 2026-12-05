@@ -1,0 +1,137 @@
+name: Yayınla
+
+# Her gün 11:47 ve 19:47'de (TSİ) çalışır, zamanı gelen bölümü 12:30 / 20:30'da Instagram'a Reels olarak koyar.
+# Elle çalıştırırken "kuru" işaretliyse her şeyi dener ama Instagram'a göndermez.
+on:
+  schedule:
+    - cron: '47 8 * * *'   # 11:47 TSİ
+    - cron: '47 16 * * *'  # 19:47 TSİ
+  workflow_dispatch:
+    inputs:
+      bolum:
+        description: 'Belirli bir bölüm dosyası (boş = sıradaki)'
+        required: false
+        default: ''
+      kuru:
+        description: 'Deneme: Instagram’a GÖNDERME'
+        type: boolean
+        default: true
+      hemen:
+        description: 'Paylaşım saatini bekleme, hemen paylaş'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: yayin
+  cancel-in-progress: false
+
+jobs:
+  hazirla:
+    if: vars.YAYIN_DURDUR != '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      bolum: ${{ steps.sira.outputs.bolum }}
+      kimlik: ${{ steps.sira.outputs.kimlik }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TTS_SES: ${{ vars.TTS_SES || 'Kore' }}
+      TTS_STIL: ${{ vars.TTS_STIL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Sıradaki bölüm
+        id: sira
+        env:
+          HERHANGI: ${{ inputs.kuru && '1' || '0' }}
+        run: python araclar/sira.py "${{ inputs.bolum }}"
+
+      - name: Kurulum
+        if: steps.sira.outputs.bolum != ''
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libfribidi0 > /dev/null
+          pip install -q -r requirements.txt
+
+      - name: Videoyu hazırla
+        if: steps.sira.outputs.bolum != ''
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python araclar/hazirla.py "${{ steps.sira.outputs.bolum }}" site
+
+      - uses: actions/upload-artifact@v4
+        if: steps.sira.outputs.bolum != ''
+        with:
+          name: bilgi
+          path: bilgi/
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.sira.outputs.bolum != ''
+        with:
+          path: site/
+
+  sayfa:
+    needs: hazirla
+    if: needs.hazirla.outputs.bolum != ''
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.dagit.outputs.page_url }}
+    outputs:
+      url: ${{ steps.dagit.outputs.page_url }}
+    steps:
+      - id: dagit
+        uses: actions/deploy-pages@v4
+
+  paylas:
+    needs: [hazirla, sayfa]
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install -q requests
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: bilgi
+          path: bilgi/
+
+      - name: Instagram'a gönder
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          ILK_YORUM: ${{ vars.ILK_YORUM || '1' }}
+        run: >
+          python araclar/instagram.py
+          --bilgi "bilgi/${{ needs.hazirla.outputs.kimlik }}.json"
+          --taban "${{ needs.sayfa.outputs.url }}"
+          ${{ inputs.kuru && '--kuru' || '' }}
+          ${{ inputs.hemen && '--hemen' || '' }}
+
+      - name: Kaydı güncelle
+        if: ${{ !inputs.kuru }}
+        run: |
+          git config user.name "hertelden-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add yayinlananlar.json
+          git commit -m "Yayınlandı: ${{ needs.hazirla.outputs.kimlik }} [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          gh release edit "onizleme-${{ needs.hazirla.outputs.kimlik }}" --prerelease=false \
+            --title "Yayınlandı · ${{ needs.hazirla.outputs.kimlik }}" || true

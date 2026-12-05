@@ -1,0 +1,23 @@
+name: Instagram anahtarını yenile
+
+# Instagram erişim anahtarı 60 gün geçerli; her pazartesi yenilenir.
+# GH_PAT sırrı tanımlıysa yeni anahtar IG_TOKEN sırrına otomatik yazılır.
+on:
+  schedule:
+    - cron: '13 5 * * 1'
+  workflow_dispatch:
+
+jobs:
+  yenile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q requests
+      - run: python araclar/token_yenile.py
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          GH_REPO: ${{ github.repository }}
