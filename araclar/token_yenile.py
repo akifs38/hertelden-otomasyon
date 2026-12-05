@@ -9,7 +9,11 @@ if not token:
 r = requests.get('https://graph.instagram.com/refresh_access_token',
                  params={'grant_type': 'ig_refresh_token', 'access_token': token}, timeout=30)
 if r.status_code != 200:
-    sys.exit(f'Yenilenemedi: HTTP {r.status_code} {r.text[:300]}')
+    # Unified Login (Business Integration System User) anahtarları bu uçla yenilenmez;
+    # süreleri uygulama panelindeki yapılandırmada yazar (çoğu zaman süresizdir).
+    print(f'Bu uçla yenilenmedi (HTTP {r.status_code}). Unified Login anahtarıysa yenileme gerekmeyebilir; '
+          f'panelde anahtarın süresine bak.')
+    sys.exit(0)
 j = r.json()
 yeni = j.get('access_token', '')
 if yeni:

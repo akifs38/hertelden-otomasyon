@@ -23,6 +23,36 @@ def hata(r):
         return f'HTTP {r.status_code}: {r.text[:300]}'
 
 
+def hesap_bul(token):
+    """Anahtar türünü anlar ve API adresini ona göre seçer:
+    - Instagram Login anahtarı  → graph.instagram.com
+    - Unified Login (Business Integration System User) anahtarı → graph.facebook.com (IG_USER_ID gerekir)"""
+    global API
+    ig_id = os.environ.get('IG_USER_ID', '').strip()
+    hostlar = [os.environ['IG_API_HOST']] if os.environ.get('IG_API_HOST') else ['graph.instagram.com', 'graph.facebook.com']
+    son = ''
+    for host in hostlar:
+        taban = f'https://{host}/{SURUM}'
+        if host == 'graph.instagram.com':
+            r = requests.get(f'{taban}/me', params={'fields': 'user_id,username', 'access_token': token}, timeout=30)
+            if r.status_code == 200:
+                API = taban
+                kim = ig_id or r.json().get('user_id') or 'me'
+                print(f"Instagram hesabı: @{r.json().get('username')} (kimlik {kim}, {host})")
+                return kim
+        else:
+            if not ig_id:
+                son = 'graph.facebook.com için IG_USER_ID değişkeni gerekli (panelde hesabın altında yazan sayı).'
+                continue
+            r = requests.get(f'{taban}/{ig_id}', params={'fields': 'username', 'access_token': token}, timeout=30)
+            if r.status_code == 200:
+                API = taban
+                print(f"Instagram hesabı: @{r.json().get('username')} (kimlik {ig_id}, {host})")
+                return ig_id
+        son = f'{host}: ' + hata(r)
+    sys.exit('Instagram anahtarı çalışmıyor. ' + son)
+
+
 def adres_hazir_mi(url, sure=420):
     bitis = time.time() + sure
     while time.time() < bitis:
@@ -94,13 +124,7 @@ def main():
     url = a.taban.rstrip('/') + '/' + b['video']
     adres_hazir_mi(url)
     token = os.environ.get('IG_TOKEN')
-    kim = None
-    if token:
-        r = requests.get(f'{API}/me', params={'fields': 'user_id,username', 'access_token': token}, timeout=30)
-        if r.status_code != 200:
-            sys.exit('Instagram anahtarı çalışmıyor: ' + hata(r))
-        kim = os.environ.get('IG_USER_ID') or r.json().get('user_id') or 'me'
-        print(f"Instagram hesabı: @{r.json().get('username')} (kimlik {kim})")
+    kim = hesap_bul(token) if token else None
     if a.kuru:
         print('KURU ÇALIŞMA — Instagram’a gönderilmedi.\n--- Açıklama ---\n' + b['aciklama'])
         return
