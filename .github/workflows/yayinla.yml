@@ -42,6 +42,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       TTS_SES: ${{ vars.TTS_SES || 'Kore' }}
       TTS_STIL: ${{ vars.TTS_STIL }}
+      TTS_HIZ: ${{ vars.TTS_HIZ || '1.0' }}
     steps:
       - uses: actions/checkout@v4
 

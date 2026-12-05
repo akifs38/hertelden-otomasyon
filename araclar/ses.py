@@ -23,9 +23,21 @@ def _flac_oku(yol):
 
 def _flac_yaz(yol, x):
     os.makedirs(os.path.dirname(yol), exist_ok=True)
+    # Gemini sesi 24 kHz / 16 bit geliyor; önbelleği o çözünürlükte tutmak depo boyutunu küçültür.
     p = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-',
-                        '-c:a', 'flac', yol], input=x.astype(np.float32).tobytes(), check=True)
+                        '-ar', '24000', '-sample_fmt', 's16', '-c:a', 'flac', yol],
+                       input=x.astype(np.float32).tobytes(), check=True)
     return p
+
+
+def _hizlandir(x, hiz):
+    """Perdeyi bozmadan konuşmayı hızlandırır/yavaşlatır (ör. 1.1 = %10 hızlı)."""
+    if abs(hiz - 1.0) < 1e-3:
+        return x
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-',
+                          '-af', f'atempo={hiz}', '-f', 'f32le', '-'],
+                         input=x.astype(np.float32).tobytes(), check=True, capture_output=True).stdout
+    return np.frombuffer(raw, dtype=np.float32).astype(float)
 
 
 def _yeniden_ornekle(x, sr):
@@ -99,15 +111,16 @@ def _gemini(metin, ses, stil, anahtar):
 
 def sentezle(metin, ses='Kore', stil='', sahte=False):
     """Bir satırı seslendirir; 44.1 kHz mono float dizi döndürür (baştaki/sondaki sessizlik kırpılmış)."""
+    hiz = float(os.environ.get('TTS_HIZ', '1.0') or 1.0)
     anahtar_ = _anahtar(metin, ses, stil)
     yol = os.path.join(ONBELLEK, f'{anahtar_}.flac')
-    if os.path.exists(yol) and not sahte:
-        return _flac_oku(yol)
     if sahte:
-        return _kirp(_sahte(metin))
+        return _hizlandir(_kirp(_sahte(metin)), hiz)
+    if os.path.exists(yol):
+        return _hizlandir(_flac_oku(yol), hiz)
     api = os.environ.get('GEMINI_API_KEY')
     if not api:
         raise RuntimeError('GEMINI_API_KEY tanımlı değil (GitHub > Settings > Secrets).')
     x = _kirp(_gemini(metin, ses, stil, api))
     _flac_yaz(yol, x)
-    return x
+    return _hizlandir(x, hiz)

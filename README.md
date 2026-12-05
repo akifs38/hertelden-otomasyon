@@ -61,6 +61,7 @@ Paylaşılan video, önizlemede gördüğün videonun aynısıdır. Bölüm dosy
 
 ## Ayarlar (Variables)
 - `TTS_SES`: Gemini sesi (Kore, Puck, Charon, Aoede…). Değişirse sesler baştan üretilir.
+- `TTS_HIZ`: Konuşma hızı. `1.0` normal, `1.1` %10 hızlı. API'yi tekrar çağırmaz, önizlemeyi yeniler.
 - `TTS_STIL`: Okuma tarzı talimatı, ör. `Enerjik ve samimi bir anlatıcı gibi oku:`
 - `YAYIN_DURDUR`: `1` ise hiçbir şey paylaşılmaz.
 - `ILK_YORUM`: `0` ise ilk yorum yazılmaz.

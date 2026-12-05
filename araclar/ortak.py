@@ -39,6 +39,9 @@ def surum(yol):
         h.update(open(p, 'rb').read())
     h.update(os.environ.get('TTS_SES', 'Kore').encode())
     h.update(os.environ.get('TTS_STIL', '').encode())
+    hiz = os.environ.get('TTS_HIZ', '') or '1.0'
+    if float(hiz) != 1.0:
+        h.update(f'hiz{float(hiz)}'.encode())
     return h.hexdigest()[:12]
 
 
