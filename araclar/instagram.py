@@ -9,7 +9,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 import requests
 
-SURUM = os.environ.get('IG_API_VERSION', 'v25.0')
+SURUM = os.environ.get('IG_API_VERSION', 'v27.0')
 API = f'https://graph.instagram.com/{SURUM}'
 TZ = ZoneInfo('Europe/Istanbul')
 KOK = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
@@ -26,11 +26,13 @@ def hata(r):
 def hesap_bul(token):
     """Anahtar türünü anlar ve API adresini ona göre seçer:
     - Instagram Login anahtarı  → graph.instagram.com
-    - Unified Login (Business Integration System User) anahtarı → graph.facebook.com (IG_USER_ID gerekir)"""
+    - Unified Login (Business Integration System User) anahtarı → graph.facebook.com
+      (hesap kimliği /me/assigned_instagram_accounts ile bulunur; IG_USER_ID verilirse o kullanılır)"""
     global API
     ig_id = os.environ.get('IG_USER_ID', '').strip()
-    hostlar = [os.environ['IG_API_HOST']] if os.environ.get('IG_API_HOST') else ['graph.instagram.com', 'graph.facebook.com']
-    son = ''
+    hesap = os.environ.get('IG_HESAP', 'hertelden.60snbilgi').lstrip('@').lower()
+    hostlar = [os.environ['IG_API_HOST']] if os.environ.get('IG_API_HOST') else ['graph.facebook.com', 'graph.instagram.com']
+    son = []
     for host in hostlar:
         taban = f'https://{host}/{SURUM}'
         if host == 'graph.instagram.com':
@@ -41,16 +43,27 @@ def hesap_bul(token):
                 print(f"Instagram hesabı: @{r.json().get('username')} (kimlik {kim}, {host})")
                 return kim
         else:
-            if not ig_id:
-                son = 'graph.facebook.com için IG_USER_ID değişkeni gerekli (panelde hesabın altında yazan sayı).'
-                continue
-            r = requests.get(f'{taban}/{ig_id}', params={'fields': 'username', 'access_token': token}, timeout=30)
-            if r.status_code == 200:
-                API = taban
-                print(f"Instagram hesabı: @{r.json().get('username')} (kimlik {ig_id}, {host})")
-                return ig_id
-        son = f'{host}: ' + hata(r)
-    sys.exit('Instagram anahtarı çalışmıyor. ' + son)
+            if ig_id:
+                r = requests.get(f'{taban}/{ig_id}', params={'fields': 'username', 'access_token': token}, timeout=30)
+                if r.status_code == 200:
+                    API = taban
+                    print(f"Instagram hesabı: @{r.json().get('username')} (kimlik {ig_id}, {host})")
+                    return ig_id
+            else:
+                r = requests.get(f'{taban}/me/assigned_instagram_accounts', params={'fields': 'id,username', 'access_token': token},
+                                 timeout=30)
+                if r.status_code == 200:
+                    hesaplar = r.json().get('data', [])
+                    if hesaplar:
+                        sec = next((h for h in hesaplar if str(h.get('username', '')).lower() == hesap), hesaplar[0])
+                        API = taban
+                        print(f"Instagram hesabı: @{sec.get('username')} (kimlik {sec['id']}, {host}; "
+                              f"anahtarda {len(hesaplar)} hesap var)")
+                        return sec['id']
+                    son.append(f'{host}: anahtara bağlı Instagram hesabı yok')
+                    continue
+        son.append(f'{host}: ' + hata(r))
+    sys.exit('Instagram anahtarı çalışmıyor. ' + ' | '.join(son))
 
 
 def adres_hazir_mi(url, sure=420):
