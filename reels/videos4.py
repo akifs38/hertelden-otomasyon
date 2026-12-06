@@ -7,7 +7,7 @@ def _a(tl, dur, t0=0.0, fade=0.3):
 
 
 # ------------------------------------------------------------ Ağrı
-def mountain_dyn(t_snow=None, t_ark=None, t_glow=None, cy=1250, peak=560):
+def mountain_dyn(t_snow=None, t_ark=None, t_glow=None, cy=1250, peak=560, t0=0.0):
     rng = random.Random(7)
     stars = [(rng.uniform(470, 640), rng.uniform(peak + 30, peak + 190), rng.uniform(0, 6.28)) for _ in range(14)]
     L = [(540, peak), (470, peak + 50), (230, peak + 320), (0, peak + 500)]
@@ -20,7 +20,7 @@ def mountain_dyn(t_snow=None, t_ark=None, t_glow=None, cy=1250, peak=560):
         return pts[-1][0]
 
     def fn(fr, tl, dur):
-        a = _a(tl, dur)
+        a = _a(tl, dur, t0)
         if a <= 0:
             return
         A_ = int(255 * a)
@@ -144,7 +144,7 @@ def crater_dyn(accent, t_strike, t_new, cy=930):
 
 
 # ------------------------------------------------------------ Amasya
-def tombs_dyn(accent, t_measure=None, t_river=0.0):
+def tombs_dyn(accent, t_measure=None, t_river=0.0, t0=0.0, oy=0):
     col = hexc(accent)
 
     def niche(d, x, y, w, h, A_):
@@ -154,10 +154,13 @@ def tombs_dyn(accent, t_measure=None, t_river=0.0):
         d.rectangle((x + w * 0.38, y + h * 0.55, x + w * 0.62, y + h), fill=(20, 16, 14, A_))
 
     def fn(fr, tl, dur):
-        a = _a(tl, dur)
+        a = _a(tl, dur, t0)
         if a <= 0:
             return
         A_ = int(255 * a)
+        hedef = fr
+        if oy:
+            fr = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(fr, 'RGBA')
         d.polygon([(0, 1160), (0, 610), (140, 560), (320, 540), (520, 510), (760, 540), (960, 575), (1080, 610), (1080, 1160)],
                   fill=(150, 132, 108, A_))
@@ -188,6 +191,8 @@ def tombs_dyn(accent, t_measure=None, t_river=0.0):
             d.line([(x - 14, yy), (x + 14, yy)], fill=(col[0], col[1], col[2], am), width=6)
             d.line([(x - 14, bot), (x + 14, bot)], fill=(col[0], col[1], col[2], am), width=6)
             atext(fr, (x + 16, (top + bot) / 2 - 50), f'{int(round(15 * p))} m', font(ANTON, 88), (col[0], col[1], col[2], am))
+        if oy:
+            comp(hedef, fr, 0, oy)
     return Dyn(fn)
 
 
