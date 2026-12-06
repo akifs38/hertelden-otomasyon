@@ -89,9 +89,11 @@ def saati_bekle(zaman, en_fazla=45 * 60):
         time.sleep(kalan)
 
 
-def yayinla(video_url, aciklama, token, kim='me'):
-    r = requests.post(f'{API}/{kim}/media', data={'media_type': 'REELS', 'video_url': video_url, 'caption': aciklama,
-                                                    'share_to_feed': 'true', 'access_token': token}, timeout=60)
+def yayinla(video_url, aciklama, token, kim='me', tur='REELS'):
+    veri = {'media_type': tur, 'video_url': video_url, 'access_token': token}
+    if tur == 'REELS':
+        veri.update({'caption': aciklama, 'share_to_feed': 'true'})
+    r = requests.post(f'{API}/{kim}/media', data=veri, timeout=60)
     if r.status_code != 200:
         raise RuntimeError('Konteyner oluşturulamadı: ' + hata(r))
     kap = r.json()['id']
@@ -132,6 +134,7 @@ def main():
     ap.add_argument('--kayit', default=os.path.join(KOK, 'yayinlananlar.json'))
     ap.add_argument('--kuru', action='store_true', help='Her şeyi yap ama Instagram’a gönderme')
     ap.add_argument('--hemen', action='store_true', help='Paylaşım saatini bekleme')
+    ap.add_argument('--sadece-hikaye', action='store_true', help='Reels paylaşma, sadece hikaye at')
     a = ap.parse_args()
     b = json.load(open(a.bilgi, encoding='utf-8'))
     url = a.taban.rstrip('/') + '/' + b['video']
@@ -143,16 +146,32 @@ def main():
         return
     if not token:
         sys.exit('IG_TOKEN tanımlı değil (GitHub > Settings > Secrets).')
-    if not a.hemen:
-        saati_bekle(b['zaman'])
-    medya = yayinla(url, b['aciklama'], token, kim)
-    print(f'Yayınlandı! Medya kimliği: {medya}')
-    if os.environ.get('ILK_YORUM', '1') == '1':
-        yorum_yaz(medya, b.get('ilk_yorum', ''), token)
     kayit = json.load(open(a.kayit, encoding='utf-8')) if os.path.exists(a.kayit) else {}
-    kayit[b['kimlik']] = {'medya': medya, 'yayin': datetime.now(TZ).strftime('%Y-%m-%d %H:%M')}
-    with open(a.kayit, 'w', encoding='utf-8') as f:
-        json.dump(kayit, f, ensure_ascii=False, indent=2)
+    simdi = lambda: datetime.now(TZ).strftime('%Y-%m-%d %H:%M')
+
+    def kaydet():
+        with open(a.kayit, 'w', encoding='utf-8') as f:
+            json.dump(kayit, f, ensure_ascii=False, indent=2)
+
+    if not a.sadece_hikaye:
+        if not a.hemen:
+            saati_bekle(b['zaman'])
+        medya = yayinla(url, b['aciklama'], token, kim)
+        print(f'Yayınlandı! Medya kimliği: {medya}')
+        kayit[b['kimlik']] = {'medya': medya, 'yayin': simdi()}
+        kaydet()
+        if os.environ.get('ILK_YORUM', '1') == '1':
+            yorum_yaz(medya, b.get('ilk_yorum', ''), token)
+    if a.sadece_hikaye or os.environ.get('HIKAYE', '1') == '1':
+        try:
+            hk = yayinla(url, '', token, kim, tur='STORIES')
+            print(f'Hikaye paylaşıldı: {hk}')
+            kayit.setdefault(b['kimlik'], {})['hikaye'] = {'medya': hk, 'yayin': simdi()}
+            kaydet()
+        except Exception as e:  # hikaye olmasa da Reels yayında kalır
+            print(f'Hikaye paylaşılamadı: {e}')
+            if a.sadece_hikaye:
+                raise
 
 
 if __name__ == '__main__':

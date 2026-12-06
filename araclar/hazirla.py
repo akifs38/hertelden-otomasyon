@@ -6,10 +6,11 @@ import os, shutil, subprocess, sys
 from ortak import bolum_bilgi, gh, release_surum, surum, KOK
 
 yol, site = sys.argv[1], sys.argv[2]
+yayinlanmis = len(sys.argv) > 3 and sys.argv[3] == 'hikaye'  # paylaşılmış videonun aynısı kullanılsın
 kimlik, zaman = bolum_bilgi(os.path.join(KOK, yol))
 os.makedirs(site, exist_ok=True)
 s = surum(yol)
-if release_surum(kimlik) == s and gh('release', 'download', f'onizleme-{kimlik}', '-D', site, '--clobber',
+if (yayinlanmis or release_surum(kimlik) == s) and gh('release', 'download', f'onizleme-{kimlik}', '-D', site, '--clobber',
                                      '-p', f'{kimlik}.mp4', '-p', f'{kimlik}.json', check=False).returncode == 0:
     print(f'Önizlemedeki video kullanılıyor ({s}).')
 else:

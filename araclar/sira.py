@@ -4,18 +4,32 @@ Kural: zamanı gelmiş (veya ERKEN_DAKIKA içinde gelecek) ve henüz yayınlanma
 HERHANGI=1 ise (deneme çalışması) zamanı beklemeden en yakın bölümü seçer.
 Kullanım: python araclar/sira.py [bolumler/belirli.py]
 """
-import os, sys
+import json, os, sys
 from datetime import datetime, timedelta
 from ortak import TZ, bekleyenler, bolum_bilgi, cikti_yaz, KOK
 
 ONCE = timedelta(minutes=int(os.environ.get('ERKEN_DAKIKA', '60')))
 
 
+def degisenler():
+    yol = os.environ.get('GITHUB_EVENT_PATH')
+    if not yol or not os.path.exists(yol):
+        return set()
+    olay = json.load(open(yol, encoding='utf-8'))
+    return {f for c in olay.get('commits', []) for f in c.get('added', []) + c.get('modified', [])}
+
+
 def main():
-    komut = os.path.join(KOK, 'komut', 'hemen.txt')
-    if os.environ.get('GITHUB_EVENT_NAME') == 'push' and os.path.exists(komut):
-        sys.argv[1:] = [open(komut, encoding='utf-8').read().strip().splitlines()[0]]
-        print(f'Hemen paylaş komutu: {sys.argv[1]}')
+    mod = 'reels'
+    if os.environ.get('GITHUB_EVENT_NAME') == 'push':
+        dg = degisenler()
+        ad = 'hikaye.txt' if 'komut/hikaye.txt' in dg else 'hemen.txt'
+        mod = 'hikaye' if ad == 'hikaye.txt' else 'reels'
+        komut = os.path.join(KOK, 'komut', ad)
+        if os.path.exists(komut):
+            sys.argv[1:] = [open(komut, encoding='utf-8').read().strip().splitlines()[0]]
+            print(f'Komut ({mod}): {sys.argv[1]}')
+    cikti_yaz('mod', mod)
     if len(sys.argv) > 1 and sys.argv[1].strip():
         yol = sys.argv[1].strip()
         k, z = bolum_bilgi(os.path.join(KOK, yol))
