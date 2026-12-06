@@ -12,6 +12,10 @@ ONCE = timedelta(minutes=int(os.environ.get('ERKEN_DAKIKA', '60')))
 
 
 def main():
+    komut = os.path.join(KOK, 'komut', 'hemen.txt')
+    if os.environ.get('GITHUB_EVENT_NAME') == 'push' and os.path.exists(komut):
+        sys.argv[1:] = [open(komut, encoding='utf-8').read().strip().splitlines()[0]]
+        print(f'Hemen paylaş komutu: {sys.argv[1]}')
     if len(sys.argv) > 1 and sys.argv[1].strip():
         yol = sys.argv[1].strip()
         k, z = bolum_bilgi(os.path.join(KOK, yol))

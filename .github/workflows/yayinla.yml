@@ -3,6 +3,9 @@ name: Yayınla
 # Her gün 11:47 ve 19:47'de (TSİ) çalışır, zamanı gelen bölümü 12:30 / 20:30'da Instagram'a Reels olarak koyar.
 # Elle çalıştırırken "kuru" işaretliyse her şeyi dener ama Instagram'a göndermez.
 on:
+  push:
+    branches: [main]
+    paths: ['komut/hemen.txt']   # bu dosyaya bölüm yolu yazılıp gönderilince hemen paylaşır
   schedule:
     - cron: '47 8 * * *'   # 11:47 TSİ
     - cron: '47 16 * * *'  # 19:47 TSİ
@@ -124,7 +127,7 @@ jobs:
           --bilgi "bilgi/${{ needs.hazirla.outputs.kimlik }}.json"
           --taban "${{ needs.sayfa.outputs.url }}"
           ${{ inputs.kuru && '--kuru' || '' }}
-          ${{ inputs.hemen && '--hemen' || '' }}
+          ${{ (inputs.hemen || github.event_name == 'push') && '--hemen' || '' }}
 
       - name: Kaydı güncelle
         if: ${{ !inputs.kuru }}
