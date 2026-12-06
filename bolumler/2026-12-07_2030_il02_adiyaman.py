@@ -2,7 +2,7 @@ from kit import *
 
 BOLUM = dict(
     kimlik='il02_adiyaman',
-    zaman='2026-12-08 20:30',
+    zaman='2026-12-07 20:30',
     baslik='02 Adıyaman: Nemrut’un dev heykelleri',
     satirlar=[
         'Plaka sıfır iki: Adıyaman! Bir dağın tepesinde iki bin yıllık dev heykeller var.',

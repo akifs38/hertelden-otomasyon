@@ -2,7 +2,7 @@ from kit import *
 
 BOLUM = dict(
     kimlik='il03_afyon',
-    zaman='2026-12-09 20:30',
+    zaman='2026-12-08 20:30',
     baslik='03 Afyonkarahisar: Büyük Taarruz',
     satirlar=[
         'Plaka sıfır üç: Afyonkarahisar! Kurtuluş Savaşı’nın kaderini değiştiren Büyük Taarruz burada başladı.',
