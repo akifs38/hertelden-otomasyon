@@ -153,6 +153,10 @@ def main():
         with open(a.kayit, 'w', encoding='utf-8') as f:
             json.dump(kayit, f, ensure_ascii=False, indent=2)
 
+    onceki = kayit.get(b['kimlik'], {})
+    yeniden = os.environ.get('YENIDEN') == '1'
+    if not a.sadece_hikaye and onceki.get('medya') and not yeniden:
+        sys.exit(f"DURDURULDU: {b['kimlik']} zaten Reels olarak paylaşılmış ({onceki.get('yayin')}). Tekrar paylaşılmaz.")
     if not a.sadece_hikaye:
         if not a.hemen:
             saati_bekle(b['zaman'])
@@ -162,7 +166,9 @@ def main():
         kaydet()
         if os.environ.get('ILK_YORUM', '1') == '1':
             yorum_yaz(medya, b.get('ilk_yorum', ''), token)
-    if a.sadece_hikaye or os.environ.get('HIKAYE', '1') == '1':
+    if (a.sadece_hikaye or os.environ.get('HIKAYE', '1') == '1') and onceki.get('hikaye') and not yeniden:
+        print(f"Hikaye zaten paylaşılmış ({onceki['hikaye'].get('yayin')}), tekrar atılmadı.")
+    elif a.sadece_hikaye or os.environ.get('HIKAYE', '1') == '1':
         try:
             hk = yayinla(url, '', token, kim, tur='STORIES')
             print(f'Hikaye paylaşıldı: {hk}')

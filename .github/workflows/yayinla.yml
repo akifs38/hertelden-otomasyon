@@ -5,7 +5,7 @@ name: Yayınla
 on:
   push:
     branches: [main]
-    paths: ['komut/hemen.txt', 'komut/hikaye.txt']   # hemen.txt: hemen Reels; hikaye.txt: sadece hikaye
+    paths: ['komut/komut.txt']   # içerik: "reels bolumler/x.py" ya da "hikaye bolumler/x.py"
   schedule:
     - cron: '47 8 * * *'   # 11:47 TSİ
     - cron: '47 16 * * *'  # 19:47 TSİ
@@ -117,6 +117,11 @@ jobs:
         with:
           name: bilgi
           path: bilgi/
+
+      - name: En güncel yayın kaydını al
+        run: |
+          git fetch -q origin main
+          git checkout origin/main -- yayinlananlar.json
 
       - name: Instagram'a gönder
         env:
