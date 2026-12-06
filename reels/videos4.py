@@ -358,3 +358,12 @@ def anitkabir_dyn(cy=1080):
             pts.append((sx + rr * math.cos(ang), sy + rr * math.sin(ang)))
         d.polygon(pts, fill=(255, 255, 255, A_))
     return Dyn(fn)
+
+
+# ------------------------------------------------------------ kanca (açılış) kalıbı
+def kanca_scene(dur, gorsel, satirlar, ac, kod, ad, t_plaka, metin_y=490, plaka_y=1420, boyut=116):
+    """Her bölümün açılışı: 0. saniyede soru/şok yazısı + en güçlü görsel, plaka sesle birlikte sonradan.
+    gorsel: 0. saniyede görünen bir çizim (t0 negatif verilmeli), ör. mountain_dyn(..., t0=-0.3)."""
+    return Scene(dur, [gorsel,
+                       A(satirlar, metin_y, -0.2, boyut, ac, sfx='whoosh'),
+                       El(plate(kod, ad, 480), 540, plaka_y, t_plaka, 'pop', sfx='pop')])

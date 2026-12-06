@@ -66,6 +66,13 @@ Paylaşılan video, önizlemede gördüğün videonun aynısıdır. Bölüm dosy
 - `YAYIN_DURDUR`: `1` ise hiçbir şey paylaşılmaz.
 - `ILK_YORUM`: `0` ise ilk yorum yazılmaz.
 
+## Bölüm yazım kuralları (kanca)
+İzleyici ilk 2–3 saniyede karar veriyor. Her yeni bölüm `sablon/ornek_bolum.py`'deki kurallara uyar:
+- 1. cümle **soru ya da şok bilgiyle** başlar, plaka sonra söylenir ("Nuh’un Gemisi bu dağda mı? Plaka sıfır dört: Ağrı!").
+- **0. saniyede** büyük kanca yazısı + en güçlü görsel ekranda; plaka sesle birlikte küçük çıkar (`kanca_scene`).
+- Kancanın cevabı videoda verilir. En fazla 6 sahne, hedef **30–35 sn**.
+- Ses: Puck, hız 1.12.
+
 ## Klasörler
 - `bolumler/`: Yayın sırasındaki bölümler. Dosya adı: `YYYY-AA-GG_SSDD_kimlik.py`.
 - `sablon/ornek_bolum.py`: Yeni bölüm şablonu.
