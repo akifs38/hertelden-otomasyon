@@ -1,14 +1,13 @@
 name: Yayınla
 
-# Her gün 11:47 ve 19:47'de (TSİ) çalışır, zamanı gelen bölümü 12:30 / 20:30'da Instagram'a Reels olarak koyar.
+# Her gün 17:17'de (TSİ) çalışır, zamanı gelen bölümü 18:00'de Instagram'a Reels (+ hikaye) olarak koyar.
 # Elle çalıştırırken "kuru" işaretliyse her şeyi dener ama Instagram'a göndermez.
 on:
   push:
     branches: [main]
     paths: ['komut/komut.txt']   # içerik: "reels bolumler/x.py" ya da "hikaye bolumler/x.py"
   schedule:
-    - cron: '47 8 * * *'   # 11:47 TSİ
-    - cron: '47 16 * * *'  # 19:47 TSİ
+    - cron: '17 14 * * *'  # 17:17 TSİ → 18:00 paylaşımı
   workflow_dispatch:
     inputs:
       bolum:

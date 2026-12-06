@@ -15,7 +15,7 @@ from kit import *
 
 BOLUM = dict(
     kimlik='ornek_kapadokya',
-    zaman='2030-01-01 12:30',
+    zaman='2030-01-01 18:00',
     baslik='Kapadokya’nın peribacaları',
     ses='Puck',
     hiz=1.12,

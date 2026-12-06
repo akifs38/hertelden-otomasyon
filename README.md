@@ -55,7 +55,7 @@ Günlükte `Instagram hesabı: @hertelden.60snbilgi` ve `Video yayında: …` sa
 | **Acil durdur** | Settings → Variables → `YAYIN_DURDUR` = `1` (devam için sil). |
 | **Hemen paylaş** | Actions → Yayınla → Run workflow → *kuru* kapalı, *hemen* açık. |
 
-**Saatler:** Akış her gün 11:47 ve 19:47'de başlar, videoyu tam **12:30** ve **20:30**'da paylaşır. GitHub zamanlayıcısı yoğunlukta birkaç dakika gecikebilir.
+**Saatler:** Akış her gün 17:17'de başlar, videoyu tam **18:00**'de paylaşır (Reels + hikaye). GitHub zamanlayıcısı yoğunlukta birkaç dakika gecikebilir.
 
 Paylaşılan video, önizlemede gördüğün videonun aynısıdır. Bölüm dosyası sonradan değiştiyse video yeniden üretilir.
 
