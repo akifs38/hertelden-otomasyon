@@ -45,6 +45,8 @@ def uret(yol, cikti, sahte=False):
     mod = bolum_yukle(yol)
     b = mod.BOLUM
     satirlar = b['satirlar']
+    if b.get('hiz'):
+        os.environ['TTS_HIZ'] = str(b['hiz'])  # bölüme özel konuşma hızı
     sesler = [ses.sentezle(s, b.get('ses', os.environ.get('TTS_SES', 'Kore')), b.get('stil', os.environ.get('TTS_STIL', '')), sahte)
               for s in satirlar]
     konusma = [len(x) / ses.SR for x in sesler]

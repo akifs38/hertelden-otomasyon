@@ -5,6 +5,7 @@ BOLUM = dict(
     zaman='2026-12-06 20:30',
     baslik='04 Ağrı: Türkiye’nin çatısı',
     ses='Puck',
+    hiz=1.12,
     satirlar=[
         'Plaka sıfır dört: Ağrı! Türkiye’nin çatısı burada.',
         'Ağrı Dağı tam beş bin yüz otuz yedi metre. Türkiye’nin en yüksek dağı ve sönmüş bir yanardağ.',

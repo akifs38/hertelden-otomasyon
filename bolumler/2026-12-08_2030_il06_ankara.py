@@ -5,6 +5,7 @@ BOLUM = dict(
     zaman='2026-12-08 20:30',
     baslik='06 Ankara: Denizi olmayan şehrin adı “çapa”',
     ses='Puck',
+    hiz=1.12,
     satirlar=[
         'Plaka sıfır altı: Ankara! Başkent olduğunda nüfusu sadece yirmi bin civarındaydı.',
         'On üç Ekim bin dokuz yüz yirmi üçte Meclis kararıyla Türkiye’nin başkenti oldu.',

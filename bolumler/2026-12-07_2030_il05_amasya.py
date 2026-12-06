@@ -5,6 +5,7 @@ BOLUM = dict(
     zaman='2026-12-07 20:30',
     baslik='05 Amasya: Kayalara oyulmuş kral mezarları',
     ses='Zephyr',
+    hiz=1.12,
     satirlar=[
         'Plaka sıfır beş: Amasya! Kralların mezarları burada kayalara oyulmuş.',
         'Harşena Dağı’nın yamaçlarında Pontus krallarına ait yirmi bir kaya mezarı var. En büyüğü on beş metre yüksekliğinde.',
