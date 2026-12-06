@@ -1,1 +1,1 @@
-bolumler/2026-12-07_2030_il01_adana.py
+bolumler/2026-12-07_2030_il02_adiyaman.py
