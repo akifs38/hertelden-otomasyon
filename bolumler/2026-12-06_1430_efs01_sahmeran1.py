@@ -1,3 +1,4 @@
+# Anadolu Efsaneleri — Şahmeran (4 bölüm), 1. bölüm
 from kit import *
 
 BOLUM = dict(
