@@ -3,7 +3,7 @@ from kit import *
 
 BOLUM = dict(
     kimlik='efs01_sahmeran1',
-    zaman='2026-12-06 14:30',
+    zaman='2026-12-07 12:30',
     baslik='Şahmeran 1. bölüm: Kuyunun dibinde',
     ses='Puck',
     hiz=1.12,

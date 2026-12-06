@@ -38,6 +38,9 @@ def main():
         hepsi = bekleyenler()
         if os.environ.get('HERHANGI') != '1':
             hepsi = [b for b in hepsi if b[0] <= simdi + ONCE]
+            # Önce bu kuşağın bölümü (son 2 saat içinde/önümüzdeki saat); gecikmiş eski bölüm ancak başka yoksa
+            guncel = [b for b in hepsi if b[0] >= simdi - timedelta(hours=2)]
+            hepsi = guncel or hepsi
         if not hepsi:
             cikti_yaz('bolum', '')
             print('Şu an yayınlanacak bölüm yok.')
