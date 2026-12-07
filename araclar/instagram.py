@@ -181,4 +181,12 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except SystemExit as e:
+        if isinstance(e.code, str):
+            print(f'::error title=Instagram::{e.code}')  # GitHub arayüzünde görünsün
+        raise
+    except Exception as e:
+        print(f'::error title=Instagram::{type(e).__name__}: {e}'.replace('\n', ' '))
+        raise

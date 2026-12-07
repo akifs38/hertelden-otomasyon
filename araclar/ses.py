@@ -106,7 +106,7 @@ def _gemini(metin, ses, stil, anahtar):
                 break
             print(f'{model}: HTTP {r.status_code}, {bekle} sn sonra tekrar…')
             time.sleep(bekle)
-    print(f'::error title=Seslendirme::{son_hata}')  # GitHub arayüzünde görünür
+    print(f'::error title=Seslendirme::' + str(son_hata).replace(chr(10), ' ')[:600])  # GitHub arayüzünde görünür
     raise RuntimeError(f'Seslendirme başarısız: {son_hata}')
 
 
