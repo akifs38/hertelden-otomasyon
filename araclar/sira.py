@@ -11,7 +11,7 @@ from ortak import TZ, bekleyenler, bolum_bilgi, cikti_yaz, KOK
 ONCE = timedelta(minutes=int(os.environ.get('ERKEN_DAKIKA', '60')))
 
 
-EYLEMLER = ('reels', 'hikaye')
+EYLEMLER = ('reels', 'hikaye', 'otomatik')
 
 
 def main():
@@ -20,15 +20,23 @@ def main():
         # komut/komut.txt içeriği: "<reels|hikaye> <bolum_yolu> [not]". Anlaşılmazsa hiçbir şey yapılmaz.
         komut = os.path.join(KOK, 'komut', 'komut.txt')
         parca = open(komut, encoding='utf-8').read().split() if os.path.exists(komut) else []
-        if len(parca) < 2 or parca[0] not in EYLEMLER or not os.path.exists(os.path.join(KOK, parca[1])):
+        if parca and parca[0] == 'otomatik':
+            # Planlı görevden gelen tetik: zamanı gelen bölümü seç, paylaşım saatini bekle
+            cikti_yaz('mod', 'reels')
+            cikti_yaz('bekle', '1')
+            parca = []
+            mod = 'otomatik'
+        elif len(parca) < 2 or parca[0] not in EYLEMLER or not os.path.exists(os.path.join(KOK, parca[1])):
             cikti_yaz('mod', '')
             cikti_yaz('bolum', '')
             print(f'Komut anlaşılmadı, hiçbir şey yapılmadı: {parca}')
             return
-        mod = parca[0]
-        sys.argv[1:] = [parca[1]]
-        print(f'Komut: {mod} {parca[1]}')
-    cikti_yaz('mod', mod)
+        else:
+            mod = parca[0]
+            sys.argv[1:] = [parca[1]]
+            print(f'Komut: {mod} {parca[1]}')
+    if mod != 'otomatik':
+        cikti_yaz('mod', mod)
     if len(sys.argv) > 1 and sys.argv[1].strip():
         yol = sys.argv[1].strip()
         k, z = bolum_bilgi(os.path.join(KOK, yol))

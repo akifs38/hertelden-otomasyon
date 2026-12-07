@@ -80,7 +80,7 @@ def adres_hazir_mi(url, sure=420):
     raise RuntimeError(f'Video adresi açılmadı: {url}')
 
 
-def saati_bekle(zaman, en_fazla=45 * 60):
+def saati_bekle(zaman, en_fazla=60 * 60):
     hedef = datetime.strptime(zaman, '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
     kalan = (hedef - datetime.now(TZ)).total_seconds()
     if kalan > 0:
@@ -156,7 +156,8 @@ def main():
     onceki = kayit.get(b['kimlik'], {})
     yeniden = os.environ.get('YENIDEN') == '1'
     if not a.sadece_hikaye and onceki.get('medya') and not yeniden:
-        sys.exit(f"DURDURULDU: {b['kimlik']} zaten Reels olarak paylaşılmış ({onceki.get('yayin')}). Tekrar paylaşılmaz.")
+        print(f"DURDURULDU: {b['kimlik']} zaten Reels olarak paylaşılmış ({onceki.get('yayin')}). Tekrar paylaşılmaz.")
+        return
     if not a.sadece_hikaye:
         if not a.hemen:
             saati_bekle(b['zaman'])

@@ -2,7 +2,7 @@ from kit import *
 
 BOLUM = dict(
     kimlik='il08_artvin',
-    zaman='2026-12-10 18:00',
+    zaman='2026-12-11 18:00',
     baslik='08 Artvin: Yedi kez taşınan ilçe',
     ses='Puck',
     hiz=1.12,

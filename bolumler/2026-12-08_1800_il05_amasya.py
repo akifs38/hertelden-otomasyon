@@ -2,7 +2,7 @@ from kit import *
 
 BOLUM = dict(
     kimlik='il05_amasya',
-    zaman='2026-12-07 18:00',
+    zaman='2026-12-08 18:00',
     baslik='05 Amasya: Kayalara oyulmuş kral mezarları',
     ses='Zephyr',
     hiz=1.12,

@@ -2,7 +2,7 @@ from kit import *
 
 BOLUM = dict(
     kimlik='il06_ankara',
-    zaman='2026-12-08 18:00',
+    zaman='2026-12-09 18:00',
     baslik='06 Ankara: Denizi olmayan şehrin adı “çapa”',
     ses='Puck',
     hiz=1.12,

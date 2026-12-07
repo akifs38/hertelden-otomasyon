@@ -5,7 +5,7 @@ name: Yayınla
 on:
   push:
     branches: [main]
-    paths: ['komut/komut.txt']   # içerik: "reels bolumler/x.py" ya da "hikaye bolumler/x.py"
+    paths: ['komut/komut.txt']   # içerik: "reels bolumler/x.py", "hikaye bolumler/x.py" ya da "otomatik" (planlı görev)
   schedule:
     - cron: '47 8 * * *'   # 11:47 TSİ → 12:30 paylaşımı (efsaneler)
     - cron: '17 14 * * *'  # 17:17 TSİ → 18:00 paylaşımı (iller)
@@ -42,6 +42,7 @@ jobs:
       bolum: ${{ steps.sira.outputs.bolum }}
       kimlik: ${{ steps.sira.outputs.kimlik }}
       mod: ${{ steps.sira.outputs.mod }}
+      bekle: ${{ steps.sira.outputs.bekle }}
     env:
       GH_TOKEN: ${{ github.token }}
       TTS_SES: ${{ vars.TTS_SES || 'Kore' }}
@@ -134,7 +135,7 @@ jobs:
           --bilgi "bilgi/${{ needs.hazirla.outputs.kimlik }}.json"
           --taban "${{ needs.sayfa.outputs.url }}"
           ${{ inputs.kuru && '--kuru' || '' }}
-          ${{ (inputs.hemen || github.event_name == 'push') && '--hemen' || '' }}
+          ${{ (inputs.hemen || (github.event_name == 'push' && needs.hazirla.outputs.bekle != '1')) && '--hemen' || '' }}
           ${{ needs.hazirla.outputs.mod == 'hikaye' && '--sadece-hikaye' || '' }}
 
       - name: Kaydı güncelle
