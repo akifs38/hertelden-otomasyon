@@ -3,7 +3,7 @@
 Bir bölüm dosyası `from kit import *` ile başlar, BOLUM sözlüğünü ve kur(T) fonksiyonunu tanımlar.
 T (Zaman) her satırın seslendirme süresini bilir; görselleri sesteki kelimeye göre zamanlamak için T.kel() kullanılır.
 """
-from videos4 import *  # noqa: F401,F403  (engine, çizimler, plaka, seri kapanışı)
+from videos5 import *  # noqa: F401,F403  (engine, çizimler, plaka, seri kapanışı)
 from hikaye import *  # noqa: F401,F403  (Anadolu Efsaneleri)
 
 FPS_ = 30
