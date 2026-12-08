@@ -5,6 +5,7 @@ T (Zaman) her satırın seslendirme süresini bilir; görselleri sesteki kelimey
 """
 from videos5 import *  # noqa: F401,F403  (engine, çizimler, plaka, seri kapanışı)
 from hikaye import *  # noqa: F401,F403  (Anadolu Efsaneleri)
+from hikaye2 import *  # noqa: F401,F403  (Anadolu Efsaneleri: Kız Kulesi)
 
 FPS_ = 30
 
