@@ -1,0 +1,62 @@
+[
+ {
+  "ses": "Puck",
+  "tur": "stilsiz",
+  "sure": 6.37
+ },
+ {
+  "ses": "Puck",
+  "tur": "stilli",
+  "sure": 7.19
+ },
+ {
+  "ses": "Charon",
+  "tur": "stilsiz",
+  "sure": 6.28
+ },
+ {
+  "ses": "Charon",
+  "tur": "stilli",
+  "sure": 7.46
+ },
+ {
+  "ses": "Sadaltager",
+  "tur": "stilsiz",
+  "sure": 6.84
+ },
+ {
+  "ses": "Sadaltager",
+  "tur": "stilli",
+  "sure": 8.47
+ },
+ {
+  "ses": "Iapetus",
+  "tur": "stilsiz",
+  "sure": 7.0
+ },
+ {
+  "ses": "Iapetus",
+  "tur": "stilli",
+  "sure": 7.66
+ },
+ {
+  "ses": "Orus",
+  "tur": "stilsiz",
+  "sure": 6.58
+ },
+ {
+  "ses": "Orus",
+  "tur": "stilli",
+  "sure": 7.68
+ },
+ {
+  "ses": "Zephyr",
+  "tur": "stilsiz",
+  "sure": 6.77
+ },
+ {
+  "ses": "Zephyr",
+  "tur": "stilli",
+  "sure": 7.58
+ }
+]
