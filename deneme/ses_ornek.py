@@ -17,9 +17,9 @@ for s in SESLER:
         except Exception as e:
             rapor.append({'ses': s, 'tur': etiket, 'hata': str(e)[:200]})
             continue
-        yol = os.path.join(out, f'{s}_{etiket}.mp3')
+        yol = os.path.join(out, f'{s}_{etiket}{os.environ.get("ORNEK_EK", "")}.mp3')
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'f32le', '-ar', str(ses.SR), '-ac', '1', '-i', '-',
                         '-c:a', 'libmp3lame', '-q:a', '3', yol], input=x.astype(np.float32).tobytes(), check=True)
         rapor.append({'ses': s, 'tur': etiket, 'sure': round(len(x) / ses.SR, 2)})
         print(rapor[-1])
-json.dump(rapor, open(os.path.join(out, 'rapor.json'), 'w'), ensure_ascii=False, indent=1)
+json.dump(rapor, open(os.path.join(out, f'rapor{os.environ.get("ORNEK_EK", "")}.json'), 'w'), ensure_ascii=False, indent=1)
