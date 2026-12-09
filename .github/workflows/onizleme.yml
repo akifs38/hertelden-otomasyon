@@ -6,6 +6,8 @@ on:
   push:
     branches: [main]
     paths: ['bolumler/**', 'reels/**']
+  schedule:
+    - cron: '5 9 * * *'   # 12:05 TSİ: Gemini kotası (11:00'de sıfırlanır) açılınca eksik önizlemeleri tamamla
   workflow_dispatch:
     inputs:
       bolum:
@@ -54,8 +56,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           for f in ${{ steps.liste.outputs.dosyalar }}; do
-            python araclar/uret.py "$f" --cikti cikti
+            python araclar/uret.py "$f" --cikti cikti \
+              || echo "::warning title=Önizleme::$f üretilemedi (ses kotası dolu olabilir; 12:05'te tekrar denenir)"
           done
+          ls cikti/*.mp4 > /dev/null 2>&1 || { echo "::error title=Önizleme::Hiçbir bölüm üretilemedi"; exit 1; }
 
       - name: Ses önbelleğini depoya kaydet
         if: always() && steps.liste.outputs.dosyalar != ''

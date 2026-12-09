@@ -8,6 +8,9 @@ from ortak import gh, surum, bolum_bilgi, KOK
 cikti, dosyalar = sys.argv[1], sys.argv[2:]
 for yol in dosyalar:
     kimlik, _ = bolum_bilgi(os.path.join(KOK, yol))
+    if not os.path.exists(os.path.join(cikti, f'{kimlik}.mp4')):
+        print(f'{kimlik}: video üretilemedi, önizleme atlandı')
+        continue
     b = json.load(open(os.path.join(cikti, f'{kimlik}.json'), encoding='utf-8'))
     etiket = f'onizleme-{kimlik}'
     notlar = (f"**Paylaşım:** {b['zaman']} (TSİ)  \n**Süre:** {b['sure']} sn  \n**Bölüm dosyası:** `{yol}`\n\n"

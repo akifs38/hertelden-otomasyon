@@ -99,11 +99,10 @@ Fotoğraflar `Foto('File:…')` ile istenir. Video üretilirken GitHub Actions i
 "📷 Görseller: …" satırı olarak eklenir (CC BY/BY-SA şartı). İndirilemeyen fotoğrafın yerine il haritası konur
 ve önizleme notunda uyarı çıkar.
 
-Aday bulmak için Commons aramasında kısa, yer adı içeren sorgular kullan ("Ayvalık", "Kaz Dağları", "Cunda"):
-`https://commons.wikimedia.org/w/index.php?search=<sorgu>&title=Special:MediaSearch&type=image`.
-Dosya sayfasında lisans (CC0, PD, CC BY, CC BY-SA olmalı) ve boyut (kısa kenar ≥ 1200 px) kontrol edilir.
-İnternete açık bir bilgisayarda `python araclar/gorsel.py ara klasor "sorgu1" "sorgu2"` 12'şer adaylık temas sayfası çıkarır.
-Dikey (portre) fotoğraflar tam ekranda en iyi görünür.
+Aday bulmak için: `gorsel_istek/istek.txt` dosyasına 1. satıra etiket (ör. `il10_balikesir`), sonraki satırlara kısa
+sorgular ("Ayvalık", "Kaz Dağları", "Cunda") yazıp push et. **Görsel ara** iş akışı her sorgu için 12 adaylık bir temas
+sayfasını `adaylar-<etiket>` Release'ine koyar (`adaylar.json` içinde tam dosya adları, boyut ve lisans).
+Kısa ve yer adı içeren sorgular daha iyi sonuç verir. Dikey (portre) fotoğraflar tam ekranda en iyi görünür.
 
 Önizleme Release'inde videoyla birlikte `<kimlik>_kareler.jpg` (her 2 sn'den bir kare) de bulunur; kontrol için ona bakılır.
 
@@ -121,10 +120,12 @@ Her sahne geçişindeki otomatik "whoosh" kaldırıldı.
 - `araclar/`: Seslendirme, üretim, fotoğraf (`gorsel.py`), sıra, Instagram ve anahtar yenileme.
 - `veri/turkiye.json`: 81 ilin sınırları (Natural Earth, kamu malı; `araclar/harita_veri.py` ile üretildi).
 - `onbellek/ses/`: Üretilmiş sesler. Aynı cümle için API ikinci kez çağrılmaz. Fotoğraflar depoya kaydedilmez.
+- `gorsel_istek/istek.txt`: Fotoğraf adayı arama isteği (bkz. "Fotoğraf seçimi").
 - `yayinlananlar.json`: Paylaşılan bölümlerin kaydı.
 
 **Gemini ses kotası:** Ücretsiz kotada günlük istek sınırı düşük; kota Türkiye saatiyle 11:00'de sıfırlanır.
-Kota dolunca (`HTTP 429`) önizleme üretilemez; yayın saatinde video yeniden üretilmeye çalışılır.
+Kota dolunca (`HTTP 429`) önizleme o bölümü atlar, diğerlerine devam eder; "Önizleme" iş akışı her gün 12:05'te
+eksik önizlemeleri kendiliğinden tamamlar.
 
 ## Bilgisayarda deneme
 ```bash

@@ -1,0 +1,27 @@
+name: Görsel ara
+
+# gorsel_istek/istek.txt değişince Wikimedia Commons'ta fotoğraf adaylarını arar ve
+# "adaylar-<etiket>" Release'ine temas sayfaları olarak koyar (bkz. araclar/gorsel_istek.py).
+on:
+  push:
+    branches: [main]
+    paths: ['gorsel_istek/istek.txt']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - run: python araclar/gorsel_istek.py
