@@ -1,0 +1,44 @@
+name: Deneme v2
+
+# Yalnızca v2-deneme dalında çalışır: fotoğraf adayı arama, ses örnekleri ve deneme videosu.
+# Çıktılar aynı dala deneme_cikti/ altına kaydedilir. main'e taşınmaz.
+on:
+  push:
+    branches: [v2-deneme]
+    paths: ['deneme/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deneme
+  cancel-in-progress: false
+
+jobs:
+  calistir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Kurulum
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libfribidi0 > /dev/null
+          pip install -q -r requirements.txt
+      - name: Çalıştır
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: bash deneme/calistir.sh
+      - name: Çıktıları dala kaydet
+        if: always()
+        run: |
+          git config user.name "hertelden-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f deneme_cikti onbellek || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Deneme çıktıları [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin v2-deneme && git push -q origin HEAD:v2-deneme && break; sleep 5; done
