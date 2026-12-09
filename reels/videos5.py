@@ -1,4 +1,4 @@
-"""Plaka Plaka Türkiye: 07 Antalya, 08 Artvin çizimleri."""
+"""Plaka Plaka Türkiye: 07 Antalya, 08 Artvin, 09 Aydın çizimleri."""
 from videos4 import *
 
 
@@ -418,4 +418,220 @@ def hamsi_bread_dyn(cx=540, cy=900, r=230, t0=0.0):
         for k, (fx, fy, ang) in enumerate(fish):
             if u > 0.25 + k * 0.08:
                 hamsi(d, cx + fx * s, cy + fy * s * 0.9, ang, s, int(A_ * clamp((u - 0.25 - k * 0.08) / 0.2)))
+    return Dyn(fn)
+
+
+# ------------------------------------------------------------ Aydın
+def _menderes_yol(top, bot, gen=900, n=320, aci=1.9, dalga=2.2):
+    """Sinüsle üretilen menderes eğrisi: akış yönü açısı sin ile salınır, kıvrımlar geri döner."""
+    x = y = 0.0
+    pts = [(0.0, 0.0)]
+    for k in range(n):
+        th = aci * math.sin(2 * math.pi * dalga * k / n)
+        x += math.sin(th)
+        y += math.cos(th)
+        pts.append((x, y))
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    sy = (bot - top) / (max(ys) - min(ys))
+    sx = min(sy, gen / max(1e-6, max(xs) - min(xs)))
+    mx = (max(xs) + min(xs)) / 2
+    return [(540 + (px - mx) * sx, top + (py - min(ys)) * sy) for px, py in pts]
+
+
+def menderes_dyn(accent, t_draw=None, draw_dur=1.8, top=700, bot=1320, t0=0.0):
+    """Büyük Menderes: tarlalar arasında kıvrıla kıvrıla akan nehir. t_draw: nehir baştan sona çizilir.
+    Çizim top-60 ile bot+50 arasında."""
+    col = hexc(accent)
+    yol = _menderes_yol(top + 20, bot - 20)
+    rng = random.Random(9)
+    tarla = [(rng.uniform(0, W), rng.uniform(top - 30, bot + 10), rng.uniform(90, 200), rng.uniform(40, 80),
+              rng.choice([(92, 140, 64), (120, 160, 70), (150, 170, 80), (80, 120, 60), (176, 164, 90)])) for _ in range(34)]
+    agac = [(rng.uniform(30, 1050), rng.uniform(top, bot)) for _ in range(26)]
+
+    def fn(fr, tl, dur):
+        a = _g(tl, dur, t0)
+        if a <= 0:
+            return
+        A_ = int(255 * a)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        d.rounded_rectangle((-40, top - 60, W + 40, bot + 50), radius=60, fill=(70, 108, 52, A_))
+        for (x, y, w, h, c) in tarla:
+            d.rectangle((x - w / 2, y - h / 2, x + w / 2, y + h / 2), fill=c + (A_,))
+        for (x, y) in agac:
+            d.ellipse((x - 13, y - 13, x + 13, y + 13), fill=(44, 84, 40, A_))
+        p = 1.0 if t_draw is None else (eo3(clamp((tl - t_draw) / draw_dur)) if tl > t_draw else 0.0)
+        m = int(len(yol) * p)
+        if m >= 2:
+            seg = yol[:m]
+            d.line(seg, fill=(28, 66, 104, A_), width=46, joint='curve')
+            d.line(seg, fill=(64, 140, 200, A_), width=32, joint='curve')
+            d.line([(x + 4, y - 4) for x, y in seg], fill=(170, 214, 244, int(A_ * 0.8)), width=6, joint='curve')
+            if p < 1.0:
+                hx, hy = seg[-1]
+                r = 18 + 4 * math.sin(tl * 10)
+                d.ellipse((hx - r, hy - r, hx + r, hy + r), fill=(col[0], col[1], col[2], A_))
+    return Dyn(fn)
+
+
+def tutulma_dyn(cx=540, cy=1000, R=160, t_cover=1.0, t0=0.0, cover_dur=1.4):
+    """Güneş tutulması: Ay diski sağdan kayıp Güneş'i örter, taç (korona) parlar."""
+    def fn(fr, tl, dur):
+        a = _g(tl, dur, t0)
+        if a <= 0:
+            return
+        A_ = int(255 * a)
+        p = eo3(clamp((tl - t_cover) / cover_dur)) if tl > t_cover else 0.0
+        gl = blob('#FFD27A', int(R * 3.4), 0.9)
+        comp(fr, with_alpha(gl, a * (0.55 + 0.35 * p)), cx - gl.width / 2, cy - gl.height / 2)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        for k in range(18):
+            ang = k * math.pi * 2 / 18 + tl * 0.3
+            r1, r2 = R * 1.1, R * (1.32 + 0.08 * math.sin(tl * 4 + k))
+            d.line([(cx + r1 * math.cos(ang), cy + r1 * math.sin(ang)), (cx + r2 * math.cos(ang), cy + r2 * math.sin(ang))],
+                   fill=(255, 214, 110, int(A_ * (1 - 0.5 * p))), width=8)
+        d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=(255, 204, 72, A_))
+        d.ellipse((cx - R * 0.8, cy - R * 0.8, cx + R * 0.8, cy + R * 0.8), fill=(255, 226, 120, A_))
+        if p > 0.85:
+            k = (p - 0.85) / 0.15
+            d.ellipse((cx - R * 1.04, cy - R * 1.04, cx + R * 1.04, cy + R * 1.04), outline=(255, 250, 230, int(A_ * k)), width=10)
+        mx = cx + R * 2.4 * (1 - p)
+        d.ellipse((mx - R, cy - R, mx + R, cy + R), fill=(16, 14, 28, A_), outline=(70, 66, 96, A_), width=4)
+    return Dyn(fn)
+
+
+def tetrapylon_dyn(accent, cy=1100, t0=0.0, s=1.0):
+    """Afrodisias Tetrapylonu'nu andıran anıtsal kapı: dört sütun, ortada kemerli kırık alınlık.
+    cy: zemin çizgisi. Çizim cy-740*s ile cy+40*s arasında (s: ölçek)."""
+    col = hexc(accent)
+    rng = random.Random(21)
+    blok = [(rng.uniform(60, 1020), rng.uniform(4, 34), rng.uniform(20, 46)) for _ in range(9)]
+    X = lambda x: 540 + (x - 540) * s
+    Y = lambda y: cy + y * s
+
+    def R(x0, y0, x1, y1):
+        return (X(x0), Y(y0), X(x1), Y(y1))
+
+    def fn(fr, tl, dur):
+        a = _g(tl, dur, t0)
+        if a <= 0:
+            return
+        A_ = int(255 * a)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        mermer, golge, koyu = (232, 224, 210, A_), (196, 186, 170, A_), (120, 108, 96, A_)
+        w = lambda v: max(2, int(v * s))
+        d.rectangle((0, cy, W, Y(40)), fill=(110, 96, 70, A_))
+        for (x, y, r) in blok:
+            d.rectangle(R(x - r, y - r * 0.5, x + r, y + r * 0.5), fill=golge)
+        d.rectangle(R(130, -30, 950, 0), fill=golge)
+        d.rectangle(R(150, -52, 930, -30), fill=mermer)
+        for x in (250, 430, 650, 830):
+            d.rectangle(R(x, -440, x + 34, -52), fill=(176, 166, 150, A_))
+        for i, x in enumerate((190, 370, 660, 840)):
+            d.rectangle(R(x, -440, x + 54, -52), fill=mermer)
+            if i in (0, 3):
+                for k in range(10):
+                    yy = -430 + k * 38
+                    d.line([(X(x + 2), Y(yy + 24)), (X(x + 52), Y(yy))], fill=golge, width=w(5))
+            else:
+                for k in range(3):
+                    d.line([(X(x + 12 + k * 15), Y(-430)), (X(x + 12 + k * 15), Y(-60))], fill=golge, width=w(4))
+            d.rectangle(R(x - 12, -466, x + 66, -440), fill=mermer)
+            d.rectangle(R(x - 6, -62, x + 60, -52), fill=golge)
+        d.rectangle(R(168, -506, 446, -466), fill=mermer)
+        d.rectangle(R(634, -506, 912, -466), fill=mermer)
+        d.polygon([(X(150), Y(-506)), (X(930), Y(-506)), (X(540), Y(-690))], fill=mermer)
+        d.polygon([(X(200), Y(-520)), (X(880), Y(-520)), (X(540), Y(-672))], fill=golge)
+        d.pieslice(R(420, -640, 660, -400), 180, 360, fill=koyu)
+        d.rectangle(R(420, -520, 660, -466), fill=koyu)
+        d.arc(R(410, -650, 670, -390), 180, 360, fill=mermer, width=w(26))
+        for k, (sx, sy) in enumerate([(250, -560), (830, -580), (540, -730)]):
+            tw = 0.5 + 0.5 * math.sin(tl * 5 + k * 2)
+            r = (6 + 8 * tw) * s
+            px, py = X(sx), Y(sy)
+            d.line([(px - r * 2, py), (px + r * 2, py)], fill=(col[0], col[1], col[2], int(A_ * tw)), width=3)
+            d.line([(px, py - r * 2), (px, py + r * 2)], fill=(col[0], col[1], col[2], int(A_ * tw)), width=3)
+    return Dyn(fn)
+
+
+def _incir_govde(cx, cy, r):
+    """İncir silueti: yuvarlak alt, daralan boyun."""
+    pts = []
+    for k in range(48):
+        t = 2 * math.pi * k / 48
+        x, y = math.sin(t), -math.cos(t)
+        w = 1.0 if y > -0.2 else 1.0 - 0.62 * ((-0.2 - y) / 0.8) ** 0.9
+        yy = y * (1.0 if y > 0 else 1.32)
+        pts.append((cx + x * r * w, cy + yy * r))
+    return pts
+
+
+def incir_dyn(cx=540, cy=720, r=140, t0=0.0, t_cut=None):
+    """Bir bütün mor incir; t_cut'ta yanında ikiye bölünmüş incir (pembe içi, çekirdekler) belirir.
+    Çizim cy-1.6r ile cy+r arasında; yatayda cx-2.3r ile cx+2.3r arası."""
+    rng = random.Random(5)
+    cekirdek = [(rng.uniform(-0.6, 0.6), rng.uniform(-0.75, 0.55)) for _ in range(46)]
+
+    def fig(d, x, y, R, A_, kesik=False):
+        d.polygon(_incir_govde(x + 8, y + 12, R), fill=(0, 0, 0, int(A_ * 0.3)))
+        if kesik:
+            d.polygon(_incir_govde(x, y, R), fill=(128, 70, 110, A_))
+            d.polygon(_incir_govde(x, y + R * 0.03, R * 0.9), fill=(240, 214, 176, A_))
+            d.polygon(_incir_govde(x, y + R * 0.08, R * 0.68), fill=(214, 70, 96, A_))
+            for (u, v) in cekirdek:
+                if u * u + (v / 1.1) ** 2 < 0.42:
+                    px, py = x + u * R * 0.95, y + R * 0.1 + v * R * 0.9
+                    d.ellipse((px - 4, py - 3, px + 4, py + 3), fill=(250, 220, 150, A_))
+        else:
+            d.polygon(_incir_govde(x, y, R), fill=(96, 46, 96, A_))
+            d.polygon(_incir_govde(x - R * 0.12, y + R * 0.05, R * 0.72), fill=(118, 60, 118, A_))
+            d.ellipse((x - R * 0.55, y - R * 0.45, x - R * 0.2, y - R * 0.05), fill=(255, 255, 255, int(A_ * 0.25)))
+        d.line([(x, y - R * 1.3), (x + R * 0.12, y - R * 1.55)], fill=(110, 90, 40, A_), width=max(4, int(R * 0.08)))
+
+    def fn(fr, tl, dur):
+        u = tl - t0
+        if u <= 0:
+            return
+        A_ = int(255 * clamp(u / 0.25) * out_alpha(tl, dur))
+        d = ImageDraw.Draw(fr, 'RGBA')
+        # yaprak
+        pts = []
+        for k in range(60):
+            t = 2 * math.pi * k / 60
+            rr = r * 1.2 * (0.62 + 0.38 * abs(math.cos(2.5 * t)))
+            pts.append((cx + rr * math.sin(t), cy - r * 0.35 - rr * math.cos(t) * 0.8))
+        d.polygon(pts, fill=(60, 120, 56, int(A_ * 0.85)))
+        for k in range(5):
+            t = -math.pi / 2 + k * math.pi / 4
+            d.line([(cx, cy - r * 0.35), (cx + r * 1.1 * math.cos(t), cy - r * 0.35 + r * 0.9 * math.sin(t))],
+                   fill=(90, 160, 80, int(A_ * 0.7)), width=4)
+        s = 0.75 + 0.25 * eback(min(1.0, u / 0.45))
+        kes = t_cut is not None and tl > t_cut
+        fig(d, cx - (r * 1.15 if kes else 0), cy, r * s, A_)
+        if kes:
+            v = tl - t_cut
+            sk = 0.7 + 0.3 * eback(min(1.0, v / 0.4))
+            fig(d, cx + r * 1.15, cy, r * sk, int(A_ * clamp(v / 0.25)), kesik=True)
+    return Dyn(fn)
+
+
+def halka_dyn(color, pct, cx=540, cy=1110, R=150, w=36, t0=0.3, dolum=1.4):
+    """Yüzde halkası; t0 anında belirir ve dolar (ring_dyn'in sonradan beliren hâli)."""
+    col = hexc(color)
+    cache = {}
+
+    def fn(fr, tl, dur):
+        a = clamp((tl - t0) / 0.3) * out_alpha(tl, dur)
+        if a <= 0:
+            return
+        d = ImageDraw.Draw(fr, 'RGBA')
+        d.ellipse((cx - R, cy - R, cx + R, cy + R), outline=(255, 255, 255, int(50 * a)), width=w)
+        p = eo3((tl - t0) / dolum)
+        if p > 0:
+            d.arc((cx - R, cy - R, cx + R, cy + R), -90, -90 + 360 * pct / 100 * p, fill=(col[0], col[1], col[2], int(255 * a)),
+                  width=w)
+        t = f'%{int(round(pct * p))}'
+        if t not in cache:
+            cache[t] = text_img(t, ANTON, int(R * 0.6), color=color)
+        im = cache[t]
+        comp(fr, with_alpha(im, a), cx - im.width / 2, cy - im.height / 2)
     return Dyn(fn)
