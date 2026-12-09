@@ -91,7 +91,7 @@ Buffer 2,7 milyon ve Socialinsider 9,8 milyon Reels verisi, içerik üreticisi k
 3. Beş bilgi: numaralı başlık, sayı kartı ve 2–4 görsel (fotoğraf / konum iğnesi). Ortada bir yeniden kanca cümlesi var, en güçlü bilgi sonda.
 4. Kapanış: arkadaşına gönder çağrısı ve yarınki ilin haritası.
 
-**Ses:** Charon, hız 1.08, stil `Read like a curious, energetic documentary narrator:`. Uzun duraklar otomatik kısaltılır.
+**Ses:** Puck, stil talimatı yok, hız 1.08 (eskiden 1.12). Uzun duraklar otomatik kısaltılır.
 **Müzik:** Sakin, davulsuz bir yatak. Efekt yalnızca plaka damgasında ve sayı kartında.
 
 ### Fotoğraf seçimi (Wikimedia Commons)

@@ -59,7 +59,7 @@ jobs:
             python araclar/uret.py "$f" --cikti cikti \
               || echo "::warning title=Önizleme::$f üretilemedi (ses kotası dolu olabilir; 12:05'te tekrar denenir)"
           done
-          ls cikti/*.mp4 > /dev/null 2>&1 || { echo "::error title=Önizleme::Hiçbir bölüm üretilemedi"; exit 1; }
+          ls cikti/*.mp4 > /dev/null 2>&1 || echo "::warning title=Önizleme::Bu sefer hiçbir bölüm üretilemedi; 12:05'te tekrar denenecek"
 
       - name: Ses önbelleğini depoya kaydet
         if: always() && steps.liste.outputs.dosyalar != ''
