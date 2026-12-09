@@ -349,8 +349,7 @@ def midi(n):
 def sfx_events(video):
     ev, t0 = [], 0.0
     for i, sc in enumerate(video.scenes):
-        if i:
-            ev.append((t0 - 0.12, 'whoosh'))
+        # Not: eskiden her sahne geçişine otomatik "whoosh" eklenirdi; ucuz durduğu için kaldırıldı.
         for it in sc.items:
             if it.sfx:
                 ev.append((t0 + it.t0, it.sfx))

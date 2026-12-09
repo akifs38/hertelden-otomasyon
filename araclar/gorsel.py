@@ -58,7 +58,7 @@ def lisans_uygun(b):
     return bool(IZINLI.search(b['lisans'])) and not YASAK.search(b['lisans'])
 
 
-def indir(baslik):
+def indir(baslik, sadece_onbellek=False):
     """Commons dosyasını indirir ve önbelleğe koyar. (jpg yolu, bilgi sözlüğü) döner."""
     if not baslik.startswith('File:'):
         baslik = 'File:' + baslik
@@ -66,6 +66,8 @@ def indir(baslik):
     jpg, js = os.path.join(ONBELLEK, k + '.jpg'), os.path.join(ONBELLEK, k + '.json')
     if os.path.exists(jpg) and os.path.exists(js):
         return jpg, json.load(open(js, encoding='utf-8'))
+    if sadece_onbellek:
+        raise RuntimeError(f'Önbellekte yok (çevrimdışı): {baslik}')
     d = _get({'action': 'query', 'titles': baslik, 'prop': 'imageinfo',
               'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': 3840})
     sayfa = d['query']['pages'][0]
@@ -114,10 +116,11 @@ def kunye(bilgiler):
     """Instagram açıklaması için kısa görsel künyesi."""
     gorulen, parcalar = set(), []
     for b in bilgiler:
-        if b['baslik'] in gorulen:
+        yazar = re.sub(r'\s*\((talk|Uploads|discuss|contribs)\)', '', b['yazar'], flags=re.I).replace('_', ' ').strip()[:40]
+        anahtar = (yazar, b['lisans'])
+        if anahtar in gorulen:
             continue
-        gorulen.add(b['baslik'])
-        yazar = re.sub(r'\s*\(talk\)|\s*\(.*?\)$', '', b['yazar']).strip()[:40]
+        gorulen.add(anahtar)
         parcalar.append(f"{yazar} ({b['lisans']})")
     return '📷 Görseller: Wikimedia Commons — ' + '; '.join(parcalar) if parcalar else ''
 

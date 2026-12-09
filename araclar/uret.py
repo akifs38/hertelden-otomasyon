@@ -59,14 +59,14 @@ def uret_belgesel(yol, b, cikti, sahte=False):
     yollar, bilgiler, cevrimdisi = {}, [], False
     for v in b['vuruslar']:
         for g in v.gorsel:
-            if isinstance(g, belgesel.Foto) and g.dosya not in yollar and not cevrimdisi:
+            if isinstance(g, belgesel.Foto) and g.dosya not in yollar:
                 try:
-                    jpg, bilgi = gorsel.indir(g.dosya)
+                    jpg, bilgi = gorsel.indir(g.dosya, sadece_onbellek=bool(cevrimdisi))
                     yollar[g.dosya] = jpg
                     bilgiler.append(bilgi)
                 except Exception as e:  # indirilemeyen fotoğraf yerine il haritası kullanılır
                     print(f'::warning title=Görsel::{g.dosya}: {str(e)[:200]}')
-                    cevrimdisi = 'yanıt vermedi' in str(e) and not os.environ.get('GITHUB_ACTIONS')
+                    cevrimdisi = cevrimdisi or ('yanıt vermedi' in str(e) and not os.environ.get('GITHUB_ACTIONS'))
     video = belgesel.Belgesel(b, sesler, yollar)
     gecici = os.path.join(KOK, '.gecici', b['kimlik'])
     if os.path.isdir(gecici):

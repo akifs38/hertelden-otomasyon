@@ -11,8 +11,9 @@ ALEV = 'File:Chimera Fire 00279 nevit.jpg'
 ASPENDOS1 = 'File:Aspendos Theatre, Turkey.jpg'
 ASPENDOS2 = 'File:Aspendos Theatre, Turkey (86552).jpg'
 ASPENDOS3 = 'File:Aspendos Theatre, Turkey (39045).jpg'
-SERA1 = 'File:SERA1.jpg'
-SERA2 = 'File:SERA2.jpg'
+SERA_HAVA = 'File:Kumluca.JPG'
+DOMATES = 'File:Domates serası.JPG'
+AVOKADO = 'File:Avocado On Tree.jpg'
 IKONA = 'File:Icône de Saint-Nicolas, galerie Tretiakov.- Moscou,.jpg'
 NOEL_HEYKEL = 'File:Demre Modern Nikolaus Monument.jpg'
 KILISE = 'File:St. Nicholas Church, Demre 5895.jpg'
@@ -25,7 +26,7 @@ BOLUM = dict(
     baslik='07 Antalya: Noel Baba aslında Antalyalı mı?',
     bicim='belgesel',
     ses='Charon',
-    hiz=1.05,
+    hiz=1.08,
     stil='Read like a curious, energetic documentary narrator:',
     plaka='07',
     il='Antalya',
@@ -60,19 +61,22 @@ BOLUM = dict(
               sayi=Sayi(1850, 'yaşında', kel='bin sekiz', onek='~')),
         Vurus('Dört. Türkiye’deki seraların yüzde kırk biri Antalya’da. Avokadonun da yarısından fazlası buradan çıkıyor.',
               baslik='Seraların başkenti',
-              gorsel=[Foto(SERA1, odak=(0.5, 0.5)), Foto(SERA2, odak=(0.5, 0.5), kel='Avokadonun')],
+              gorsel=[Foto(SERA_HAVA, odak=(0.5, 0.62), zoom=(1.05, 1.2)), Foto(DOMATES, odak=(0.5, 0.5), kel='Antalya’da'),
+                      Foto(AVOKADO, odak=(0.42, 0.55), zoom=(1.0, 1.12), kel='Avokadonun')],
               sayi=Sayi(41, 'Türkiye’deki seraların', kel='yüzde', onek='%')),
         Vurus('Ve beş. Noel Baba’ya ilham veren Aziz Nikolaos, rivayete göre Patara’da doğdu, Demre’de piskoposluk yaptı. '
               'Bin seksen yedide denizciler kalıntılarını İtalya’ya, Bari’ye götürdü.',
               baslik='Noel Baba’nın şehri',
               gorsel=[Foto(IKONA, odak=(0.5, 0.3), zoom=(1.0, 1.12)),
-                      Konum('Demre', 36.2453, 29.9853, kel='Demre'),
-                      Foto(MYRA, odak=(0.5, 0.45), kel='piskoposluk'),
-                      Foto(KILISE, odak=(0.55, 0.5), kel='Bin seksen'),
-                      Foto(KILISE_IC, odak=(0.5, 0.55), kel='Bari')],
+                      Konum('Patara', 36.2633, 29.3150, kel='Patara’da'),
+                      Konum('Demre', 36.2453, 29.9853, kel='Demre’de'),
+                      Foto(MYRA, odak=(0.5, 0.45), kel='Bin seksen'),
+                      Foto(KILISE, odak=(0.55, 0.5), kel='denizciler'),
+                      Foto(KILISE_IC, odak=(0.5, 0.55), kel='Bari’ye')],
               sayi=Sayi(yazi='1087', etiket='Kalıntıları Bari’ye götürüldü', kel='Bin seksen')),
         Vurus('Antalyalı bir arkadaşına gönder, bakalım biliyor mu? Yarın plaka sıfır sekiz: Artvin.',
-              kapanis=True),
+              kapanis=True,
+              gorsel=[Foto(FALEZ, odak=(0.5, 0.5), zoom=(1.0, 1.1))]),
     ],
     aciklama='''Noel Baba aslında Antalyalı mı? 🎅 Plaka 07: Antalya!
 

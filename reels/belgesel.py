@@ -50,8 +50,10 @@ class Vurus:
     kanca: açılış yazısı (satır listesi, *vurgulu*). baslik: bilgi başlığı (ör. 'DENİZE DÖKÜLEN ŞELALE').
     harita=True: Türkiye haritasından ile uçuş + plaka. kapanis=True: yarınki il haritası."""
 
-    def __init__(self, metin, gorsel=(), baslik=None, kanca=None, sayi=None, harita=False, kapanis=False, altyazi=None):
+    def __init__(self, metin, gorsel=(), baslik=None, kanca=None, sayi=None, harita=False, kapanis=False, altyazi=None,
+                 kanca_y=960):
         self.metin, self.gorsel, self.baslik, self.kanca, self.sayi = metin, list(gorsel), baslik, kanca, sayi
+        self.kanca_y = kanca_y
         self.harita, self.kapanis = harita, kapanis
         self.altyazi = (not kanca and not harita) if altyazi is None else altyazi
 
@@ -130,6 +132,31 @@ def kelime_zamanlari(metin, x, sr=SR):
             t += d
         bas_i, bas_t = ki + 1, b
     return out
+
+
+def sessizlik_kisalt(x, en_fazla=0.30, sr=SR):
+    """Cümle içindeki 0,30 sn'den uzun durakları 0,30 sn'ye indirir (tempo; ses hızlandırılmadan)."""
+    if len(x) < sr:
+        return x
+    win = int(0.02 * sr)
+    env = np.sqrt(np.convolve(x ** 2, np.ones(win) / win, 'same'))
+    sessiz = env < env.max() * 0.04
+    parca, i, n, son = [], 0, len(x), 0
+    lim = int(en_fazla * sr)
+    while i < n:
+        if sessiz[i]:
+            j = i
+            while j < n and sessiz[j]:
+                j += 1
+            if j - i > lim and i > 0 and j < n:
+                yarim = lim // 2
+                parca.append(x[son:i + yarim])
+                son = j - yarim
+            i = j
+        else:
+            i += 1
+    parca.append(x[son:])
+    return np.concatenate(parca)
 
 
 # ================================================================== harita
@@ -502,7 +529,7 @@ class Belgesel:
         self.sonraki = b.get('sonraki')
         n = int(self.kod)
         self.tamam = {f'{i:02d}' for i in range(1, n)}
-        self.sesler = sesler
+        self.sesler = [sessizlik_kisalt(x) for x in sesler]
         self.yollar = yollar
         self._zaman()
 
@@ -514,7 +541,7 @@ class Belgesel:
             konusma = len(x) / SR
             son = 0.22 if i == 0 else 0.30
             if v.kapanis:
-                son += 1.4
+                son += 1.0
             d = round((bas + konusma + son) * FPS) / FPS
             self.d.append(d)
             self.bas.append(bas)
@@ -548,7 +575,16 @@ class Belgesel:
                 out += self._parcala(it, a, (d - t1) / len(v.gorsel))
             return out
         if v.kapanis:
-            return [HaritaKapanis(self.kod, self.sonraki[0] if self.sonraki else None, self.ac, 0.0, d, self.tamam)]
+            sonraki = self.sonraki[0] if self.sonraki else None
+            if not v.gorsel:
+                return [HaritaKapanis(self.kod, sonraki, self.ac, 0.0, d, self.tamam)]
+            # önce fotoğraf(lar), "yarın" denince yarınki ilin haritası
+            t1 = self.an(i, 'yarın', -0.12) or d * 0.55
+            out = []
+            for k, it in enumerate(v.gorsel):
+                a = t1 * k / len(v.gorsel)
+                out += self._parcala(it, a, t1 / len(v.gorsel))
+            return out + [HaritaKapanis(self.kod, sonraki, self.ac, t1, d - t1, self.tamam)]
         g = v.gorsel or []
         if not g:
             return [KonumCekim(Konum(self.ad, *self._merkez()), self.kod, self.ac, 0.0, d, self.tamam)]
@@ -606,7 +642,7 @@ class Belgesel:
             if tl >= x.t0 - 1e-6:
                 c = x
         fr = c.ciz(tl - c.t0).convert('RGBA')
-        if not (v.harita or v.kapanis or isinstance(c, KonumCekim)):
+        if isinstance(c, FotoCekim):
             fr.alpha_composite(_skrim())
         else:
             fr.alpha_composite(_skrim_hafif())
@@ -638,7 +674,7 @@ class Belgesel:
         if abs(s - 1) > 0.003:
             im = im.resize((int(im.width * s), int(im.height * s)), Image.BICUBIC)
         out = clamp((self.d[0] - tl) / 0.12)
-        comp(fr, with_alpha(im, out), W / 2 - im.width / 2, 640 - im.height / 2)
+        comp(fr, with_alpha(im, out), W / 2 - im.width / 2, v.kanca_y - im.height / 2)
 
     def _t_plaka(self, i):
         t = self.an(i, self.ad.split()[0], -0.12)
@@ -700,7 +736,9 @@ class Belgesel:
             metin = f'{s.onek}{metin}{s.sonek}'
         im = _sayi_img(metin, s.etiket, self.ac)
         k = 0.7 + 0.3 * eback(clamp(u / 0.35), 1.5)
-        out = clamp((self.d[i] - tl) / 0.15)
+        out = min(clamp((self.d[i] - tl) / 0.15), clamp((2.8 - u) / 0.25))
+        if out <= 0:
+            return
         if abs(k - 1) > 0.003:
             im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.BICUBIC)
         comp(fr, with_alpha(im, clamp(u / 0.15) * out), W / 2 - im.width / 2, 760 - im.height / 2)
