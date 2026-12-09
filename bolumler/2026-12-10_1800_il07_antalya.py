@@ -1,60 +1,89 @@
-from kit import *
+from belgesel import *
+
+# Fotoğraflar: Wikimedia Commons (lisans ve yazar açıklamaya otomatik eklenir)
+KALEICI = 'File:Antalya kaleiçi 2.jpg'
+FALEZ = 'File:Falezlerden Antalya Konyaaltı Plajına doğru bir görünüm.jpg'
+DUDEN1 = 'File:Lower Duden Falls.jpg'
+DUDEN2 = 'File:Lower Düden Waterfall.jpg'
+KIMERA = 'File:Mount Chimera, Antalya, Turkey.jpg'
+YANARTAS2 = 'File:The eternal fires of Chimera in Lycia where the myth of the Chimera takes place, Mount Chimaera, Yanartaş, Turkey (12834951845).jpg'
+ALEV = 'File:Chimera Fire 00279 nevit.jpg'
+ASPENDOS1 = 'File:Aspendos Theatre, Turkey.jpg'
+ASPENDOS2 = 'File:Aspendos Theatre, Turkey (86552).jpg'
+ASPENDOS3 = 'File:Aspendos Theatre, Turkey (39045).jpg'
+SERA1 = 'File:SERA1.jpg'
+SERA2 = 'File:SERA2.jpg'
+IKONA = 'File:Icône de Saint-Nicolas, galerie Tretiakov.- Moscou,.jpg'
+NOEL_HEYKEL = 'File:Demre Modern Nikolaus Monument.jpg'
+KILISE = 'File:St. Nicholas Church, Demre 5895.jpg'
+KILISE_IC = 'File:St. Nicholas Church, Demre 5406.jpg'
+MYRA = 'File:Myra Rock Tombs.jpg'
 
 BOLUM = dict(
     kimlik='il07_antalya',
     zaman='2026-12-10 18:00',
-    baslik='07 Antalya: Noel Baba’ya ilham veren azizin şehri',
-    ses='Puck',
-    hiz=1.12,
-    satirlar=[
-        'Noel Baba aslında Antalyalı mı? Plaka sıfır yedi: Antalya!',
-        'Noel Baba’ya ilham veren Aziz Nikolaos, Patara’da doğdu, Demre’de piskopos oldu.',
-        'Şehrin adı Bergama Kralı Attalos’tan geliyor. Antik adı Attaleia.',
-        'Yanartaş’ta binlerce yıldır yerden alevler çıkıyor. Efsaneye göre ateş saçan Kimera burada yaşardı.',
-        'Düden Şelalesi kırk metre yükseklikten doğrudan denize dökülüyor!',
-        'Sıradaki il Artvin. Senin ilin kaçıncı sırada? Yorumlara yaz!',
+    baslik='07 Antalya: Noel Baba aslında Antalyalı mı?',
+    bicim='belgesel',
+    ses='Charon',
+    hiz=1.05,
+    stil='Read like a curious, energetic documentary narrator:',
+    plaka='07',
+    il='Antalya',
+    renk='#FFB13B',
+    sonraki=('08', 'Artvin'),
+    vuruslar=[
+        Vurus('Noel Baba aslında Antalyalı mı? Cevabı videonun sonunda.',
+              kanca=['NOEL BABA', '*ANTALYALI MI?*'],
+              gorsel=[Foto(NOEL_HEYKEL, odak=(0.55, 0.32), zoom=(1.0, 1.14))]),
+        Vurus('Plaka sıfır yedi: Antalya. İşte bilmediğin beş şey.',
+              harita=True,
+              gorsel=[Foto(KALEICI, odak=(0.45, 0.55), zoom=(1.0, 1.1), kel='İşte')]),
+        Vurus('Bir. Düden Şelalesi, kırk metre yükseklikten doğrudan Akdeniz’e dökülüyor.',
+              baslik='Denize dökülen şelale',
+              gorsel=[Foto(DUDEN1, odak=(0.32, 0.62), zoom=(1.0, 1.12)), Foto(DUDEN2, odak=(0.38, 0.55), kel='doğrudan')],
+              sayi=Sayi(40, 'metreden doğrudan denize', kel='kırk', sonek=' m')),
+        Vurus('İki. Olimpos’taki Yanartaş’ta kayalardan sızan gaz, en az iki bin yıldır kendi kendine yanıyor. '
+              'Antik çağda burada ateş püskürten Kimera’nın yaşadığına inanılıyordu.',
+              baslik='2.000 yıllık ateş',
+              gorsel=[Konum('Yanartaş', 36.4317, 30.4561),
+                      Foto(KIMERA, odak=(0.5, 0.62), zoom=(1.0, 1.15), kel='kayalardan'),
+                      Foto(YANARTAS2, odak=(0.45, 0.45), kel='Antik'),
+                      Foto(ALEV, odak=(0.55, 0.45), zoom=(1.0, 1.15), kel='Kimera')],
+              sayi=Sayi(2000, 'yıldır sönmüyor', kel='iki bin', sonek='+')),
+        Vurus('Ama asıl sürpriz sonda. Üç. Aspendos Tiyatrosu yaklaşık bin sekiz yüz elli yaşında, '
+              've hâlâ opera ve bale sahneleniyor.',
+              baslik='Hâlâ çalışan tiyatro',
+              gorsel=[Foto(ASPENDOS2, odak=(0.5, 0.55), zoom=(1.0, 1.1)),
+                      Konum('Aspendos', 36.9389, 31.1722, kel='Üç'),
+                      Foto(ASPENDOS1, odak=(0.5, 0.6), kel='Tiyatrosu'),
+                      Foto(ASPENDOS3, odak=(0.6, 0.5), kel='hâlâ')],
+              sayi=Sayi(1850, 'yaşında', kel='bin sekiz', onek='~')),
+        Vurus('Dört. Türkiye’deki seraların yüzde kırk biri Antalya’da. Avokadonun da yarısından fazlası buradan çıkıyor.',
+              baslik='Seraların başkenti',
+              gorsel=[Foto(SERA1, odak=(0.5, 0.5)), Foto(SERA2, odak=(0.5, 0.5), kel='Avokadonun')],
+              sayi=Sayi(41, 'Türkiye’deki seraların', kel='yüzde', onek='%')),
+        Vurus('Ve beş. Noel Baba’ya ilham veren Aziz Nikolaos, rivayete göre Patara’da doğdu, Demre’de piskoposluk yaptı. '
+              'Bin seksen yedide denizciler kalıntılarını İtalya’ya, Bari’ye götürdü.',
+              baslik='Noel Baba’nın şehri',
+              gorsel=[Foto(IKONA, odak=(0.5, 0.3), zoom=(1.0, 1.12)),
+                      Konum('Demre', 36.2453, 29.9853, kel='Demre'),
+                      Foto(MYRA, odak=(0.5, 0.45), kel='piskoposluk'),
+                      Foto(KILISE, odak=(0.55, 0.5), kel='Bin seksen'),
+                      Foto(KILISE_IC, odak=(0.5, 0.55), kel='Bari')],
+              sayi=Sayi(yazi='1087', etiket='Kalıntıları Bari’ye götürüldü', kel='Bin seksen')),
+        Vurus('Antalyalı bir arkadaşına gönder, bakalım biliyor mu? Yarın plaka sıfır sekiz: Artvin.',
+              kapanis=True),
     ],
-    ek={2: 1.0, 3: 0.3},
-    aciklama='''Noel Baba aslında Antalyalı mı? 🎁 Plaka 07: Antalya!
+    aciklama='''Noel Baba aslında Antalyalı mı? 🎅 Plaka 07: Antalya!
 
-⛪ Noel Baba’ya ilham veren Aziz Nikolaos, Patara’da doğdu; 4. yüzyılda Myra’da (bugünkü Demre) piskoposluk yaptı.
-👑 Şehrin adı Bergama Kralı II. Attalos’tan geliyor; antik adı Attaleia.
-🔥 Olimpos yakınındaki Yanartaş’ta, yerden sızan metan gazı binlerce yıldır yanıyor. Efsaneye göre ateş saçan Kimera burada yaşardı.
-🌊 Düden Şelalesi 40 metre yükseklikten doğrudan Akdeniz’e dökülüyor.
+1️⃣ Düden Şelalesi 40 metre yükseklikten doğrudan Akdeniz’e dökülüyor.
+2️⃣ Olimpos’taki Yanartaş’ta kayalardan sızan gaz en az 2.000 yıldır kendiliğinden yanıyor. Antik çağda burada ateş püskürten Kimera’nın yaşadığına inanılıyordu.
+3️⃣ Aspendos Tiyatrosu yaklaşık 1.850 yaşında ve hâlâ opera ve bale festivaline ev sahipliği yapıyor.
+4️⃣ Türkiye’deki sera alanlarının %41’i Antalya’da (TÜİK 2025). Avokadonun %58’i de buradan.
+5️⃣ Noel Baba’ya ilham veren Aziz Nikolaos, rivayete göre Patara’da doğdu; 4. yüzyılda Myra’da (bugünkü Demre) piskoposluk yaptı. 1087’de denizciler kalıntılarını İtalya’nın Bari kentine götürdü.
 
-Sıradaki il: 08 Artvin. Senin ilin kaçıncı sırada? Yorumlara yaz 👇
-Takip et: @hertelden.60snbilgi''',
+Antalyalı bir arkadaşına gönder, bakalım biliyor mu? 📤
+Yarın: Plaka 08 Artvin. Takip et: @hertelden.60snbilgi''',
     etiketler=['#antalya', '#noelbaba', '#plakaplakatürkiye', '#türkiye', '#hertelden'],
-    ilk_yorum='Antalya’da en sevdiğin yer hangisi: Kaleiçi mi, Olimpos mu, Düden mi?',
+    ilk_yorum='Antalya’da en sevdiğin yer neresi: Kaleiçi mi, Olimpos mu, Aspendos mu?',
 )
-
-
-def kur(T):
-    ac = '#4FE3CF'
-    d = T.d
-    s = [
-        kanca_scene(d[0], santa_hat_dyn(560, 1180, 1.0, t0=-0.3), ['NOEL BABA', '*ANTALYALI MI?*'],
-                    ac, '07', 'ANTALYA', T.kel(0, 'Plaka')),
-        Scene(d[1], [chip('AZİZ NİKOLAOS • 4. YÜZYIL', ac, 400, 0.0),
-                     B('Noel Baba’ya *ilham veren* aziz', 515, 0.1, 50, ac),
-                     church_dyn(ac, 1165, 0.2),
-                     B('Doğduğu yer: *Patara*', 1265, T.kel(1, 'Patara'), 52, ac, sfx='pop'),
-                     B('Piskoposluk: *Demre*', 1355, T.kel(1, 'Demre'), 52, ac, sfx='ding'),
-                     M('İkisi de bugün Antalya’da', 1445, T.kel(1, 'piskopos'), 36)]),
-        Scene(d[2], [B(['Adı bir', '*kraldan* geliyor'], 470, 0.0, 60, ac),
-                     E('\U0001F451', 680, 150, 0.2, sfx='pop'),
-                     M('Bergama Kralı II. Attalos', 820, T.kel(2, 'Bergama'), 44),
-                     name_chain_dyn(ac, (T.kel(2, 'Antik'), T.kel(2, 'Antik') + 0.6, T.kel(2, 'Antik') + 1.2), 1000, 180)]),
-        Scene(d[3], [chip('OLİMPOS • YANARTAŞ', ac, 400, 0.0),
-                     B(['Binlerce yıldır', '*sönmeyen ateş*'], 530, 0.1, 58, ac, sfx='whoosh'),
-                     flames_dyn(1200, 0.0),
-                     M('Sebebi: yerden sızan metan gazı', 1270, T.kel(3, 'alevler'), 38),
-                     B(['Efsanedeki *Kimera*', 'burada yaşardı'], 1395, T.kel(3, 'Efsaneye'), 50, ac, sfx='ding')]),
-        Scene(d[4], [B('Düden Şelalesi', 400, 0.0, 60, ac),
-                     waterfall_dyn(ac, T.kel(4, 'kırk'), 560, 1080, 0.0),
-                     counter(lambda v: f'{int(round(v))} METRE', 40, 1310, T.kel(4, 'kırk'), 1.0, 110, ac, sfx='ding'),
-                     B(['Doğrudan *denize* dökülüyor!'], 1440, T.kel(4, 'doğrudan'), 50, ac)]),
-        series_cta(d[5], 7, '08', 'ARTVİN', ac, T.kel(5, 'Senin'), T.kel(5, 'Yorumlara')),
-    ]
-    return Video(BOLUM['kimlik'], 'Antalya', ('#04161C', '#0C3640'), ('#1FB5C9', '#FF7A59', '#FFC94D'), ac, s,
-                 {'bpm': 100, 'chords': [[57, 60, 64], [53, 57, 60], [55, 59, 62], [52, 55, 59]]})
