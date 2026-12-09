@@ -66,20 +66,65 @@ Paylaşılan video, önizlemede gördüğün videonun aynısıdır. Bölüm dosy
 - `YAYIN_DURDUR`: `1` ise hiçbir şey paylaşılmaz.
 - `ILK_YORUM`: `0` ise ilk yorum yazılmaz.
 
-## Bölüm yazım kuralları (kanca)
-İzleyici ilk 2–3 saniyede karar veriyor. Her yeni bölüm `sablon/ornek_bolum.py`'deki kurallara uyar:
-- 1. cümle **soru ya da şok bilgiyle** başlar, plaka sonra söylenir ("Nuh’un Gemisi bu dağda mı? Plaka sıfır dört: Ağrı!").
-- **0. saniyede** büyük kanca yazısı + en güçlü görsel ekranda; plaka sesle birlikte küçük çıkar (`kanca_scene`).
-- Kancanın cevabı videoda verilir. En fazla 6 sahne, hedef **30–35 sn**.
-- Ses: Puck, hız 1.12.
+## Plaka Plaka Türkiye: 2. sürüm ("belgesel" biçimi, 10 Aralık 2026'dan itibaren)
+İl bölümleri artık `reels/belgesel.py` ile üretilir. Şablon: `sablon/ornek_il.py`, örnek: `bolumler/2026-12-10_1800_il07_antalya.py`.
+
+**Neden değişti?** Eski videolar 30–35 sn'de çok az şey anlatıyordu; düz arka plan + küçük çizimler, her geçişte "whoosh",
+hızlandırılmış ses ve cümle aralarında yükselen müzik vardı. Araştırma özeti (Instagram/Mosseri açıklamaları,
+Buffer 2,7 milyon ve Socialinsider 9,8 milyon Reels verisi, içerik üreticisi kaynakları):
+
+| Konu | Kural | Kaynak |
+|---|---|---|
+| Sıralama | En önemli sinyaller: izlenme süresi, beğeni/erişim, **gönderme/erişim** (yeni kitle için en önemlisi) | Mosseri, Ocak 2025 |
+| Kanca | İlk 3 sn belirleyici; 0. karede güçlü görsel + 5–8 kelimelik yazı; ses hemen başlar; logo/giriş yok | Instagram, 2025–26 |
+| Süre | 30 sn en zayıf; 45–60 sn en çok izlenen. Hedef **50–60 sn** | Socialinsider, Buffer 2026 |
+| Tempo | Görüntü her **1,5–3 sn**'de değişir; 4 sn'den uzun sabit kare yok | OpusClip, editör kaynakları |
+| Geçiş | Sert kesme; süslü geçiş ve sürekli "whoosh" ucuz görünür | Instagram Edits ipuçları |
+| Altyazı | Videoların yarısı sessiz izleniyor → kelime kelime altyazı, aktif kelime vurgulu | Mosseri; Captions.ai |
+| Ses | Hızlandırma yok/az; müzik sesin **18–24 dB** altında, aralarda pompalamadan | Ses miksaj kaynakları |
+| Görsel | Gerçek fotoğraf + harita; foto-gerçekçi yapay zekâ görseli etiketsiz kullanılmaz | Instagram, Aralık 2026 |
+| Kapanış | "…lı bir arkadaşına gönder" (gönderme sinyali) + yarınki il; "yorum yaz EVET" gibi tuzak yok | Meta yönergeleri |
+
+**Video yapısı (8 vuruş, ~55–60 sn):**
+1. Kanca: 0. karede tam ekran fotoğraf + kanca yazısı.
+2. Türkiye haritasından ile uçuş ve plaka damgası, ardından şehir fotoğrafı.
+3. Beş bilgi: numaralı başlık, sayı kartı ve 2–4 görsel (fotoğraf / konum iğnesi). Ortada bir yeniden kanca cümlesi var, en güçlü bilgi sonda.
+4. Kapanış: arkadaşına gönder çağrısı ve yarınki ilin haritası.
+
+**Ses:** Charon, hız 1.08, stil `Read like a curious, energetic documentary narrator:`. Uzun duraklar otomatik kısaltılır.
+**Müzik:** Sakin, davulsuz bir yatak. Efekt yalnızca plaka damgasında ve sayı kartında.
+
+### Fotoğraf seçimi (Wikimedia Commons)
+Fotoğraflar `Foto('File:…')` ile istenir. Video üretilirken GitHub Actions indirir, yazar ve lisans bilgisi açıklamanın sonuna
+"📷 Görseller: …" satırı olarak eklenir (CC BY/BY-SA şartı). İndirilemeyen fotoğrafın yerine il haritası konur
+ve önizleme notunda uyarı çıkar.
+
+Aday bulmak için Commons aramasında kısa, yer adı içeren sorgular kullan ("Ayvalık", "Kaz Dağları", "Cunda"):
+`https://commons.wikimedia.org/w/index.php?search=<sorgu>&title=Special:MediaSearch&type=image`.
+Dosya sayfasında lisans (CC0, PD, CC BY, CC BY-SA olmalı) ve boyut (kısa kenar ≥ 1200 px) kontrol edilir.
+İnternete açık bir bilgisayarda `python araclar/gorsel.py ara klasor "sorgu1" "sorgu2"` 12'şer adaylık temas sayfası çıkarır.
+Dikey (portre) fotoğraflar tam ekranda en iyi görünür.
+
+Önizleme Release'inde videoyla birlikte `<kimlik>_kareler.jpg` (her 2 sn'den bir kare) de bulunur; kontrol için ona bakılır.
+
+## Anadolu Efsaneleri (eski biçim)
+Efsaneler şimdilik eski motorla (`kit.py`, `sablon/ornek_bolum.py`) üretilir: 6 sahne, Puck, hız 1.12.
+Her sahne geçişindeki otomatik "whoosh" kaldırıldı.
+- 1. cümle **soru ya da şok bilgiyle** başlar.
+- **0. saniyede** büyük kanca yazısı + en güçlü görsel ekranda.
+- Kancanın cevabı videoda verilir.
 
 ## Klasörler
 - `bolumler/`: Yayın sırasındaki bölümler. Dosya adı: `YYYY-AA-GG_SSDD_kimlik.py`.
-- `sablon/ornek_bolum.py`: Yeni bölüm şablonu.
-- `reels/`: Çizim ve video motoru.
-- `araclar/`: Seslendirme, üretim, sıra, Instagram ve anahtar yenileme.
-- `onbellek/ses/`: Üretilmiş sesler. Aynı cümle için API ikinci kez çağrılmaz.
+- `sablon/ornek_il.py`: İl bölümü şablonu (belgesel biçimi). `sablon/ornek_bolum.py`: efsane (eski biçim) şablonu.
+- `reels/`: Video motorları. `belgesel.py` iller için, diğerleri eski biçim.
+- `araclar/`: Seslendirme, üretim, fotoğraf (`gorsel.py`), sıra, Instagram ve anahtar yenileme.
+- `veri/turkiye.json`: 81 ilin sınırları (Natural Earth, kamu malı; `araclar/harita_veri.py` ile üretildi).
+- `onbellek/ses/`: Üretilmiş sesler. Aynı cümle için API ikinci kez çağrılmaz. Fotoğraflar depoya kaydedilmez.
 - `yayinlananlar.json`: Paylaşılan bölümlerin kaydı.
+
+**Gemini ses kotası:** Ücretsiz kotada günlük istek sınırı düşük; kota Türkiye saatiyle 11:00'de sıfırlanır.
+Kota dolunca (`HTTP 429`) önizleme üretilemez; yayın saatinde video yeniden üretilmeye çalışılır.
 
 ## Bilgisayarda deneme
 ```bash

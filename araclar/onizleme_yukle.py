@@ -13,11 +13,14 @@ for yol in dosyalar:
     notlar = (f"**Paylaşım:** {b['zaman']} (TSİ)  \n**Süre:** {b['sure']} sn  \n**Bölüm dosyası:** `{yol}`\n\n"
               f"### Açıklama ve etiketler\n```\n{b['aciklama']}\n```\n"
               f"### İlk yorum\n{b.get('ilk_yorum') or '—'}\n\n"
+              + (f"⚠️ **İndirilemeyen fotoğraflar** (yerine il haritası kondu): {', '.join(b['eksik_gorsel'])}\n\n"
+                 if b.get('eksik_gorsel') else '') +
               f"Beğenmediysen paylaşım saatinden önce bölüm dosyasını sil ya da düzelt; video yeniden üretilir.\n\n"
               f"<!-- surum:{surum(yol)} -->")
     with tempfile.NamedTemporaryFile('w', suffix='.md', delete=False, encoding='utf-8') as f:
         f.write(notlar)
     gh('release', 'delete', etiket, '--yes', '--cleanup-tag', check=False)
     gh('release', 'create', etiket, '--prerelease', '--title', f"Önizleme · {b['baslik']} · {b['zaman']}",
-       '--notes-file', f.name, *[os.path.join(cikti, f'{kimlik}.{u}') for u in ('mp4', 'jpg', 'json')])
+       '--notes-file', f.name, *[os.path.join(cikti, f'{kimlik}{u}') for u in ('.mp4', '.jpg', '.json', '_kareler.jpg')
+                                 if os.path.exists(os.path.join(cikti, f'{kimlik}{u}'))])
     print(f'Önizleme yüklendi: {etiket}')

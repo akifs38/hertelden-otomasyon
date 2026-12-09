@@ -26,11 +26,11 @@ def bolum_yukle(yol):
     return mod
 
 
-def aciklama_metni(b):
+def aciklama_metni(b, kunye=''):
     etiket = b.get('etiketler', [])
     if len(etiket) > 5:
         raise ValueError('Instagram en fazla 5 hashtag kabul ediyor.')
-    metin = b['aciklama'].strip() + ('\n\n' + ' '.join(etiket) if etiket else '')
+    metin = b['aciklama'].strip() + ('\n\n' + kunye if kunye else '') + ('\n\n' + ' '.join(etiket) if etiket else '')
     if len(metin) > 2200:
         raise ValueError('Açıklama 2200 karakteri aşıyor.')
     return metin
@@ -40,10 +40,63 @@ def _is(si):
     return render_scene(VIDEO, si, GECICI)
 
 
+def kareler(mp4, yol, aralik=2.0):
+    """Önizleme için her `aralik` saniyeden bir kare: tek bir temas sayfası (jpg)."""
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', mp4, '-vf',
+                    f'fps=1/{aralik},scale=216:384,tile=8x4:padding=4:color=black', '-frames:v', '1', '-q:v', '4', yol],
+                   check=True)
+
+
+def uret_belgesel(yol, b, cikti, sahte=False):
+    """2. sürüm (bicim='belgesel'): gerçek fotoğraflar + harita + kelime kelime altyazı."""
+    import gorsel
+    import belgesel
+    metinler = [v.metin for v in b['vuruslar']]
+    os.environ['TTS_HIZ'] = str(b.get('hiz', 1.0))
+    sesad = b.get('ses', os.environ.get('TTS_SES', 'Kore'))
+    stil = b.get('stil', os.environ.get('TTS_STIL', ''))
+    sesler = [ses.sentezle(m, sesad, stil, sahte) for m in metinler]
+    yollar, bilgiler, cevrimdisi = {}, [], False
+    for v in b['vuruslar']:
+        for g in v.gorsel:
+            if isinstance(g, belgesel.Foto) and g.dosya not in yollar:
+                try:
+                    jpg, bilgi = gorsel.indir(g.dosya, sadece_onbellek=bool(cevrimdisi))
+                    yollar[g.dosya] = jpg
+                    bilgiler.append(bilgi)
+                except Exception as e:  # indirilemeyen fotoğraf yerine il haritası kullanılır
+                    print(f'::warning title=Görsel::{g.dosya}: {str(e)[:200]}')
+                    cevrimdisi = cevrimdisi or ('yanıt vermedi' in str(e) and not os.environ.get('GITHUB_ACTIONS'))
+    video = belgesel.Belgesel(b, sesler, yollar)
+    gecici = os.path.join(KOK, '.gecici', b['kimlik'])
+    if os.path.isdir(gecici):
+        for f in os.listdir(gecici):
+            os.remove(os.path.join(gecici, f))
+    os.makedirs(gecici, exist_ok=True)
+    os.makedirs(cikti, exist_ok=True)
+    parcalar = belgesel.ciz(video, gecici)
+    mp4 = os.path.join(cikti, f"{b['kimlik']}.mp4")
+    belgesel.birlestir(video, parcalar, gecici, mp4)
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', '0.3', '-i', mp4, '-frames:v', '1', '-vf', 'scale=540:960',
+                    '-q:v', '4', os.path.join(cikti, f"{b['kimlik']}.jpg")], check=True)
+    kareler(mp4, os.path.join(cikti, f"{b['kimlik']}_kareler.jpg"))
+    kunye = gorsel.kunye(bilgiler)
+    bilgi = {'kimlik': b['kimlik'], 'zaman': b['zaman'], 'baslik': b.get('baslik', ''), 'aciklama': aciklama_metni(b, kunye),
+             'ilk_yorum': b.get('ilk_yorum', ''), 'sure': round(video.toplam, 2), 'video': f"{b['kimlik']}.mp4",
+             'eksik_gorsel': [g for v in b['vuruslar'] for g in [x.dosya for x in v.gorsel if isinstance(x, belgesel.Foto)]
+                              if g not in yollar]}
+    with open(os.path.join(cikti, f"{b['kimlik']}.json"), 'w', encoding='utf-8') as f:
+        json.dump(bilgi, f, ensure_ascii=False, indent=2)
+    print(f"Hazır: {mp4} ({video.toplam:.1f} sn, {len(yollar)} fotoğraf, eksik: {len(bilgi['eksik_gorsel'])})")
+    return bilgi
+
+
 def uret(yol, cikti, sahte=False):
     global VIDEO, GECICI
     mod = bolum_yukle(yol)
     b = mod.BOLUM
+    if b.get('bicim') == 'belgesel':
+        return uret_belgesel(yol, b, cikti, sahte)
     satirlar = b['satirlar']
     if b.get('hiz'):
         os.environ['TTS_HIZ'] = str(b['hiz'])  # bölüme özel konuşma hızı
