@@ -1,13 +1,11 @@
-il10_balikesir
-Balıkesir
-Marmara Island
-Proconnesus marble
-Ayvalık
-Cunda
-Kuşcenneti
-Manyas Lake
-Kaz Dağları
-Bigadiç
-Colemanite
-Erdek
-Edremit
+il08_artvin
+Yusufeli Barajı
+Yusufeli Dam construction
+Bull wrestling Turkey
+Boğa güreşi
+Bull fight Artvin
+Apis mellifera caucasica
+Kafkas arısı
+Hamsikoli
+Hamsili ekmek
+Hopa
