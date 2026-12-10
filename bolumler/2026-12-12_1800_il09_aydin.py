@@ -1,61 +1,93 @@
-from kit import *
+from belgesel import *
+
+# Fotoğraflar: Wikimedia Commons (lisans ve yazar açıklamaya otomatik eklenir)
+KANCA = 'File:Didyma Temple two-columns 20240927 122938.jpg'
+ZINCIRLI = 'File:Zincirli Han in Aydın, Türkei.jpg'
+INCIR_AGAC = 'File:Ripe fig fruit on tree (Ficus Carica) in Southern France.JPG'
+INCIR_KESIK = 'File:Fig (Ficus carica) fruit halved.jpg'
+KURU_INCIR = 'File:Dried figs (2).jpg'
+THALES = 'File:Arte romana, testa di talete di mileto, II sec..JPG'
+MILET1 = 'File:Miletus - Ancient Greek theatre 02.jpg'
+MENDERES = 'File:Büyük Menderes Nehri.jpg'
+OVA = 'File:Vue sur la plaine alluviale du Méandre.JPG'
+MOTIF = 'File:Meander frieze pattern on Skoufou Street (Plaka) on June 28, 2022.jpg'
+TETRA = 'File:Tetrapilón - Afrodisias - 02.jpg'
+MUZE = 'File:Aphrodisias Archaeological Museum.jpg'
+SEBAST = 'File:Aphrodisias - Sebasteion.jpg'
+SUTUN = 'File:Temple of Apollo, Didyma - Columns 01.jpg'
+TAPINAK = 'File:Temple of Apollo, Didyma 01.jpg'
+KAIDE = 'File:Didyma Temple of Apollo unfinished column base.jpg'
+KUSADASI = 'File:Kuşadası Overlook.jpg'
 
 BOLUM = dict(
     kimlik='il09_aydin',
     zaman='2026-12-12 18:00',
-    baslik='09 Aydın: İngilizceye kelime veren nehir',
+    baslik='09 Aydın: Hiç bitmeyen tapınak',
+    bicim='belgesel',
     ses='Puck',
-    hiz=1.12,
-    satirlar=[
-        'İngilizce bir kelime bu nehirden mi doğdu? Plaka sıfır dokuz: Aydın!',
-        'Büyük Menderes öyle kıvrılarak akar ki, İngilizcede nehir kıvrımına meander denir.',
-        'Batı’nın ilk filozofu Thales, Milet’te yaşadı. Rivayete göre güneş tutulmasını önceden bildi.',
-        'Afrodisias antik kenti heykel okuluyla ünlüydü. Bugün UNESCO Dünya Mirası.',
-        'Türkiye incir üretiminde dünya birincisi. Bunun yarısından fazlası Aydın’dan!',
-        'Sıradaki il Balıkesir. Senin ilin kaçıncı sırada? Yorumlara yaz!',
+    hiz=1.08,
+    stil='',
+    plaka='09',
+    il='Aydın',
+    renk='#C9A0FF',
+    sonraki=('10', 'Balıkesir'),
+    vuruslar=[
+        Vurus('Yüzyıllarca inşa edilen ama hiç bitmeyen tapınak nerede? Cevabı videonun sonunda.',
+              kanca=['HİÇ BİTMEYEN', '*TAPINAK NEREDE?*'],
+              gorsel=[Foto(KANCA, odak=(0.5, 0.35), zoom=(1.0, 1.12))]),
+        Vurus('Plaka sıfır dokuz: Aydın. İşte bilmediğin beş şey.',
+              harita=True,
+              gorsel=[Foto(ZINCIRLI, odak=(0.5, 0.5), zoom=(1.0, 1.1), kel='İşte')]),
+        Vurus('Bir. Türkiye incir üretiminde dünya birincisi. Türkiye’deki incirin yarıdan fazlası da Aydın’dan çıkıyor.',
+              baslik='İncirin başkenti',
+              gorsel=[Foto(INCIR_AGAC, odak=(0.45, 0.5), zoom=(1.0, 1.12)),
+                      Foto(INCIR_KESIK, odak=(0.5, 0.45), kel='dünya'),
+                      Foto(KURU_INCIR, odak=(0.5, 0.5), zoom=(1.0, 1.15), kel='yarıdan')],
+              sayi=Sayi(57, 'Türkiye’deki incir üretiminin', kel='yarıdan', onek='%')),
+        Vurus('İki. Batı’nın ilk filozofu sayılan Thales, Milet’te yaşadı. '
+              'Rivayete göre bir güneş tutulmasını önceden bildi.',
+              baslik='İlk filozofun şehri',
+              gorsel=[Foto(THALES, odak=(0.5, 0.4), zoom=(1.0, 1.1)),
+                      Konum('Milet', 37.5306, 27.2783, kel='Thales'),
+                      Foto(MILET1, odak=(0.5, 0.55), kel='Rivayete')],
+              sayi=Sayi(yazi='MÖ 585', etiket='Herodot’a göre tutulma yılı', kel='güneş')),
+        Vurus('Üç. Büyük Menderes öyle kıvrıla kıvrıla akar ki, İngilizcede ırmak kıvrımına '
+              'onun antik adından meander denir.',
+              baslik='İngilizceye kelime veren nehir',
+              gorsel=[Foto(MENDERES, bant=True),
+                      Foto(OVA, odak=(0.6, 0.6), zoom=(1.0, 1.12), kel='İngilizcede'),
+                      Foto(MOTIF, odak=(0.5, 0.5), kel='onun')],
+              sayi=Sayi(yazi='MEANDER', etiket='İngilizcede “ırmak kıvrımı”', kel='meander')),
+        Vurus('Ama asıl sürpriz sonda. Dört. Afrodisias, antik çağda heykel okuluyla ünlüydü. '
+              'İki bin on yedide UNESCO Dünya Mirası oldu.',
+              baslik='Heykeltıraşlar kenti',
+              gorsel=[Foto(TETRA, odak=(0.5, 0.45), zoom=(1.0, 1.12)),
+                      Konum('Afrodisias', 37.7086, 28.7239, kel='Afrodisias'),
+                      Foto(MUZE, odak=(0.5, 0.5), kel='heykel'),
+                      Foto(SEBAST, odak=(0.35, 0.5), kel='UNESCO')],
+              sayi=Sayi(yazi='2017', etiket='UNESCO Dünya Mirası', kel='İki bin')),
+        Vurus('Ve beş. Didim’deki Apollon Tapınağı’nın sütunları yaklaşık yirmi metre. '
+              'Antik çağın en büyük tapınaklarından biriydi. Yüzyıllarca inşa edildi, ama hiç bitmedi.',
+              baslik='Hiç bitmeyen tapınak',
+              gorsel=[Konum('Didim', 37.3850, 27.2564),
+                      Foto(SUTUN, odak=(0.5, 0.4), zoom=(1.0, 1.12), kel='sütunları'),
+                      Foto(TAPINAK, odak=(0.5, 0.5), kel='Antik'),
+                      Foto(KAIDE, odak=(0.5, 0.55), zoom=(1.0, 1.15), kel='Yüzyıllarca')],
+              sayi=Sayi(yazi='~20 m', etiket='sütun yüksekliği', kel='yirmi')),
+        Vurus('Aydınlı bir arkadaşına gönder, bakalım biliyor mu? Yarın plaka on: Balıkesir.',
+              kapanis=True,
+              gorsel=[Foto(KUSADASI, odak=(0.5, 0.5), zoom=(1.0, 1.1))]),
     ],
-    ek={},
-    aciklama='''İngilizce bir kelime bu nehirden mi doğdu? 🌊 Plaka 09: Aydın!
+    aciklama='''Yüzyıllarca inşa edilen ama hiç bitmeyen tapınak nerede? 🏛️ Plaka 09: Aydın!
 
-〰️ Büyük Menderes’in antik adı Maiandros. Öyle kıvrıla kıvrıla akar ki İngilizcede nehir kıvrımına “meander” denir; coğrafyada biz de “menderes” deriz.
-🌒 Batı’nın ilk filozofu sayılan Thales, Milet’te (bugünkü Didim) yaşadı. Rivayete göre MÖ 585’teki güneş tutulmasını önceden bildi.
-🏛️ Adını Afrodit’ten alan Afrodisias antik kenti (Karacasu) heykel okuluyla ünlüydü; 2017’den beri UNESCO Dünya Mirası.
-🟣 Türkiye incir üretiminde dünya birincisi. Türkiye’nin incir üretiminin yaklaşık %57’si Aydın’dan!
+1️⃣ Türkiye incir üretiminde dünya birincisi. Türkiye’deki incir üretiminin yaklaşık %57’si Aydın’dan.
+2️⃣ Batı’nın ilk filozofu sayılan Thales, Milet’te yaşadı. Herodot’a göre MÖ 585’teki güneş tutulmasını önceden bildi.
+3️⃣ Büyük Menderes’in antik adı Maiandros. Öyle kıvrıla kıvrıla akar ki İngilizcede ırmak kıvrımına “meander” denir.
+4️⃣ Afrodisias antik çağda heykel okuluyla ünlüydü; 2017’den beri UNESCO Dünya Mirası.
+5️⃣ Didim’deki Apollon Tapınağı’nın sütunları yaklaşık 20 metre. Antik çağın en büyük tapınaklarından biriydi; inşaatı yüzyıllarca sürdü ama hiç tamamlanmadı.
 
-Sıradaki il: 10 Balıkesir. Senin ilin kaçıncı sırada? Yorumlara yaz 👇
-Takip et: @hertelden.60snbilgi''',
-    etiketler=['#aydın', '#büyükmenderes', '#plakaplakatürkiye', '#türkiye', '#hertelden'],
-    ilk_yorum='Aydın denince aklına ilk ne geliyor: incir mi, Afrodisias mı, Kuşadası mı?',
+Aydınlı bir arkadaşına gönder, bakalım biliyor mu? 📤
+Yarın: Plaka 10 Balıkesir. Takip et: @hertelden.60snbilgi''',
+    etiketler=['#aydın', '#didim', '#plakaplakatürkiye', '#türkiye', '#hertelden'],
+    ilk_yorum='Aydın denince aklına ilk ne geliyor: incir mi, Didim mi, Kuşadası mı?',
 )
-
-
-def kur(T):
-    ac = '#C9A0FF'
-    d = T.d
-    s = [
-        kanca_scene(d[0], menderes_dyn(ac, None, top=770, bot=1290, t0=-0.3),
-                    ['İNGİLİZCE KELİME', '*BU NEHİRDEN Mİ?*'], ac, '09', 'AYDIN', T.kel(0, 'Plaka')),
-        Scene(d[1], [chip('BÜYÜK MENDERES', ac, 400, 0.0),
-                     M('Antik adı: Maiandros', 485, 0.3, 42),
-                     menderes_dyn(ac, T.kel(1, 'kıvrılarak') - 0.2, 1.8, top=600, bot=1110),
-                     A('*MEANDER*', 1265, T.kel(1, 'meander'), 130, ac, sfx='ding'),
-                     M('İngilizcede “nehir kıvrımı”', 1405, T.kel(1, 'meander') + 0.3, 40)]),
-        Scene(d[2], [chip('MİLET • MÖ 6. YÜZYIL', ac, 400, 0.0),
-                     B('Batı’nın ilk filozofu', 495, 0.1, 50),
-                     A('*THALES*', 625, T.kel(2, 'Thales'), 120, ac, sfx='ding'),
-                     tutulma_dyn(540, 1010, 160, T.kel(2, 'güneş'), T.kel(2, 'Rivayete') - 0.3),
-                     M('Rivayete göre', 1300, T.kel(2, 'Rivayete'), 40),
-                     B('Güneş tutulmasını *önceden bildi*', 1385, T.kel(2, 'önceden'), 48, ac)]),
-        Scene(d[3], [chip('KARACASU', ac, 400, 0.0),
-                     A('*AFRODİSİAS*', 515, T.kel(3, 'Afrodisias'), 110, ac),
-                     tetrapylon_dyn(ac, 1170, 0.0, s=0.75),
-                     B(['*Heykel okuluyla* ünlüydü'], 1285, T.kel(3, 'heykel'), 52, ac),
-                     chip('UNESCO DÜNYA MİRASI • 2017', ac, 1400, T.kel(3, 'UNESCO'))]),
-        Scene(d[4], [chip('TÜRKİYE • DÜNYADA 1.', ac, 400, 0.0),
-                     incir_dyn(540, 730, 140, 0.1, T.kel(4, 'incir') + 0.3),
-                     halka_dyn(ac, 57, 540, 1105, 140, 34, T.kel(4, 'yarısından')),
-                     B(['İncirin *yarısından fazlası*', 'Aydın’dan!'], 1370, T.kel(4, 'yarısından'), 52, ac, sfx='ding')]),
-        series_cta(d[5], 9, '10', 'BALIKESİR', ac, T.kel(5, 'Senin'), T.kel(5, 'Yorumlara')),
-    ]
-    return Video(BOLUM['kimlik'], 'Aydın', ('#120A1C', '#2A1A3E'), ('#8E5BD6', '#3FA3C9', '#FFB347'), ac, s,
-                 {'bpm': 96, 'chords': [[53, 57, 60], [50, 53, 57], [55, 59, 62], [52, 55, 59]]})
