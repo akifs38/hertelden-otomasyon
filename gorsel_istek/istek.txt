@@ -1,13 +1,13 @@
-il11_bilecik
-Bilecik
-Şeyh Edebali Türbesi
-Ertuğrul Gazi Türbesi
-Söğüt
-Bilecik Kalesi
-Bozüyük
-Osmaneli
-Nilüfer Hatun İmareti
-Nilüfer Çayı
-Silk cocoons
-Ceramic washbasin
-Orhan Gazi Camii Bilecik
+il11_bilecik_2
+Bilecik castle
+Seramik
+Sanitary ware
+Ceramic tile factory
+Washbasin
+İpek kumaş
+Silk fabric
+Çınar
+Plane tree old
+Söğüt Ertuğrul
+Bilecik Osmaneli
+Gölpazarı
