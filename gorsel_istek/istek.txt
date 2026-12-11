@@ -1,13 +1,13 @@
-il10_balikesir
-Marmara Adası mermer
-Saraylar Marmara
-Marble quarry Turkey
-Hagia Sophia marble columns
-Olive grove Ayvalık
-Ayvalık olive oil
-Olive harvest Turkey
-Boron mine Turkey
-Ulexite
-Kaz Dağı Milli Parkı
-Mount Ida Turkey
-Kuşcenneti pelican
+il11_bilecik
+Bilecik
+Şeyh Edebali Türbesi
+Ertuğrul Gazi Türbesi
+Söğüt
+Bilecik Kalesi
+Bozüyük
+Osmaneli
+Nilüfer Hatun İmareti
+Nilüfer Çayı
+Silk cocoons
+Ceramic washbasin
+Orhan Gazi Camii Bilecik
