@@ -1,6 +1,8 @@
 name: Yayınla
 
-# Her gün 11:47 ve 17:17'de (TSİ) çalışır: 12:30 Anadolu Efsaneleri, 18:00 Plaka Plaka Türkiye (Reels + hikaye).
+# Asıl tetik Claude'un planlı görevi (komut.txt'ye "otomatik" yazar, 11:40 ve 17:40 TSİ).
+# GitHub zamanlayıcısı yedektir; saatlerce geç kalabildiği için sira.py yalnızca paylaşım kuşağı
+# içinde (12:30 / 18:00, 60 dk önce – 90 dk sonra) bölüm seçer, gece geç gelen çalışma hiçbir şey paylaşmaz.
 # Elle çalıştırırken "kuru" işaretliyse her şeyi dener ama Instagram'a göndermez.
 on:
   push:
@@ -8,7 +10,9 @@ on:
     paths: ['komut/komut.txt']   # içerik: "reels bolumler/x.py", "hikaye bolumler/x.py" ya da "otomatik" (planlı görev)
   schedule:
     - cron: '47 8 * * *'   # 11:47 TSİ → 12:30 paylaşımı (efsaneler)
+    - cron: '11 9 * * *'   # 12:11 TSİ (yedek)
     - cron: '17 14 * * *'  # 17:17 TSİ → 18:00 paylaşımı (iller)
+    - cron: '41 14 * * *'  # 17:41 TSİ (yedek)
   workflow_dispatch:
     inputs:
       bolum:
@@ -42,6 +46,7 @@ jobs:
       bolum: ${{ steps.sira.outputs.bolum }}
       kimlik: ${{ steps.sira.outputs.kimlik }}
       mod: ${{ steps.sira.outputs.mod }}
+      zaman: ${{ steps.sira.outputs.zaman }}
       bekle: ${{ steps.sira.outputs.bekle }}
     env:
       GH_TOKEN: ${{ github.token }}
@@ -134,6 +139,7 @@ jobs:
           python araclar/instagram.py
           --bilgi "bilgi/${{ needs.hazirla.outputs.kimlik }}.json"
           --taban "${{ needs.sayfa.outputs.url }}"
+          --saat "${{ needs.hazirla.outputs.zaman }}"
           ${{ inputs.kuru && '--kuru' || '' }}
           ${{ (inputs.hemen || (github.event_name == 'push' && needs.hazirla.outputs.bekle != '1')) && '--hemen' || '' }}
           ${{ needs.hazirla.outputs.mod == 'hikaye' && '--sadece-hikaye' || '' }}
