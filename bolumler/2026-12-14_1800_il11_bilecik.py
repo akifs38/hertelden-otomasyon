@@ -10,6 +10,7 @@ KOZA = 'File:Silkworm cocoons in Japan for Yuki tsumugi.jpg'
 BOCEK = 'File:Bombyx mori Morus Zetarra marugatze zuhaitzean1.JPG'
 BILECIK = 'File:Bilecik.jpg'
 LAVABO = 'File:Infinity mirror, hand-washing sink and wardrobes in the spa of Amantaka luxury Resort & Hotel in Luang Prabang Laos.jpg'
+LAVABO2 = 'File:Hand-washing sinks of Amantaka Suite Amantaka luxury Resort & Hotel Luang Prabang Laos.jpg'
 BOZUYUK = 'File:Kasımpaşa Mosque, Bozuyuk, Turkey.jpg'
 METRIS = 'File:Metristepe Zafer Anıtı, Bozüyük 2025-04-06 16.26.02 1791034651.jpeg'
 METRIS_HAVA = 'File:Metristepe Zafer Anıtı, Bozüyük 2025-04-06 16.44.37 1791034303.jpeg'
@@ -39,8 +40,8 @@ BOLUM = dict(
               'Ertuğrul Gazi Söğüt’te, Şeyh Edebali Bilecik’te yatıyor.',
               baslik='İmparatorluğun beşiği',
               gorsel=[Foto(MEZAR, odak=(0.45, 0.6), zoom=(1.0, 1.12)),
-                      Konum('Söğüt', 40.0186, 30.1806, kel='Söğüt'),
-                      Foto(TURBE, odak=(0.5, 0.55), kel='Ertuğrul'),
+                      Foto(TURBE, odak=(0.5, 0.55), kel='Söğüt'),
+                      Konum('Söğüt', 40.0186, 30.1806, kel='Ertuğrul'),
                       Foto(EDEBALI, odak=(0.5, 0.45), zoom=(1.0, 1.1), kel='Şeyh')],
               sayi=Sayi(yazi='600+ YIL', etiket='sürecek bir imparatorluk', kel='Osmanlı')),
         Vurus('İki. Bilecik yüzyıllarca ipeğiyle ünlüydü. '
@@ -54,8 +55,9 @@ BOLUM = dict(
               'Şirkete göre Türkiye’nin seramik banyo ihracatının yarıdan fazlası, Bozüyük’teki VitrA’dan.',
               baslik='Lavabolar buradan',
               gorsel=[Foto(LAVABO, odak=(0.5, 0.62), zoom=(1.0, 1.14)),
+                      Konum('Bozüyük', 39.9078, 30.0367, kel='Bilecikli'),
                       Foto(BOZUYUK, odak=(0.5, 0.45), kel='Şirkete'),
-                      Konum('Bozüyük', 39.9078, 30.0367, kel='Bozüyük')],
+                      Foto(LAVABO2, odak=(0.3, 0.6), zoom=(1.0, 1.12), kel='yarıdan')],
               sayi=Sayi(yazi='%50+', etiket='seramik banyo ihracatı (şirkete göre)', kel='yarıdan')),
         Vurus('Ama asıl sürpriz sonda. Dört. İkinci İnönü Zaferi, Bozüyük’teki Metristepe’de kazanıldı. '
               'Mustafa Kemal’in “makûs talih” telgrafı bu zafer içindi.',
@@ -67,11 +69,11 @@ BOLUM = dict(
         Vurus('Ve beş. Rivayete göre Osman Gazi, Bilecik’i bir düğün baskınıyla aldı. '
               'Gelin Holofira, Orhan Gazi’yle evlenip Nilüfer Hatun oldu. Bursa’nın Nilüfer Çayı adını ondan alıyor.',
               baslik='Düğünde gelen fetih',
-              gorsel=[Foto(KALE, odak=(0.45, 0.65), zoom=(1.1, 1.22)),
-                      Konum('Bilecik', 40.1426, 29.9793, kel='bir düğün'),
+              gorsel=[Konum('Bilecik', 40.1426, 29.9793),
+                      Foto(KALE, odak=(0.45, 0.65), zoom=(1.1, 1.22), kel='Bilecik'),
                       Foto(IMARET, odak=(0.5, 0.5), zoom=(1.0, 1.12), kel='Gelin'),
                       Foto(NILUFER, odak=(0.5, 0.5), zoom=(1.0, 1.1), kel='Bursa’nın')],
-              sayi=Sayi(yazi='1299', etiket='Bilecik’in fethi', kel='baskınıyla')),
+              sayi=Sayi(yazi='1299', etiket='Bilecik’in fethi', kel='düğün')),
         Vurus('Bilecikli bir arkadaşına gönder, bakalım biliyor mu? Yarın plaka on iki: Bingöl.',
               kapanis=True,
               gorsel=[Foto(SEHIR, odak=(0.6, 0.5), zoom=(1.05, 1.15))]),

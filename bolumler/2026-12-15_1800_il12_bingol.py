@@ -8,11 +8,12 @@ DERE = 'File:Bingöl Countryside near Bingöl 2006 0844.jpg'
 YOL = 'File:Bingöl 11.JPG'
 ARI = 'File:Western honey bee on a honeycomb.jpg'
 PETEK = 'File:Apis mellifera carnica worker honeycomb 3.jpg'
-PETEK_KOY = 'File:Nişankaya köyü bal peteği - panoramio.jpg'
+PETEK2 = 'File:Honey comb with capped honey.jpg'
 OVA = 'File:Bingöl Airport and Nearby Landscape.jpg'
 SULBUS = "File:Sülbüs Dağı'nın Dersim-Cıvrak mevkiinden görünümü 2013-11-30 20-50.JPG"
 DAGLAR = 'File:Çele dağının Sülbüs Dağı ndan görünümü 2013-12-03 19-55.JPG'
 GOL = 'File:Gülbahar baraj gölü bingöl.jpg'
+GOL2 = 'File:Gülbahar barajı - Bingöl.jpg'
 ADALAR = 'File:Solhan, The Floating Islands.jpg'
 AGAC = 'File:The Floating Islands tree.jpg'
 ADA_YAKIN = 'File:The Floating Islands, 50 m deep crater lake.jpg'
@@ -48,7 +49,7 @@ BOLUM = dict(
               baslik='Avrupa tescilli bal',
               gorsel=[Foto(ARI, odak=(0.52, 0.4), zoom=(1.0, 1.15)),
                       Foto(PETEK, odak=(0.5, 0.5), kel='Avrupa'),
-                      Foto(PETEK_KOY, odak=(0.5, 0.5), kel='Tescil')],
+                      Foto(PETEK2, odak=(0.5, 0.5), zoom=(1.0, 1.12), kel='Tescil')],
               sayi=Sayi(yazi='2024', etiket='AB coğrafi işaret tescili', kel='iki bin')),
         Vurus('Üç. Kuzey Anadolu ve Doğu Anadolu fayları, Karlıova yakınında buluşuyor. '
               'Bilim insanları buraya üçlü eklem diyor.',
@@ -63,13 +64,13 @@ BOLUM = dict(
               gorsel=[Foto(DAGLAR, odak=(0.5, 0.45), zoom=(1.0, 1.12)),
                       Foto(GOL, odak=(0.45, 0.55), kel='yetmiş'),
                       Foto(SULBUS, odak=(0.62, 0.35), zoom=(1.2, 1.32), kel='Rivayete'),
-                      Foto(GOL, odak=(0.7, 0.55), zoom=(1.15, 1.25), kel='Bu bir')],
+                      Foto(GOL2, odak=(0.45, 0.5), zoom=(1.0, 1.1), kel='Bu bir')],
               sayi=Sayi(72, 'kalıcı göl', kel='yetmiş')),
         Vurus('Ve beş. Solhan’daki küçük bir gölde üç ada yüzüyor. '
               'Ölü sazlar ve kökler yüzyıllarca birikip sal gibi bir zemin oluşturmuş. Adalar rüzgârla yer değiştiriyor.',
               baslik='Yüzen adalar',
-              gorsel=[Foto(ADALAR, odak=(0.5, 0.55), zoom=(1.0, 1.12)),
-                      Konum('Solhan', 38.9667, 41.0500, kel='Solhan'),
+              gorsel=[Konum('Solhan', 38.9667, 41.0500),
+                      Foto(ADALAR, odak=(0.5, 0.55), zoom=(1.0, 1.12), kel='üç'),
                       Foto(ADA_YAKIN, odak=(0.5, 0.5), kel='Ölü'),
                       Foto(AGAC, odak=(0.55, 0.5), kel='Adalar')],
               sayi=Sayi(yazi='3 ADA', etiket='rüzgârla yer değiştiriyor', kel='üç')),
