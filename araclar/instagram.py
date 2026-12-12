@@ -134,6 +134,7 @@ def main():
     ap.add_argument('--kayit', default=os.path.join(KOK, 'yayinlananlar.json'))
     ap.add_argument('--kuru', action='store_true', help='Her şeyi yap ama Instagram’a gönderme')
     ap.add_argument('--hemen', action='store_true', help='Paylaşım saatini bekleme')
+    ap.add_argument('--saat', default='', help='Paylaşım saati "YYYY-AA-GG SS:DD" (boş = bölümün kendi zamanı)')
     ap.add_argument('--sadece-hikaye', action='store_true', help='Reels paylaşma, sadece hikaye at')
     a = ap.parse_args()
     b = json.load(open(a.bilgi, encoding='utf-8'))
@@ -160,7 +161,7 @@ def main():
         return
     if not a.sadece_hikaye:
         if not a.hemen:
-            saati_bekle(b['zaman'])
+            saati_bekle(a.saat or b['zaman'])
         medya = yayinla(url, b['aciklama'], token, kim)
         print(f'Yayınlandı! Medya kimliği: {medya}')
         kayit[b['kimlik']] = {'medya': medya, 'yayin': simdi()}

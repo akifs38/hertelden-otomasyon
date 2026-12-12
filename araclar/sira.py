@@ -1,6 +1,7 @@
 """Sıradaki yayınlanacak bölümü seçer ve GITHUB_OUTPUT'a yazar.
 
-Kural: zamanı gelmiş (veya ERKEN_DAKIKA içinde gelecek) ve henüz yayınlanmamış en eski bölüm.
+Kural: yalnızca bir paylaşım kuşağının içindeyken (ör. 12:30 / 18:00, ERKEN_DAKIKA önce – GEC_DAKIKA sonra),
+o kuşağın henüz yayınlanmamış en eski bölümü. Kuşak dışında (ör. gece) hiçbir şey seçilmez.
 HERHANGI=1 ise (deneme çalışması) zamanı beklemeden en yakın bölümü seçer.
 Kullanım: python araclar/sira.py [bolumler/belirli.py]
 """
@@ -44,20 +45,44 @@ def main():
     else:
         simdi = datetime.now(TZ)
         hepsi = bekleyenler()
-        if os.environ.get('HERHANGI') != '1':
-            hepsi = [b for b in hepsi if b[0] <= simdi + ONCE]
-            # Önce bu kuşağın bölümü (son 2 saat içinde/önümüzdeki saat); gecikmiş eski bölüm ancak başka yoksa
-            guncel = [b for b in hepsi if b[0] >= simdi - timedelta(hours=2)]
-            hepsi = guncel or hepsi
-        if not hepsi:
+        if os.environ.get('HERHANGI') == '1':
+            secim = hepsi[0] if hepsi else None
+        else:
+            secim = kusak_secimi(hepsi, simdi)
+        if not secim:
             cikti_yaz('bolum', '')
-            print('Şu an yayınlanacak bölüm yok.')
+            print('Şu an yayınlanacak bölüm yok (paylaşım kuşağı dışında ya da sırada bölüm yok).')
             return
-        secim = hepsi[0]
-    z, yol, k = secim
+    z, yol, k = secim[:3]
+    hedef = secim[3] if len(secim) > 3 else z
     cikti_yaz('bolum', yol)
     cikti_yaz('kimlik', k)
-    cikti_yaz('zaman', z.strftime('%Y-%m-%d %H:%M'))
+    cikti_yaz('zaman', hedef.strftime('%Y-%m-%d %H:%M'))
+    if hedef != z:
+        print(f'{k} aslen {z:%Y-%m-%d %H:%M} için yazılmıştı; kaçırıldığı için bugünkü {hedef:%H:%M} kuşağında paylaşılacak.')
+
+
+def kusak_secimi(hepsi, simdi):
+    """Paylaşım kuşağına göre seçim.
+
+    Kuşak = bölümlerin saatleri (ör. 12:30 efsaneler, 18:00 iller). Yalnızca bugünkü bir kuşağın
+    [saat - ERKEN_DAKIKA, saat + GEC_DAKIKA] aralığındaysak paylaşılır; gece geç kalan GitHub
+    zamanlayıcısı hiçbir şey paylaşmaz. O kuşağın sırasındaki EN ESKİ yayınlanmamış bölüm seçilir,
+    böylece kaçırılan bir gün diziyi bir gün kaydırır ama sıra (plaka sırası, efsane bölümleri) bozulmaz.
+    Dönen: (bölümün kendi zamanı, yol, kimlik, paylaşım saati) ya da None.
+    """
+    gec = timedelta(minutes=int(os.environ.get('GEC_DAKIKA', '90')))
+    saatler = sorted({b[0].strftime('%H:%M') for b in hepsi})
+    for saat in saatler:
+        sa, dk = map(int, saat.split(':'))
+        hedef = simdi.replace(hour=sa, minute=dk, second=0, microsecond=0)
+        if not (hedef - ONCE <= simdi <= hedef + gec):
+            continue
+        sira = [b for b in hepsi if b[0].strftime('%H:%M') == saat and b[0] <= hedef]
+        if sira:
+            z, yol, k = sira[0]
+            return (z, yol, k, hedef)
+    return None
 
 
 if __name__ == '__main__':
