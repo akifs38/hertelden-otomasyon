@@ -402,3 +402,348 @@ def kayik_dyn(x0=-160, x1=300, y=1390, t_move=0.0, move_dur=2.0, s=1.0, t0=0.0):
                   fill=(120, 70, 40, A_))
         d.line([(x - 130 * s, yy - 14 * s), (x + 130 * s, yy - 14 * s)], fill=(180, 120, 70, A_), width=max(3, int(8 * s)))
     return Dyn(fn)
+
+
+# ------------------------------------------------------------ Yedi Uyurlar: mağara, uyuyan gençler, Kıtmir, sikke, fırın
+GENC_RENK = [(150, 90, 50), (70, 96, 150), (120, 70, 120), (60, 120, 90), (170, 120, 60), (110, 60, 60), (80, 80, 110)]
+
+
+def yatan(d, x, y, s, govde, A_, sac=(60, 40, 28)):
+    """Yan yatmış, yüzsüz uyuyan genç; başı solda. (x, y): bel hizası, y yer çizgisi.
+    Çizim x-140*s ile x+190*s, y-70*s ile y arasında."""
+    d.rounded_rectangle((x + 40 * s, y - 40 * s, x + 175 * s, y), radius=int(18 * s), fill=(50, 40, 34, A_))
+    d.ellipse((x + 160 * s, y - 34 * s, x + 192 * s, y), fill=(40, 30, 26, A_))
+    d.rounded_rectangle((x - 90 * s, y - 66 * s, x + 80 * s, y), radius=int(28 * s), fill=govde + (A_,))
+    koyu = tuple(max(0, c - 40) for c in govde)
+    d.line([(x - 50 * s, y - 44 * s), (x + 10 * s, y - 24 * s)], fill=koyu + (A_,), width=max(3, int(12 * s)))
+    hx, hy, hr = x - 112 * s, y - 36 * s, 28 * s
+    d.ellipse((hx - hr, hy - hr, hx + hr, hy + hr), fill=TEN + (A_,))
+    d.pieslice((hx - hr - 2, hy - hr - 3, hx + hr + 2, hy + hr), 150, 300, fill=sac + (A_,))
+
+
+def kopek(d, x, y, s, A_, yon=-1, duran=False, faz=0.0, renk=(178, 128, 74)):
+    """Kıtmir: yüzsüz değil ama sade bir köpek. yon=-1 başı solda. duran=False: ön ayaklarını uzatıp yatar.
+    (x, y): gövde ortası, y yer çizgisi. Çizim yaklaşık x±170*s, y-150*s ile y arasında."""
+    def X(dx):
+        return x + yon * -dx  # yon=-1 iken +dx sağa
+
+    def box(x0, y0, x1, y1):
+        a, b = X(x0), X(x1)
+        return (min(a, b), y0, max(a, b), y1)
+    koyu = tuple(max(0, c - 50) for c in renk)
+    if duran:
+        for dx in (-60, -35, 45, 70):
+            d.rounded_rectangle(box(dx * s - 9 * s, y - 70 * s, dx * s + 9 * s, y), radius=int(6 * s), fill=koyu + (A_,))
+        d.ellipse(box(-95 * s, y - 112 * s, 95 * s, y - 52 * s), fill=renk + (A_,))
+        hx, hy = X(-110 * s), y - 120 * s
+    else:
+        d.ellipse(box(-80 * s, y - 62 * s, 80 * s, y), fill=renk + (A_,))
+        d.ellipse(box(30 * s, y - 46 * s, 96 * s, y), fill=koyu + (A_,))
+        d.rounded_rectangle(box(-165 * s, y - 20 * s, -50 * s, y), radius=int(9 * s), fill=renk + (A_,))
+        d.ellipse(box(-175 * s, y - 20 * s, -145 * s, y), fill=koyu + (A_,))
+        hx, hy = X(-105 * s), y - 76 * s
+    hr = 34 * s
+    d.ellipse((hx - hr, hy - hr, hx + hr, hy + hr), fill=renk + (A_,))
+    sx = X(-105 * s - 34 * s)
+    d.ellipse((min(sx, X(-105 * s - 74 * s)), hy - 6 * s, max(sx, X(-105 * s - 74 * s)), hy + 24 * s), fill=renk + (A_,))
+    nx = X(-105 * s - 74 * s)
+    d.ellipse((nx - 9 * s, hy - 2 * s, nx + 9 * s, hy + 14 * s), fill=(30, 22, 20, A_))
+    ex = X(-105 * s - 12 * s)
+    d.ellipse((ex - 5 * s, hy - 12 * s, ex + 5 * s, hy - 2 * s), fill=(20, 16, 14, A_))
+    d.polygon([(X(-105 * s + 6 * s), hy - 24 * s), (X(-105 * s + 34 * s), hy - 10 * s), (X(-105 * s + 22 * s), hy + 34 * s)],
+              fill=koyu + (A_,))
+    sw = 16 * s * math.sin(faz * 7)
+    d.line([(X(78 * s), y - (90 if duran else 40) * s), (X(120 * s), y - (130 if duran else 80) * s + sw)], fill=renk + (A_,),
+           width=max(3, int(12 * s)))
+
+
+def _z_harfleri(fr, tl, noktalar, A_, boy=46):
+    f = font(ANTON, boy)
+    for k, (zx, zy) in enumerate(noktalar):
+        ph = (tl * 0.55 + k * 0.37) % 1
+        a = int(A_ * min(1.0, ph * 4) * (1 - ph))
+        atext(fr, (zx + ph * 40, zy - ph * 110), 'z', f, (230, 225, 255, a))
+
+
+def magara_dyn(t0=0.0, cy=1110, t_gencler=None, t_uyku=None, t_kopek=None, t_sarmasik=None, sarmasik_sure=2.0,
+               t_gunler=None, t_uyan=None, ac='#B9A7FF'):
+    """Dağ yamacında kemerli mağara ağzı; içeride yedi genç yatar, girişte Kıtmir bekler.
+    t_gencler: gençler belirir. t_uyku: 'z' harfleri. t_kopek: Kıtmir belirir. t_sarmasik: girişe sarmaşık sarkar
+    ('tam' = hazır). t_gunler: gökte güneş/ay döner (zaman geçer). t_uyan: gençler doğrulup ayağa kalkar.
+    Çizim cy-470 (dağ tepesi) ile 1480 arasında; t_gunler varsa gök yayı cy-640'a kadar çıkar."""
+    col = hexc(ac)
+    rng = random.Random(21)
+    taslar = [(rng.uniform(0, W), rng.uniform(cy - 380, 1460), rng.uniform(14, 40)) for _ in range(36)]
+    sira = [(420, 32, 0.54), (660, 32, 0.54), (390, 98, 0.64), (680, 98, 0.64), (265, 170, 0.74), (520, 170, 0.74), (775, 170, 0.74)]
+    yapraklar = [(rng.uniform(170, 910), rng.uniform(0.35, 1.0), rng.uniform(0, 6.28)) for _ in range(16)]
+    cx, ey, rx, ry = 540, cy - 60, 380, 280
+
+    def fn(fr, tl, dur):
+        a = _a(tl, dur, t0)
+        if a <= 0:
+            return
+        A_ = int(255 * a)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        if t_gunler is not None and tl > t_gunler:
+            u = tl - t_gunler
+            for k in range(2):
+                q = ((u * 0.9) + k * 0.5) % 1.0
+                gx = 120 + 840 * q
+                gy = cy - 470 - 170 * math.sin(math.pi * q)
+                gun = k == 0
+                r = 42 if gun else 34
+                comp(fr, with_alpha(blob('#FFE39A' if gun else '#CFD8FF', 220, 0.8), a * 0.8), gx - 110, gy - 110)
+                d = ImageDraw.Draw(fr, 'RGBA')
+                d.ellipse((gx - r, gy - r, gx + r, gy + r), fill=((255, 214, 90) if gun else (236, 236, 250)) + (A_,))
+        # dağ kütlesi
+        dag = [(0, 1480), (0, cy - 330), (150, cy - 400), (330, cy - 440), (540, cy - 470), (760, cy - 430), (930, cy - 380),
+               (1080, cy - 320), (1080, 1480)]
+        d.polygon(dag, fill=(74, 60, 72, A_))
+        for (tx, ty, tr) in taslar:
+            d.ellipse((tx - tr, ty - tr * 0.6, tx + tr, ty + tr * 0.6), fill=(88, 72, 86, A_))
+        d.line(dag[1:-1], fill=(110, 92, 108, A_), width=6)
+        # mağara ağzı (kemer)
+        pts = [(cx + rx * math.cos(math.radians(t)), ey + ry * math.sin(math.radians(t))) for t in range(180, 361, 6)]
+        pts += [(cx + rx, cy + 175), (cx - rx, cy + 175)]
+        d.polygon(pts, fill=(16, 12, 22, A_))
+        d.line(pts[:-2], fill=(54, 42, 56, A_), width=16)
+        # iç zemin ve hafif ışık
+        d.polygon([(cx - rx + 30, cy + 175), (cx + rx - 30, cy + 175), (cx + rx - 70, cy + 20), (cx - rx + 70, cy + 20)],
+                  fill=(40, 32, 46, A_))
+        comp(fr, with_alpha(blob(ac, 700, 0.35), a), cx - 350, cy - 300)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        # ön zemin (giriş önü)
+        d.rectangle((0, cy + 175, W, 1480), fill=(62, 50, 62, A_))
+        d.line([(0, cy + 175), (W, cy + 175)], fill=(96, 80, 96, A_), width=6)
+        # gençler
+        if t_gencler is not None and tl > t_gencler:
+            u = tl - t_gencler
+            ag = int(255 * clamp(u / 0.4) * a)
+            uyan = 0.0 if t_uyan is None else clamp((tl - t_uyan) / 0.5)
+            for i, (gx, gy, gs) in enumerate(sira):
+                if uyan > 0 and i >= 4:
+                    kisi(d, gx, cy + gy + 4, gs * 1.25 * (0.8 + 0.2 * eback(uyan)), GENC_RENK[i], int(ag * uyan),
+                         kol=0.25 + 0.5 * uyan)
+                    if uyan < 1:
+                        yatan(d, gx, cy + gy, gs, GENC_RENK[i], int(ag * (1 - uyan)))
+                elif uyan > 0:
+                    # arka sıradakiler doğrulup oturur
+                    kisi(d, gx, cy + gy + 4, gs * 0.9, GENC_RENK[i], int(ag * uyan), kol=0.2)
+                    if uyan < 1:
+                        yatan(d, gx, cy + gy, gs, GENC_RENK[i], int(ag * (1 - uyan)))
+                else:
+                    yatan(d, gx, cy + gy, gs, GENC_RENK[i], ag)
+            if t_uyku is not None and tl > t_uyku and uyan < 0.5:
+                az = int(ag * clamp((tl - t_uyku) / 0.4) * (1 - 2 * uyan))
+                _z_harfleri(fr, tl, [(gx - 125 * gs, cy + gy - 95 * gs) for (gx, gy, gs) in sira[::2]], az, boy=56)
+                d = ImageDraw.Draw(fr, 'RGBA')
+        # sarmaşık
+        if t_sarmasik is not None:
+            p = 1.0 if t_sarmasik == 'tam' else eo3(clamp((tl - t_sarmasik) / sarmasik_sure))
+            if p > 0:
+                for (sx, ln, ph) in yapraklar:
+                    ust = ey - ry * math.sqrt(max(0.0, 1 - ((sx - cx) / rx) ** 2))
+                    boy = ln * 300 * p
+                    sw = 6 * math.sin(tl * 1.3 + ph)
+                    d.line([(sx, ust), (sx + sw, ust + boy)], fill=(56, 120, 64, A_), width=5)
+                    for k in range(int(boy // 34)):
+                        lx, ly = sx + sw * (k * 34 / max(1, boy)), ust + 20 + k * 34
+                        sg = 1 if k % 2 else -1
+                        d.ellipse((lx + sg * 4 - 13, ly - 8, lx + sg * 4 + 13, ly + 8), fill=(78, 158, 84, A_))
+        # Kıtmir girişte
+        if t_kopek is not None and tl > t_kopek:
+            u = tl - t_kopek
+            ak = int(255 * clamp(u / 0.35) * a)
+            kopek(d, 850, cy + 268, 0.85 * (0.85 + 0.15 * eback(u / 0.45)), ak, yon=-1, faz=tl)
+    return Dyn(fn)
+
+
+def kacis_dyn(t0=0.0, cy=1250, t_yuru=0.0, yuru_sure=3.2, t_kopek=None, n=7):
+    """Ay ışığında şehir surlarından kaçan yedi genç; sağda mağaralı dağ. t_kopek: Kıtmir peşlerinden gelir.
+    Çizim cy-620 (ay) ile 1480 arasında."""
+    def fn(fr, tl, dur):
+        a = _a(tl, dur, t0)
+        if a <= 0:
+            return
+        A_ = int(255 * a)
+        comp(fr, with_alpha(blob('#DDE4FF', 300, 0.7), a), 860 - 150, cy - 560 - 150)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        d.ellipse((860 - 56, cy - 616, 860 + 56, cy - 504), fill=(240, 240, 252, A_))
+        d.ellipse((860 - 22, cy - 600, 860 + 70, cy - 516), fill=(0, 0, 0, 0))
+        # uzak tepeler
+        d.polygon([(0, cy), (0, cy - 140), (200, cy - 200), (420, cy - 150), (640, cy - 210), (820, cy - 170), (1080, cy - 230),
+                   (1080, cy)], fill=(40, 30, 60, A_))
+        # şehir surları (solda)
+        d.rectangle((0, cy - 260, 230, cy), fill=(96, 82, 104, A_))
+        for k in range(6):
+            d.rectangle((k * 40, cy - 290, k * 40 + 24, cy - 260), fill=(96, 82, 104, A_))
+        d.rectangle((150, cy - 340, 230, cy - 260), fill=(110, 94, 118, A_))
+        d.pieslice((60, cy - 150, 150, cy - 60), 180, 360, fill=(30, 22, 40, A_))
+        d.rectangle((60, cy - 105, 150, cy), fill=(30, 22, 40, A_))
+        # sağda mağaralı dağ
+        d.polygon([(760, cy), (900, cy - 300), (1000, cy - 360), (1080, cy - 330), (1080, cy)], fill=(70, 56, 72, A_))
+        d.pieslice((930, cy - 150, 1050, cy - 30), 180, 360, fill=(16, 12, 22, A_))
+        d.rectangle((930, cy - 90, 1050, cy), fill=(16, 12, 22, A_))
+        # yol / zemin
+        d.rectangle((0, cy, W, 1480), fill=(50, 40, 60, A_))
+        p = eo3(clamp((tl - t_yuru) / yuru_sure)) if tl > t_yuru else 0.0
+        for i in range(n):
+            x = 250 + i * 68 + 170 * p
+            bob = 6 * abs(math.sin(tl * 7 + i))
+            kisi(d, x, cy + 70 - bob, 0.82, GENC_RENK[i % len(GENC_RENK)], A_, kol=0.15)
+        if t_kopek is not None and tl > t_kopek:
+            u = tl - t_kopek
+            ak = int(255 * clamp(u / 0.3) * a)
+            kx = 120 + 190 * eo3(clamp(u / 1.2)) + 170 * p * 0.4
+            kopek(d, kx, cy + 75 - 4 * abs(math.sin(tl * 9)), 0.62, ak, yon=1, duran=True, faz=tl * 2)
+    return Dyn(fn)
+
+
+def heykel(d, x, base, s, A_):
+    """Taş put (yüzsüz, gri) ve kaidesi. Çizim base-470*s ile base arasında."""
+    tas, koyu = (168, 168, 178, A_), (132, 132, 144, A_)
+    d.rectangle((x - 90 * s, base - 150 * s, x + 90 * s, base), fill=koyu)
+    d.rectangle((x - 105 * s, base - 165 * s, x + 105 * s, base - 145 * s), fill=tas)
+    b = base - 165 * s
+    d.polygon([(x - 40 * s, b), (x + 40 * s, b), (x + 30 * s, b - 200 * s), (x - 30 * s, b - 200 * s)], fill=tas)
+    for sg in (-1, 1):
+        d.line([(x + sg * 30 * s, b - 185 * s), (x + sg * 75 * s, b - 250 * s)], fill=tas, width=max(4, int(18 * s)))
+    d.ellipse((x - 32 * s, b - 268 * s, x + 32 * s, b - 204 * s), fill=tas)
+    d.polygon([(x - 30 * s, b - 250 * s), (x, b - 305 * s), (x + 30 * s, b - 250 * s)], fill=koyu)
+
+
+def put_dyn(t0=0.0, base=1320, t_kral=None, t_gencler=None, t_hayir=None, ac='#B9A7FF'):
+    """Sütunlu meydan: ortada taş put, solda emreden kral, sağda karşı çıkan gençler (kollar aşağıda).
+    t_hayir: gençlerin üstünde kırmızı çarpı. Çizim base-560 ile base+150 arasında."""
+    def fn(fr, tl, dur):
+        a = _a(tl, dur, t0)
+        if a <= 0:
+            return
+        A_ = int(255 * a)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        d.rectangle((0, base, W, base + 150), fill=(70, 56, 70, A_))
+        for x in (90, 990):
+            d.rectangle((x - 26, base - 520, x + 26, base), fill=(196, 182, 160, A_))
+            d.rectangle((x - 40, base - 540, x + 40, base - 516), fill=(210, 196, 172, A_))
+        d.rectangle((40, base - 560, 1040, base - 538), fill=(210, 196, 172, A_))
+        comp(fr, with_alpha(blob(ac, 520, 0.4), a), 540 - 260, base - 520)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        heykel(d, 540, base, 1.15, A_)
+        if t_kral is not None and tl > t_kral:
+            u = tl - t_kral
+            kisi(d, 230, base + 60, 1.45 * (0.85 + 0.15 * eback(u / 0.4)), (120, 36, 60),
+                 int(255 * clamp(u / 0.3) * a), tip='kral', kol=0.9)
+        if t_gencler is not None and tl > t_gencler:
+            for i, x in enumerate((780, 870, 960)):
+                u = tl - t_gencler - i * 0.12
+                if u <= 0:
+                    continue
+                kisi(d, x, base + 60, 1.05 * (0.85 + 0.15 * eback(u / 0.4)), GENC_RENK[i],
+                     int(255 * clamp(u / 0.3) * a), kol=0.0)
+        if t_hayir is not None and tl > t_hayir:
+            u = tl - t_hayir
+            ah = int(255 * clamp(u / 0.25) * a)
+            sc = 0.6 + 0.4 * eback(u / 0.4)
+            hx, hy, r = 870, base - 330, 60 * sc
+            d.line([(hx - r, hy - r), (hx + r, hy + r)], fill=(235, 70, 70, ah), width=int(22 * sc))
+            d.line([(hx - r, hy + r), (hx + r, hy - r)], fill=(235, 70, 70, ah), width=int(22 * sc))
+    return Dyn(fn)
+
+
+def sikke_ciz(d, cx, cy, R, A_, sx=1.0):
+    """Eski gümüş para: tırtıklı kenar, ortada taç, çevresinde nokta dizisi, yer yer kararmış."""
+    d.ellipse((cx - R * sx, cy - R, cx + R * sx, cy + R), fill=(150, 152, 160, A_))
+    r1, r2, r3 = R * 0.94, R * 0.8, R * 0.87
+    d.ellipse((cx - r1 * sx, cy - r1, cx + r1 * sx, cy + r1), fill=(196, 198, 206, A_))
+    d.ellipse((cx - r2 * sx, cy - r2, cx + r2 * sx, cy + r2), outline=(150, 152, 160, A_), width=max(2, int(R * 0.03)))
+    for k in range(28):
+        t = k / 28 * 2 * math.pi
+        px, py = cx + r3 * sx * math.cos(t), cy + r3 * math.sin(t)
+        r = R * 0.025
+        d.ellipse((px - r * sx, py - r, px + r * sx, py + r), fill=(128, 130, 140, A_))
+    if sx > 0.5:
+        k = R * 0.42 * sx
+        y0 = cy + R * 0.18
+        d.polygon([(cx - k, y0), (cx - k, cy - R * 0.25), (cx - k * 0.5, cy), (cx, cy - R * 0.38), (cx + k * 0.5, cy),
+                   (cx + k, cy - R * 0.25), (cx + k, y0)], fill=(140, 142, 152, A_))
+        d.rectangle((cx - k, y0, cx + k, y0 + R * 0.12), fill=(140, 142, 152, A_))
+        for (px, py, r) in ((-0.45, 0.4, 0.12), (0.35, -0.5, 0.09), (0.55, 0.3, 0.07)):
+            d.ellipse((cx + px * R * sx - r * R * sx, cy + py * R - r * R, cx + px * R * sx + r * R * sx, cy + py * R + r * R),
+                      fill=(110, 118, 108, int(A_ * 0.55)))
+
+
+def sikke_dyn(cx=540, cy=800, R=170, t0=0.0, yan=()):
+    """Dönerek beliren eski gümüş para; yan: [(x, y, R, t)] küçük paralar."""
+    def fn(fr, tl, dur):
+        u = tl - t0
+        if u <= 0:
+            return
+        a = clamp(u / 0.25) * out_alpha(tl, dur)
+        A_ = int(255 * a)
+        comp(fr, with_alpha(blob('#E6ECFF', int(R * 3), 0.45), a), cx - R * 1.5, cy - R * 1.5)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        spin = abs(math.cos(min(1.0, u / 0.9) * math.pi * 2)) if u < 0.9 else 1.0
+        sikke_ciz(d, cx, cy, R, A_, max(0.08, spin))
+        for (x, y, r, t) in yan:
+            if tl > t0 + t:
+                ak = int(255 * clamp((tl - t0 - t) / 0.25) * out_alpha(tl, dur))
+                sikke_ciz(d, x, y, r, ak)
+    return Dyn(fn)
+
+
+def firin_dyn(t0=0.0, base=1320, t_yemliha=0.0, t_para=None, t_soru=None, ac='#B9A7FF'):
+    """Taş fırın ve tezgâh: arkada fırıncı (beyaz külah), solda Yemliha. t_para: Yemliha'nın elinde eski para parlar.
+    t_soru: fırıncının üstünde '?' belirir. Çizim base-520 ile base+150 arasında."""
+    col = hexc(ac)
+
+    def fn(fr, tl, dur):
+        a = _a(tl, dur, t0)
+        if a <= 0:
+            return
+        A_ = int(255 * a)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        d.rectangle((0, base, W, base + 150), fill=(92, 70, 56, A_))
+        # taş fırın (sağda)
+        d.pieslice((600, base - 470, 1040, base - 30), 180, 360, fill=(170, 120, 92, A_))
+        d.rectangle((600, base - 250, 1040, base), fill=(170, 120, 92, A_))
+        for k in range(5):
+            d.arc((600 + 10, base - 470 + 10 + k * 4, 1040 - 10, base - 30 - k * 4), 200, 340, fill=(150, 102, 78, A_), width=3)
+        d.pieslice((730, base - 250, 910, base - 70), 180, 360, fill=(36, 20, 16, A_))
+        d.rectangle((730, base - 160, 910, base - 40), fill=(36, 20, 16, A_))
+        g = 0.7 + 0.3 * math.sin(tl * 9)
+        comp(fr, with_alpha(blob('#FF9A3C', 260, 0.9), a * g), 820 - 130, base - 130 - 130)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        for k in range(5):
+            fx = 760 + k * 30
+            fh = 50 + 22 * math.sin(tl * 10 + k)
+            d.polygon([(fx - 18, base - 40), (fx + 18, base - 40), (fx, base - 40 - fh)], fill=(255, 150 - k * 10, 40, A_))
+        # fırıncı (tezgâhın arkasında)
+        kisi(d, 450, base - 20, 1.45, (226, 222, 214), A_, tip='vezir', kol=0.35)
+        # tezgâh ve ekmekler
+        d.rectangle((250, base - 170, 640, base - 128), fill=(140, 96, 60, A_))
+        d.rectangle((262, base - 128, 628, base), fill=(116, 78, 50, A_))
+        for k in range(4):
+            bx = 300 + k * 88
+            d.ellipse((bx - 38, base - 214, bx + 38, base - 166), fill=(214, 156, 80, A_))
+            d.arc((bx - 24, base - 208, bx + 24, base - 176), 200, 340, fill=(240, 196, 120, A_), width=4)
+        # Yemliha
+        if tl > t_yemliha:
+            u = tl - t_yemliha
+            ay = int(255 * clamp(u / 0.3) * a)
+            kisi(d, 150, base + 60, 1.3 * (0.85 + 0.15 * eback(u / 0.4)), GENC_RENK[1], ay, kol=0.55)
+            if t_para is not None and tl > t_para:
+                v = tl - t_para
+                ap = int(255 * clamp(v / 0.25) * a)
+                px, py = 150 + 46 * 1.3 + 20 * 1.3, base + 60 - 210 * 1.3 + 70 * 1.3 - 10
+                comp(fr, with_alpha(blob('#E6ECFF', 160, 0.8), ap / 255 * (0.7 + 0.3 * math.sin(tl * 6))), px - 80, py - 80)
+                d = ImageDraw.Draw(fr, 'RGBA')
+                sikke_ciz(d, px, py, 30 * (0.7 + 0.3 * eback(v / 0.4)), ap)
+        if t_soru is not None and tl > t_soru:
+            u = tl - t_soru
+            aq = clamp(u / 0.3) * a
+            sq = 0.6 + 0.4 * eback(u / 0.45)
+            fq = font(ANTON, int(170 * sq))
+            qx, qy = 450, base - 500
+            comp(fr, with_alpha(blob(ac, 280, 0.6), aq * (0.7 + 0.3 * math.sin(tl * 4))), qx - 140, qy - 140)
+            atext(fr, (qx - fq.getlength('?') / 2, qy - 110 * sq), '?', fq, (col[0], col[1], col[2], int(255 * aq)))
+    return Dyn(fn)
