@@ -9,13 +9,13 @@ BOLUM = dict(
     hiz=1.12,
     satirlar=[
         'Gençler tam üç yüz dokuz yıl uyumuştu! Anadolu Efsaneleri: Yedi Uyurlar, üçüncü bölüm.',
-        'Anlatıya göre çarşıdakiler, Yemliha’nın hazine bulduğunu sanıp onu hükümdara götürür.',
+        'Anlatıya göre halk, Yemliha’nın hazine bulduğunu sanıp onu hükümdara götürür.',
         'Zalim Dakyanus çoktan ölmüştür. Yeni hükümdar adildir ve Yemliha’yı dinler.',
         'Hükümdar ve halk mağaraya gider. Kur’an’a göre gençler orada üç yüz dokuz yıl kalmıştır.',
-        'Gençler her şeyi anlatır, sonra son kez huzurla uykuya dalarlar. Oraya bir mabet yapılır.',
+        'Gençler son kez, huzurla uykuya dalar. Oraya bir mabet yapılır.',
         'Bugün Efes, Tarsus ve Afşin’de, Yedi Uyurlar mağarası diye bilinen yerler var. Yeni efsane yarın, takip et!',
     ],
-    ek={3: 0.3, 4: 0.4},
+    ek={3: 0.2, 4: 0.3},
     aciklama='''Gençler tam 309 yıl uyumuştu! 😴⏳ Anadolu Efsaneleri: Yedi Uyurlar — son bölüm
 
 Anlatıya göre çarşıdakiler, eski parayı gören Yemliha’nın hazine bulduğunu sanıp onu hükümdara götürür. Zalim Dakyanus çoktan ölmüştür; yeni hükümdar adildir ve Yemliha’yı dinler. Hükümdar ve halk mağaraya gider. Gençler her şeyi anlatır, sonra mağarada son kez, huzurla uykuya dalarlar. Oraya bir mabet yapılır.
@@ -50,7 +50,7 @@ def kur(T):
                      B(['Herkes mağaraya *gitti*'], 400, 0.0, 54, ac),
                      counter(lambda v: f'{int(v)} YIL', 309, 560, T.kel(3, 'üç yüz'), 1.0, 116, ac, sfx='ding')]),
         Scene(d[4], [magara_dyn(0.0, 1150, t_gencler=0.0, t_uyku=T.kel(4, 'uykuya'), t_kopek=0.0, t_sarmasik='tam', ac=ac),
-                     B(['Son kez, *huzurla*…'], 420, T.kel(4, 'Sonra'), 60, ac),
+                     B(['Son kez, *huzurla*…'], 420, T.kel(4, 'son kez'), 60, ac),
                      M('Oraya bir mabet yapıldı', 570, T.kel(4, 'mabet'), 42)]),
         Scene(d[5], [magara_dyn(0.0, 1190, t_sarmasik='tam', ac=ac),
                      chip('BUGÜN ANADOLU’DA', ac, 400, 0.0),
