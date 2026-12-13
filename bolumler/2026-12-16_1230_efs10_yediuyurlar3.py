@@ -9,16 +9,16 @@ BOLUM = dict(
     hiz=1.12,
     satirlar=[
         'Gençler tam üç yüz dokuz yıl uyumuştu! Anadolu Efsaneleri: Yedi Uyurlar, üçüncü bölüm.',
-        'Anlatıya göre çarşıdakiler, Yemliha’nın bir hazine bulduğunu sanar. Onu hükümdarın huzuruna götürürler.',
-        'Zalim Dakyanus çoktan ölmüştür. Yeni hükümdar adil biridir ve Yemliha’yı dikkatle dinler.',
-        'Hükümdar ve halk mağaraya gider. Kur’an’a göre gençler, mağarada üç yüz dokuz yıl kalmıştır.',
-        'Gençler halka her şeyi anlatır. Sonra mağarada son kez, huzurla uykuya dalarlar. Oraya bir mabet yapılır.',
-        'Bugün Efes, Tarsus ve Afşin’de, Yedi Uyurlar’ın mağarası diye bilinen yerler var. Yeni efsane yarın, takip et!',
+        'Anlatıya göre çarşıdakiler, Yemliha’nın hazine bulduğunu sanıp onu hükümdara götürür.',
+        'Zalim Dakyanus çoktan ölmüştür. Yeni hükümdar adildir ve Yemliha’yı dinler.',
+        'Hükümdar ve halk mağaraya gider. Kur’an’a göre gençler orada üç yüz dokuz yıl kalmıştır.',
+        'Gençler her şeyi anlatır, sonra son kez huzurla uykuya dalarlar. Oraya bir mabet yapılır.',
+        'Bugün Efes, Tarsus ve Afşin’de, Yedi Uyurlar mağarası diye bilinen yerler var. Yeni efsane yarın, takip et!',
     ],
-    ek={3: 0.5, 4: 0.6},
+    ek={3: 0.3, 4: 0.4},
     aciklama='''Gençler tam 309 yıl uyumuştu! 😴⏳ Anadolu Efsaneleri: Yedi Uyurlar — son bölüm
 
-Anlatıya göre çarşıdakiler, eski parayı gören Yemliha’nın bir hazine bulduğunu sanar ve onu hükümdarın huzuruna götürür. Zalim Dakyanus çoktan ölmüştür; yeni hükümdar adil biridir ve Yemliha’yı dikkatle dinler. Hükümdar ve halk mağaraya gider. Gençler halka her şeyi anlatır, sonra mağarada son kez, huzurla uykuya dalarlar. Oraya bir mabet yapılır.
+Anlatıya göre çarşıdakiler, eski parayı gören Yemliha’nın hazine bulduğunu sanıp onu hükümdara götürür. Zalim Dakyanus çoktan ölmüştür; yeni hükümdar adildir ve Yemliha’yı dinler. Hükümdar ve halk mağaraya gider. Gençler her şeyi anlatır, sonra mağarada son kez, huzurla uykuya dalarlar. Oraya bir mabet yapılır.
 
 📖 Kur’an-ı Kerim’e göre (Kehf Suresi, 25. ayet) gençler mağarada 300 yıl kaldı, buna 9 yıl daha eklendi: 309 yıl. Hristiyan anlatımlarında süre farklıdır; uykunun yaklaşık 200 yıl sürdüğünü söyleyenler de var.
 📍 Anadolu’da Efes, Tarsus ve Afşin (Kahramanmaraş), Yedi Uyurlar’ın mağarası olarak gösterilen yerler arasında.
@@ -37,14 +37,14 @@ def kur(T):
         Scene(d[0], [magara_dyn(-0.3, 1110, t_gencler=-0.3, t_uyku=-0.3, t_kopek=-0.3, t_sarmasik='tam', ac=ac),
                      A(['309 YIL', '*UYUMUŞLARDI!*'], 480, -0.2, 112, ac, sfx='whoosh'),
                      chip(f'{DIZI} • YEDİ UYURLAR 3', ac, 1445, T.kel(0, 'Anadolu'))]),
-        Scene(d[1], [bizans_saray_dyn(0.0, 1300, t_kral=T.kel(1, 'hükümdarın')),
+        Scene(d[1], [bizans_saray_dyn(0.0, 1300, t_kral=T.kel(1, 'hükümdara')),
                      kisi_dyn(720, 1370, 1.3, GENC_RENK[1], 0.0, kol=0.55),
                      B(['“*Hazine* mi buldun?”'], 420, T.kel(1, 'hazine'), 60, ac),
                      sikke_dyn(540, 600, 90, T.kel(1, 'Yemliha'))]),
         Scene(d[2], [bizans_saray_dyn(0.0, 1300, t_kral=0.0),
                      kisi_dyn(720, 1370, 1.3, GENC_RENK[1], 0.0, kol=0.3),
                      B(['Dakyanus *çoktan* ölmüştü'], 420, 0.0, 56, ac),
-                     M('Yeni hükümdar adil biriydi', 580, T.kel(2, 'Yeni'), 42)]),
+                     M('Yeni hükümdar adildi', 580, T.kel(2, 'Yeni'), 42)]),
         Scene(d[3], [magara_dyn(0.0, 1150, t_gencler=0.0, t_kopek=0.0, t_sarmasik='tam', t_uyan=-1.0, ac=ac),
                      kisi_dyn(130, 1450, 1.05, (120, 36, 60), 0.1, tip='kral', kol=0.6),
                      B(['Herkes mağaraya *gitti*'], 400, 0.0, 54, ac),
