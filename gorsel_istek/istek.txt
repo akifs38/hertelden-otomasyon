@@ -1,13 +1,11 @@
-il13_bitlis
-Nemrut Krater Gölü
-Nemrut caldera
-Nemrut Gölü
-Süphan Dağı
-Ahlat mezarlığı
-Ahlat Seljuk cemetery
-Tatvan feribot
-Lake Van ferry
-Büryan
-Bitlis Kalesi
-Bitlis
-Tatvan
+il13_bitlis_2
+Büryan kebabı
+Bitlis büryan
+Siirt büryan
+Büryan kebap
+Kuyu kebabı
+Tatvan ferry
+Tatvan train
+Nemrut Ilıgöl
+Ahlat kümbet
+Nemrut volcano Tatvan
