@@ -21,7 +21,7 @@ CUNDA = 'File:Cunda Adası 01.jpg'
 BOLUM = dict(
     kimlik='il10_balikesir',
     zaman='2026-12-13 18:00',
-    baslik='10 Balıkesir: Marmara adını nereden alıyor?',
+    baslik='10 Balıkesir: Denize adını veren taş',
     bicim='belgesel',
     ses='Puck',
     hiz=1.08,
@@ -31,8 +31,8 @@ BOLUM = dict(
     renk='#4FD1E8',
     sonraki=('11', 'Bilecik'),
     vuruslar=[
-        Vurus('Marmara Denizi adını nereden alıyor? Cevabı videonun sonunda.',
-              kanca=['MARMARA ADINI', '*NEREDEN ALIYOR?*'],
+        Vurus('Koca bir deniz, adını bir taştan alır mı? Cevabı videonun sonunda.',
+              kanca=['DENİZE ADINI', '*BİR TAŞ VERDİ*'],
               gorsel=[Foto(KANCA, odak=(0.5, 0.4), zoom=(1.0, 1.12))]),
         Vurus('Plaka on: Balıkesir. İşte bilmediğin beş şey.',
               harita=True,
@@ -77,7 +77,7 @@ BOLUM = dict(
               kapanis=True,
               gorsel=[Foto(CUNDA, odak=(0.5, 0.5), zoom=(1.0, 1.1))]),
     ],
-    aciklama='''Marmara Denizi adını nereden alıyor? 🌊 Plaka 10: Balıkesir!
+    aciklama='''Koca bir deniz, adını bir taştan alır mı? 🌊 Plaka 10: Balıkesir!
 
 1️⃣ Manyas’taki Kuşcenneti Milli Parkı, Avrupa Konseyi’nin A sınıfı Avrupa Diploması’nı alan Türkiye’deki tek korunan alan. Diplomayı ilk kez 1976’da aldı.
 2️⃣ Dünyadaki bor rezervlerinin %73’ü Türkiye’de. En büyük yataklardan biri Balıkesir’in Bigadiç ilçesinde.
