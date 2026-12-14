@@ -1,0 +1,47 @@
+name: Görsel üret
+
+# gorsel_uret/istek.json değişince Gemini (Nano Banana) ile görsel üretir
+# ve "gorsel-<etiket>" Release'ine koyar.
+on:
+  push:
+    branches: [main]
+    paths: ['gorsel_uret/istek.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gorsel-uret
+  cancel-in-progress: false
+
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install pillow
+
+      - name: Üret
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python araclar/gorsel_uret.py gorsel_uret/istek.json cikti
+
+      - name: Release'e koy
+        run: |
+          ETIKET=$(python -c "import json;print(json.load(open('gorsel_uret/istek.json'))['etiket'])")
+          TAG="gorsel-$ETIKET"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" cikti/* --clobber
+            gh release edit "$TAG" --notes-file cikti/notlar.md
+          else
+            gh release create "$TAG" cikti/* --prerelease --title "Görsel: $ETIKET" --notes-file cikti/notlar.md
+          fi
