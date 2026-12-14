@@ -9,7 +9,7 @@ ORMAN3 = 'File:Bolu Dağı ve Kar.jpg'
 GOLCUK = 'File:Bolu Gölcük Tabiat Parkı ve göl evi.jpg'
 SULUKLU = 'File:Sülüklü Göl Tabiat Parkı 01.jpg'
 SULUKLU2 = 'File:Sülüklü Göl 1.jpg'
-CAMI = 'File:Mudurnu Yıldırım Bayezid Mosque in 2007 7329.jpg'
+CAMI = 'File:Mudurnu Yıldırım Bayezid Mosque in 2007 7400.jpg'
 CAMI_IC = 'File:Mudurnu Yildirim Beyazit Mosque june 2019 2873.jpg'
 MUDURNU = 'File:Mudurnu street view in 2019 2850.jpg'
 ABANT = 'File:Bolu Nefis Abant Gölü Tabiat Parkı Manzarası.jpg'
@@ -55,7 +55,7 @@ BOLUM = dict(
               'Tarihî Ahi kasabası Mudurnu, UNESCO Geçici Listesi’nde.',
               baslik='Ahilerin kasabası',
               gorsel=[Konum('Mudurnu', 40.4667, 31.2000),
-                      Foto(CAMI, odak=(0.45, 0.5), zoom=(1.0, 1.12), kel='Külliyesi'),
+                      Foto(CAMI, odak=(0.42, 0.5), zoom=(1.0, 1.12), kel='Külliyesi'),
                       Foto(CAMI_IC, odak=(0.5, 0.45), kel='Tarihî'),
                       Foto(MUDURNU, odak=(0.5, 0.5), zoom=(1.0, 1.12), kel='UNESCO')],
               sayi=Sayi(yazi='1382', etiket='Yıldırım Bayezid Külliyesi', kel='bin üç')),
