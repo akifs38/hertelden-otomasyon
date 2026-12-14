@@ -747,3 +747,258 @@ def firin_dyn(t0=0.0, base=1320, t_yemliha=0.0, t_para=None, t_soru=None, ac='#B
             comp(fr, with_alpha(blob(ac, 280, 0.6), aq * (0.7 + 0.3 * math.sin(tl * 4))), qx - 140, qy - 140)
             atext(fr, (qx - fq.getlength('?') / 2, qy - 110 * sq), '?', fq, (col[0], col[1], col[2], int(255 * aq)))
     return Dyn(fn)
+
+
+# ------------------------------------------------------------ Erciyes ile Ali Dağı: karlı dağ, ejderha, oba, bey, yiğit, gelinlik
+def ejderha(d, x, y, s, A_, faz=0.0, renk=(70, 150, 96), yon=-1):
+    """Sembolik, sevimli-ürkütücü ejderha silueti (yüzsüz, kanatlı, kıvrık kuyruklu).
+    (x, y): gövdenin alt ortası. yon=-1: başı solda. Çizim x±190*s, y-230*s ile y arasında."""
+    def X(dx):
+        return x + yon * -dx
+    koyu = tuple(max(0, c - 45) for c in renk)
+    # kuyruk (S kıvrımı)
+    pts = []
+    for k in range(18):
+        q = k / 17
+        pts.append((X(60 * s + q * 130 * s), y - 30 * s - math.sin(q * 3.2 + faz) * 34 * s - q * 30 * s))
+    for k, (px, py) in enumerate(pts):
+        r = (20 - 14 * k / 18) * s
+        d.ellipse((px - r, py - r, px + r, py + r), fill=renk + (A_,))
+    tx, ty = pts[-1]
+    d.polygon([(tx, ty - 14 * s), (X(205 * s), ty - 4 * s), (tx, ty + 12 * s)], fill=koyu + (A_,))
+    # kanat (arkada)
+    kan = 0.5 + 0.5 * math.sin(faz * 1.6)
+    ky = y - 120 * s - 40 * s * kan
+    d.polygon([(X(-10 * s), y - 80 * s), (X(30 * s), ky - 70 * s), (X(90 * s), ky - 20 * s), (X(130 * s), ky + 10 * s),
+               (X(70 * s), y - 70 * s)], fill=koyu + (A_,))
+    # gövde
+    d.ellipse((min(X(-70 * s), X(90 * s)), y - 100 * s, max(X(-70 * s), X(90 * s)), y - 10 * s), fill=renk + (A_,))
+    for dx in (-40, 50):
+        d.rounded_rectangle((min(X(dx * s - 12 * s), X(dx * s + 12 * s)), y - 40 * s, max(X(dx * s - 12 * s), X(dx * s + 12 * s)), y),
+                            radius=int(6 * s), fill=koyu + (A_,))
+    # sırt dikenleri
+    for k in range(5):
+        bx = X(-40 * s + k * 28 * s)
+        by = y - 100 * s + abs(k - 2) * 6 * s
+        d.polygon([(bx - 10 * s, by + 6 * s), (bx, by - 22 * s), (bx + 10 * s, by + 6 * s)], fill=(226, 190, 80, A_))
+    # boyun + baş
+    nx, ny = X(-95 * s), y - 150 * s
+    d.line([(X(-50 * s), y - 70 * s), (nx, ny)], fill=renk + (A_,), width=max(4, int(34 * s)))
+    hr = 30 * s
+    d.ellipse((nx - hr, ny - hr * 0.8, nx + hr, ny + hr * 0.8), fill=renk + (A_,))
+    mx = X(-135 * s)
+    d.polygon([(nx, ny - hr * 0.6), (mx, ny - 6 * s), (mx, ny + 14 * s), (nx, ny + hr * 0.7)], fill=renk + (A_,))
+    for dx in (-80, -100):
+        d.polygon([(X(dx * s), ny - hr * 0.6), (X((dx + 14) * s), ny - hr * 1.7), (X((dx + 22) * s), ny - hr * 0.5)],
+                  fill=(226, 190, 80, A_))
+    ex = X(-108 * s)
+    d.ellipse((ex - 5 * s, ny - 10 * s, ex + 5 * s, ny), fill=(255, 220, 90, A_))
+    return mx, ny + 4 * s  # ağız noktası
+
+
+def _alev_dili(d, x0, y0, x1, y1, w, A_, tl):
+    """(x0,y0)'dan (x1,y1)'e uzanan dalgalı alev dili (dış turuncu, iç sarı)."""
+    for kat, (renk, oran) in enumerate([((255, 110, 30), 1.0), ((255, 190, 60), 0.62), ((255, 245, 200), 0.3)]):
+        pts_ust, pts_alt = [], []
+        for k in range(14):
+            q = k / 13
+            cx = x0 + (x1 - x0) * q
+            cy = y0 + (y1 - y0) * q + math.sin(q * 9 - tl * 14 + kat) * 8 * q
+            ww = w * oran * (0.25 + 0.75 * math.sin(q * math.pi * 0.9 + 0.15)) * (0.85 + 0.15 * math.sin(tl * 17 + k))
+            pts_ust.append((cx, cy - ww))
+            pts_alt.append((cx, cy + ww))
+        d.polygon(pts_ust + pts_alt[::-1], fill=renk + (int(A_ * (0.95 if kat else 0.85)),))
+
+
+def erciyes_dyn(t0=0.0, cy=1300, peak=700, t_ejder=None, t_ates=None, ac='#FF9A62', s_ejder=0.85):
+    """Erciyes: geniş tabanlı, karlı, iki zirveli volkanik dağ. t_ejder: zirvede ejderha belirir;
+    t_ates: ejderha göğe doğru alev püskürtür (kimseye değil). Çizim peak-240 ile cy+170 arasında."""
+    L = [(540, peak), (470, peak + 40), (380, peak + 150), (250, peak + 330), (90, peak + 500), (0, peak + 560)]
+    R = [(540, peak), (610, peak + 60), (660, peak + 50), (720, peak + 130), (860, peak + 330), (1000, peak + 480), (1080, peak + 520)]
+    rng = random.Random(21)
+    kar_dil = [(rng.uniform(-1, 1), rng.uniform(0.6, 1.0)) for _ in range(9)]
+
+    def edge(pts, y):
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            if y0 <= y <= y1:
+                return x0 + (x1 - x0) * (y - y0) / max(1e-6, y1 - y0)
+        return pts[-1][0]
+
+    def fn(fr, tl, dur):
+        a = _a(tl, dur, t0)
+        if a <= 0:
+            return
+        A_ = int(255 * a)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        # arkadaki uzak dağlar
+        d.polygon([(0, cy), (0, peak + 430), (160, peak + 380), (300, peak + 450), (0, cy)], fill=(52, 44, 70, A_))
+        d.polygon([(760, cy), (940, peak + 400), (1080, peak + 360), (1080, cy)], fill=(52, 44, 70, A_))
+        # ana dağ
+        d.polygon([(0, cy)] + L[::-1] + R[1:] + [(1080, cy)], fill=(88, 76, 104, A_))
+        d.polygon([(540, peak), (610, peak + 60), (720, peak + 130), (860, peak + 330), (700, peak + 260), (600, peak + 120)],
+                  fill=(70, 60, 86, A_))
+        # kar örtüsü (dilli alt kenar)
+        ys = peak + 250
+        xl, xr = edge(L, ys), edge(R, ys)
+        pts = [(x, y) for (x, y) in R if y < ys] + [(xr, ys)]
+        n = len(kar_dil)
+        for k, (jit, uz) in enumerate(kar_dil):
+            x = xr - (xr - xl) * (k + 0.5) / n
+            pts.append((x + jit * 8, ys + (70 * uz if k % 2 else -10)))
+        pts += [(xl, ys)] + [(x, y) for (x, y) in L[::-1] if y < ys]
+        d.polygon(pts, fill=(238, 243, 255, A_))
+        d.polygon([(540, peak), (610, peak + 60), (660, peak + 50), (700, peak + 110), (610, peak + 130), (560, peak + 70)],
+                  fill=(206, 216, 238, A_))
+        # ön tepeler
+        d.polygon([(0, cy), (0, cy - 90), (240, cy - 140), (520, cy - 100), (780, cy - 150), (1080, cy - 110), (1080, cy)],
+                  fill=(44, 36, 58, A_))
+        d.rectangle((0, cy, W, cy + 170), fill=(36, 30, 48, A_))
+        if t_ejder is not None and tl > t_ejder:
+            u = tl - t_ejder
+            ae = int(255 * clamp(u / 0.35) * out_alpha(tl, dur))
+            sc = s_ejder * (0.8 + 0.2 * eback(clamp(u / 0.5)))
+            ex, ey = 600, peak + 30 - 6 * math.sin(tl * 2.2)
+            if t_ates is not None and tl > t_ates:
+                g = clamp((tl - t_ates) / 0.3) * a
+                comp(fr, with_alpha(blob(ac, 560, 0.55), g * (0.8 + 0.2 * math.sin(tl * 9))), ex - 380, ey - 420)
+            mx, my = ejderha(d, ex, ey, sc, ae, faz=tl * 2.5)
+            if t_ates is not None and tl > t_ates:
+                ua = clamp((tl - t_ates) / 0.4)
+                uz = 230 * sc * ua
+                _alev_dili(d, mx, my, mx - uz * 0.9, my - uz * 0.38, 30 * sc, int(ae * ua), tl)
+    return Dyn(fn)
+
+
+def yurt(d, x, base, w, A_, renk=(214, 196, 160), kapi=(150, 60, 50)):
+    """Topak ev (Türkmen çadırı): yuvarlak kubbe, desenli şerit, kapı. Çizim base-0.95*w ile base arasında."""
+    h = 0.55 * w
+    d.rectangle((x - w / 2, base - h, x + w / 2, base), fill=renk + (A_,))
+    d.pieslice((x - w / 2, base - h - 0.42 * w, x + w / 2, base - h + 0.42 * w), 180, 360, fill=renk + (A_,))
+    koyu = tuple(max(0, c - 40) for c in renk)
+    d.rectangle((x - w / 2, base - h * 0.62, x + w / 2, base - h * 0.5), fill=(170, 60, 56, A_))
+    for k in range(6):
+        px = x - w / 2 + (k + 0.5) * w / 6
+        d.polygon([(px - w * 0.03, base - h * 0.56), (px, base - h * 0.62), (px + w * 0.03, base - h * 0.56), (px, base - h * 0.5)],
+                  fill=(240, 200, 90, A_))
+    d.rounded_rectangle((x - w * 0.11, base - h * 0.45, x + w * 0.11, base), radius=int(w * 0.05), fill=kapi + (A_,))
+    d.ellipse((x - w * 0.09, base - h - 0.45 * w, x + w * 0.09, base - h - 0.37 * w), fill=koyu + (A_,))
+
+
+def oba_dyn(t0=0.0, base=1330, uzak_dag=True):
+    """Ercişler obası: arkada karlı dağ silueti, önde üç topak ev ve çimen. Çizim base-560 ile base+150 arasında."""
+    def fn(fr, tl, dur):
+        a = _a(tl, dur, t0)
+        if a <= 0:
+            return
+        A_ = int(255 * a)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        if uzak_dag:
+            d.polygon([(380, base - 160), (700, base - 560), (760, base - 540), (1080, base - 250), (1080, base - 160)],
+                      fill=(72, 64, 92, A_))
+            d.polygon([(640, base - 485), (700, base - 560), (760, base - 540), (812, base - 488), (770, base - 470),
+                       (730, base - 492), (690, base - 466)], fill=(232, 238, 252, A_))
+        d.polygon([(0, base - 120), (300, base - 170), (640, base - 140), (1080, base - 190), (1080, base + 150), (0, base + 150)],
+                  fill=(62, 92, 62, A_))
+        d.rectangle((0, base, W, base + 150), fill=(54, 80, 54, A_))
+        yurt(d, 170, base - 40, 230, A_)
+        yurt(d, 900, base - 60, 200, A_, renk=(200, 180, 146))
+        yurt(d, 540, base - 90, 170, A_, renk=(190, 172, 140), kapi=(120, 52, 46))
+        # duman
+        for k in range(4):
+            ph = (tl * 0.35 + k * 0.25) % 1
+            d.ellipse((540 - 22 + ph * 30, base - 300 - ph * 140, 540 + 22 + ph * 30, base - 260 - ph * 140),
+                      fill=(255, 255, 255, int(A_ * 0.25 * (1 - ph))))
+    return Dyn(fn)
+
+
+def bey(d, x, base, s, A_, kaftan=(40, 70, 120)):
+    """Yüzsüz oba beyi: uzun kaftan, kuşak, kürk kalpak. Çizim base-300*s ile base arasında."""
+    kisi(d, x, base, s, kaftan, A_, tip='yok', kol=0.15)
+    d.polygon([(x - 36 * s, base - 70 * s), (x + 36 * s, base - 70 * s), (x + 44 * s, base - 8 * s), (x - 44 * s, base - 8 * s)],
+              fill=kaftan + (A_,))
+    d.rectangle((x - 30 * s, base - 120 * s, x + 30 * s, base - 108 * s), fill=(220, 170, 60, A_))
+    hy = base - 210 * s + 18 * s
+    hr = 28 * s
+    d.rounded_rectangle((x - hr * 1.05, hy - hr * 2.1, x + hr * 1.05, hy - hr * 0.55), radius=int(10 * s), fill=(96, 70, 50, A_))
+    d.rectangle((x - hr * 1.15, hy - hr * 0.8, x + hr * 1.15, hy - hr * 0.45), fill=(130, 100, 70, A_))
+    d.ellipse((x - hr * 0.3, hy - hr * 2.3, x + hr * 0.3, hy - hr * 1.8), fill=(230, 60, 60, A_))
+
+
+def yigit(d, x, base, s, A_, govde=(150, 60, 50), kilic=True, kol=0.1):
+    """Yüzsüz yiğit Er: kısa saç, yelek, belinde kılıç."""
+    kisi(d, x, base, s, govde, A_, tip='genc', kol=kol)
+    d.polygon([(x - 26 * s, base - 160 * s), (x - 6 * s, base - 160 * s), (x - 10 * s, base - 72 * s), (x - 30 * s, base - 72 * s)],
+              fill=(60, 40, 30, A_))
+    d.polygon([(x + 26 * s, base - 160 * s), (x + 6 * s, base - 160 * s), (x + 10 * s, base - 72 * s), (x + 30 * s, base - 72 * s)],
+              fill=(60, 40, 30, A_))
+    if kilic:
+        d.line([(x + 20 * s, base - 90 * s), (x + 70 * s, base - 10 * s)], fill=(200, 205, 215, A_), width=max(3, int(8 * s)))
+        d.line([(x + 12 * s, base - 100 * s), (x + 30 * s, base - 82 * s)], fill=(200, 160, 60, A_), width=max(3, int(10 * s)))
+
+
+def figur_dyn(x, base, s, t0=0.0, tur='bey', yuru=None, govde=None):
+    """Tek figür: tur 'bey', 'yigit' ya da 'cis' (prenses gibi, kırmızı elbiseli).
+    yuru=(x_hedef, t_bas, sure): figür x'ten x_hedef'e yürür (adım sallantısıyla)."""
+    def fn(fr, tl, dur):
+        u = tl - t0
+        if u <= 0:
+            return
+        A_ = int(255 * clamp(u / 0.3) * out_alpha(tl, dur))
+        sc = s * (0.88 + 0.12 * eback(clamp(u / 0.4)))
+        xx, bob = x, 0.0
+        if yuru is not None:
+            hx, tb, su = yuru
+            p = clamp((tl - tb) / su) if tl > tb else 0.0
+            xx = x + (hx - x) * eo3(p)
+            if 0 < p < 1:
+                bob = 7 * s * abs(math.sin(tl * 8))
+        d = ImageDraw.Draw(fr, 'RGBA')
+        if tur == 'bey':
+            bey(d, xx, base - bob, sc, A_)
+        elif tur == 'yigit':
+            yigit(d, xx, base - bob, sc, A_, govde=govde or (150, 60, 50))
+        else:
+            prenses(d, xx, base - bob, sc, A_, elbise=govde or (186, 50, 70))
+    return Dyn(fn)
+
+
+def gelinlik_dyn(cx=540, cy=860, s=1.0, t0=0.0, ac='#FF9A62'):
+    """Beyaz gelinlik (askıda, süzülür) ve parıltılar. Çizim cy-260*s ile cy+260*s arasında."""
+    rng = random.Random(5)
+    par = [(rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(0, 6.28)) for _ in range(9)]
+
+    def fn(fr, tl, dur):
+        u = tl - t0
+        if u <= 0:
+            return
+        a = clamp(u / 0.35) * out_alpha(tl, dur)
+        A_ = int(255 * a)
+        sc = s * (0.8 + 0.2 * eback(clamp(u / 0.5)))
+        y = cy - 8 * math.sin(tl * 2.2)
+        comp(fr, with_alpha(blob('#FFF4E0', 520, 0.5), a), cx - 260, y - 260)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        # askı
+        d.arc((cx - 26 * sc, y - 262 * sc, cx + 26 * sc, y - 214 * sc), 180, 360, fill=(200, 170, 110, A_), width=max(2, int(6 * sc)))
+        d.line([(cx - 70 * sc, y - 200 * sc), (cx, y - 236 * sc), (cx + 70 * sc, y - 200 * sc)], fill=(200, 170, 110, A_),
+               width=max(2, int(6 * sc)))
+        beyaz, golge = (250, 250, 252, A_), (222, 226, 238, A_)
+        # korsaj
+        d.polygon([(cx - 62 * sc, y - 200 * sc), (cx + 62 * sc, y - 200 * sc), (cx + 44 * sc, y - 60 * sc), (cx - 44 * sc, y - 60 * sc)],
+                  fill=beyaz)
+        # etek
+        d.polygon([(cx - 44 * sc, y - 60 * sc), (cx + 44 * sc, y - 60 * sc), (cx + 190 * sc, y + 250 * sc), (cx - 190 * sc, y + 250 * sc)],
+                  fill=beyaz)
+        for k in (-2, -1, 1, 2):
+            d.line([(cx + k * 14 * sc, y - 50 * sc), (cx + k * 70 * sc, y + 245 * sc)], fill=golge, width=max(2, int(5 * sc)))
+        # kırmızı kuşak (gelin kuşağı)
+        d.rectangle((cx - 48 * sc, y - 82 * sc, cx + 48 * sc, y - 56 * sc), fill=(200, 40, 52, A_))
+        d.polygon([(cx + 10 * sc, y - 60 * sc), (cx + 40 * sc, y + 30 * sc), (cx + 22 * sc, y + 34 * sc), (cx - 2 * sc, y - 56 * sc)],
+                  fill=(200, 40, 52, A_))
+        col = hexc(ac)
+        for (ux, uy, ph) in par:
+            tw = 0.5 + 0.5 * math.sin(tl * 5 + ph)
+            x, yy = cx + ux * 230 * sc, y + uy * 230 * sc
+            r = (4 + 6 * tw) * sc
+            d.line([(x - r * 2, yy), (x + r * 2, yy)], fill=(col[0], col[1], col[2], int(A_ * tw)), width=2)
+            d.line([(x, yy - r * 2), (x, yy + r * 2)], fill=(col[0], col[1], col[2], int(A_ * tw)), width=2)
+    return Dyn(fn)
