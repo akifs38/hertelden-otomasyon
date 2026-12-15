@@ -1002,3 +1002,142 @@ def gelinlik_dyn(cx=540, cy=860, s=1.0, t0=0.0, ac='#FF9A62'):
             d.line([(x - r * 2, yy), (x + r * 2, yy)], fill=(col[0], col[1], col[2], int(A_ * tw)), width=2)
             d.line([(x, yy - r * 2), (x, yy + r * 2)], fill=(col[0], col[1], col[2], int(A_ * tw)), width=2)
     return Dyn(fn)
+
+
+# ------------------------------------------------------------ Erciyes ile Ali Dağı 2: gelinlik giyen dağ, zirvede ejderha
+_DAG_L = [(540, 0), (470, 40), (380, 150), (250, 330), (90, 500), (0, 560)]
+_DAG_R = [(540, 0), (610, 60), (660, 50), (720, 130), (860, 330), (1000, 480), (1080, 520)]
+
+
+def _dag_x(pts, peak, y):
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        if peak + y0 <= y <= peak + y1:
+            return x0 + (x1 - x0) * (y - peak - y0) / max(1e-6, y1 - y0)
+    return pts[-1][0]
+
+
+def gelin_dag_dyn(t0=0.0, cy=1330, peak=800, t_yayil=0.0, sure=1.8, korsaj=True, t_yildiz=None, t_ejder=None,
+                  ac='#FF9A62'):
+    """Gelinlik giymiş Erciyes: t_yayil'da beyaz etek zirveden yamaçlara yayılır (kar = gelinlik).
+    korsaj: zirvede gelinliğin üst kısmı ve kırmızı kuşak. t_yildiz: gökte iki yıldız yan yana parlar (Er ile Cis).
+    t_ejder: zirvede küçük ejderha belirir (t_yayil=99 ile karsız, çıplak dağ).
+    Çizim peak-190 (yıldızlar peak-330) ile ekranın altı arasında."""
+    rng = random.Random(11)
+    tane = [(rng.uniform(0, W), rng.uniform(0, 1), rng.uniform(0.5, 1.0), rng.uniform(0, 6.28)) for _ in range(46)]
+
+    def fn(fr, tl, dur):
+        a = _a(tl, dur, t0)
+        if a <= 0:
+            return
+        A_ = int(255 * a)
+        L = [(x, peak + y) for x, y in _DAG_L]
+        R = [(x, peak + y) for x, y in _DAG_R]
+        q = eo3(clamp((tl - t_yayil) / sure)) if tl > t_yayil else 0.0
+        if q > 0:
+            comp(fr, with_alpha(blob('#DCE6FF', 900, 0.45), a * q), 540 - 450, peak - 330)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        d.polygon([(0, cy), (0, peak + 430), (160, peak + 380), (300, peak + 450), (0, cy)], fill=(52, 44, 70, A_))
+        d.polygon([(760, cy), (940, peak + 400), (1080, peak + 360), (1080, cy)], fill=(52, 44, 70, A_))
+        d.polygon([(0, cy)] + L[::-1] + R[1:] + [(1080, cy)], fill=(88, 76, 104, A_))
+        d.polygon([(540, peak), (610, peak + 60), (720, peak + 130), (860, peak + 330), (700, peak + 260), (600, peak + 120)],
+                  fill=(70, 60, 86, A_))
+        if q > 0:
+            # etek: zirveden aşağı inen beyaz örtü, fistolu (dantel) kenar
+            ys = peak + 60 + (min(cy - peak - 215, 400) - 60) * q
+            xl, xr = _dag_x(_DAG_L, peak, ys), _dag_x(_DAG_R, peak, ys)
+            n = 11
+            alt = []
+            for k in range(n * 8 + 1):
+                u = k / (n * 8)
+                x = xr + (xl - xr) * u
+                dal = 22 * abs(math.sin(u * n * math.pi)) + 34 * math.sin(u * math.pi) + 5 * math.sin(u * 14 + tl * 2)
+                alt.append((x, ys + dal))
+            govde = [p for p in R if p[1] < ys] + alt + [p for p in L[::-1] if p[1] < ys]
+            d.polygon(govde, fill=(248, 250, 255, A_))
+            # pileler
+            for k in range(1, 10):
+                u = k / 10
+                x1 = xl + (xr - xl) * u
+                x0 = 540 + (x1 - 540) * 0.10
+                y1 = ys + 34 * math.sin(u * math.pi)
+                d.line([(x0, peak + 45), (x0 + (x1 - x0) * 0.5 + 6 * math.sin(tl * 1.6 + k), (peak + y1) / 2 + 20), (x1, y1)],
+                       fill=(208, 217, 238, A_), width=5, joint='curve')
+            # dantel noktaları
+            for k in range(n):
+                u = (k + 0.5) / n
+                x = xr + (xl - xr) * u
+                y = ys + 34 * math.sin(u * math.pi) + 2
+                d.ellipse((x - 6, y - 6, x + 6, y + 6), fill=(206, 216, 238, A_))
+        if t_ejder is not None and tl > t_ejder:
+            ejderha(d, 600, peak + 30 - 6 * math.sin(tl * 2.2), 0.6, int(A_ * clamp((tl - t_ejder) / 0.35)), faz=tl * 2.5)
+        # ön tepeler
+        d.polygon([(0, cy), (0, cy - 90), (240, cy - 140), (520, cy - 100), (780, cy - 150), (1080, cy - 110), (1080, cy)],
+                  fill=(44, 36, 58, A_))
+        d.rectangle((0, cy, W, H), fill=(36, 30, 48, A_))
+        if korsaj and q > 0:
+            ak = int(A_ * clamp(q * 2.5))
+            cx, yb = 540, peak + 34   # bel hizası
+            d.polygon([(cx - 78, yb - 170), (cx - 34, yb - 150), (cx, yb - 134), (cx + 34, yb - 150), (cx + 78, yb - 170),
+                       (cx + 52, yb), (cx - 52, yb)], fill=(250, 251, 255, ak))
+            for sg in (-1, 1):  # askılar
+                d.line([(cx + sg * 70, yb - 164), (cx + sg * 46, yb - 214)], fill=(250, 251, 255, ak), width=12)
+            for k in (-1, 0, 1):
+                d.line([(cx + k * 26, yb - 128 - (12 if k else 0)), (cx + k * 18, yb - 12)], fill=(214, 221, 238, ak), width=4)
+            d.rectangle((cx - 56, yb - 20, cx + 56, yb + 10), fill=(204, 42, 54, ak))
+            d.polygon([(cx + 8, yb + 6), (cx + 40, yb + 112), (cx + 18, yb + 118), (cx - 8, yb + 8)], fill=(204, 42, 54, ak))
+            d.polygon([(cx - 6, yb + 6), (cx - 26, yb + 92), (cx - 46, yb + 84), (cx - 22, yb + 6)], fill=(180, 34, 46, ak))
+        if t_yildiz is not None and tl > t_yildiz:
+            g = clamp((tl - t_yildiz) / 0.6) * a
+            for sx, ph in ((468, 0.0), (612, 1.4)):
+                yy = peak - 285
+                tw = 0.75 + 0.25 * math.sin(tl * 4 + ph)
+                comp(fr, with_alpha(blob('#FFE9B8', 170, 0.8), g * tw), sx - 85, yy - 85)
+                r = 22 * tw
+                d = ImageDraw.Draw(fr, 'RGBA')
+                d.polygon([(sx, yy - r * 1.7), (sx + r * 0.36, yy - r * 0.36), (sx + r * 1.7, yy), (sx + r * 0.36, yy + r * 0.36),
+                           (sx, yy + r * 1.7), (sx - r * 0.36, yy + r * 0.36), (sx - r * 1.7, yy), (sx - r * 0.36, yy - r * 0.36)],
+                          fill=(255, 244, 214, int(255 * g)))
+        # hafif kar
+        if q > 0.3:
+            d = ImageDraw.Draw(fr, 'RGBA')
+            for x, ph, b, f in tane:
+                y = peak - 260 + ((ph + tl * 0.11 * b) % 1.0) * (cy - peak + 300)
+                r = 2.5 + 2.5 * b
+                xx = x + 14 * math.sin(tl * 1.3 + f)
+                d.ellipse((xx - r, y - r, xx + r, y + r), fill=(255, 255, 255, int(150 * a * b * clamp((q - 0.3) / 0.4))))
+    return Dyn(fn)
+
+
+def zirve_dyn(t0=0.0, base=1380, t_ates=None, t_koru=None, ac='#FF9A62', s_ejder=1.7):
+    """Zirvede karşılaşma: sağda büyük ejderha alevi havaya püskürtür (kimseye değmez), solda Er kollarını açıp
+    beyaz gelinlikli Cis'in önüne geçer. Çizim base-620 ile ekranın altı arasında."""
+    def fn(fr, tl, dur):
+        a = _a(tl, dur, t0)
+        if a <= 0:
+            return
+        A_ = int(255 * a)
+        ates = t_ates is not None and tl > t_ates
+        if ates:
+            g = clamp((tl - t_ates) / 0.3) * a
+            comp(fr, with_alpha(blob(ac, 1100, 0.6), g * (0.8 + 0.2 * math.sin(tl * 9))), -120, base - 900)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        # arka sivri kayalar + karlı zemin
+        for (x, h, w) in ((90, 250, 260), (330, 170, 240), (980, 330, 340)):
+            d.polygon([(x - w / 2, base), (x - 10, base - h), (x + w / 2, base)], fill=(70, 60, 88, A_))
+            d.polygon([(x - 10 - w * 0.12, base - h * 0.74), (x - 10, base - h), (x - 10 + w * 0.13, base - h * 0.74),
+                       (x - 4, base - h * 0.66)], fill=(232, 238, 252, A_))
+        d.polygon([(0, base - 34), (260, base - 58), (560, base - 30), (820, base - 62), (1080, base - 40), (1080, H),
+                   (0, H)], fill=(226, 233, 248, A_))
+        d.polygon([(0, base + 34), (400, base + 16), (760, base + 40), (1080, base + 20), (1080, H), (0, H)],
+                  fill=(200, 210, 232, A_))
+        # ejderha (sağda, sola bakar)
+        mx, my = ejderha(d, 800, base + 6 - 5 * math.sin(tl * 2.2), s_ejder, A_, faz=tl * 2.5)
+        if ates:
+            ua = clamp((tl - t_ates) / 0.45)
+            uz = 440 * ua
+            _alev_dili(d, mx, my, mx - uz * 0.96, my - uz * 0.34, 52, int(A_ * ua), tl)
+        # Cis ve Er
+        p = eo3(clamp((tl - t_koru) / 0.6)) if t_koru is not None and tl > t_koru else 0.0
+        prenses(d, 170, base + 44, 1.2, A_, elbise=(248, 249, 254))
+        yigit(d, 360 - 50 * p, base + 50, 1.3, A_, kol=0.15 + 0.45 * p)
+    return Dyn(fn)
