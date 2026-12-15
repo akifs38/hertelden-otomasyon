@@ -74,7 +74,7 @@ BOLUM = dict(
                       Foto(ADA_YAKIN, odak=(0.5, 0.5), kel='Ölü'),
                       Foto(AGAC, odak=(0.55, 0.5), kel='Adalar')],
               sayi=Sayi(yazi='3 ADA', etiket='rüzgârla yer değiştiriyor', kel='üç')),
-        Vurus('Bingöllü bir arkadaşına gönder, bakalım biliyor mu? Yarın plaka on üç: Bitlis.',
+        Vurus('Bingöllü bir arkadaşına gönder; bakalım biliyor mu? Yarın plaka on üç: Bitlis.',
               kapanis=True,
               gorsel=[Foto(KANCA, odak=(0.5, 0.6), zoom=(1.05, 1.15))]),
     ],

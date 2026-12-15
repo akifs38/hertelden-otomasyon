@@ -39,7 +39,7 @@ BOLUM = dict(
         Vurus('Bu göl neden Mars’a benziyor? Cevabı videonun sonunda.',
               kanca=['BU GÖL NEDEN', '*MARS’A BENZİYOR?*'], kanca_y=1180,
               gorsel=[Foto(KANCA, odak=(0.62, 0.45), zoom=(1.0, 1.10))]),
-        Vurus('Plaka on beş: Burdur. İşte bilmediğin beş şey.',
+        Vurus('Plaka on beş, Burdur. İşte bilmediğin beş şey.',
               harita=True,
               gorsel=[Foto(SEHIR, odak=(0.33, 0.5), zoom=(1.0, 1.1), kel='İşte')]),
         Vurus('Bir. İnsuyu, Türkiye’nin turizme açılan ilk mağarası olarak biliniyor. '
@@ -54,8 +54,8 @@ BOLUM = dict(
               'Göl küçüldükçe ördekler de azaldı.',
               baslik='Ördeklerin kışlık evi',
               gorsel=[Foto(ORDEK1, odak=(0.62, 0.55), zoom=(1.0, 1.1)),
-                      Foto(ORDEK2, odak=(0.68, 0.5), zoom=(1.0, 1.1), kel='yüzde'),
-                      Foto(GOL1, odak=(0.47, 0.5), zoom=(1.0, 1.12), kel='kışı'),
+                      Foto(ORDEK2, odak=(0.68, 0.5), zoom=(1.0, 1.1), kel='dikkuyruk'),
+                      Foto(GOL1, odak=(0.47, 0.5), zoom=(1.0, 1.12), kel='yüzde'),
                       Foto(GOL2, odak=(0.5, 0.5), zoom=(1.0, 1.12), kel='Göl küçüldükçe')],
               sayi=Sayi(70, 'dikkuyruk nüfusunun', kel='yüzde', onek='%')),
         Vurus('Üç. Gladyatörler şehri Kibyra’nın müzik evinde, zeminde renkli mermerden bir Medusa var. '
