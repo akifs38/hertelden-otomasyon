@@ -1141,3 +1141,304 @@ def zirve_dyn(t0=0.0, base=1380, t_ates=None, t_koru=None, ac='#FF9A62', s_ejder
         prenses(d, 170, base + 44, 1.2, A_, elbise=(248, 249, 254))
         yigit(d, 360 - 50 * p, base + 50, 1.3, A_, kol=0.15 + 0.45 * p)
     return Dyn(fn)
+
+
+# ------------------------------------------------------------ Erciyes ile Ali Dağı 3: Ali Baba ile Hasan Baba, kar ve kor taşıyan mendil
+def mendil_ciz(d, cx, cy, s, A_, ic='kor', tl=0.0):
+    """Uçlarından toplanmış işlemeli mendil; içinde kar ya da kor. (cx, cy): mendilin ağız ortası.
+    Çizim cx±190*s, cy-150*s ile cy+150*s arasında."""
+    beyaz, golge, isleme = (248, 244, 236, A_), (222, 214, 204, A_), (200, 60, 66, A_)
+    # arka iki uç
+    for sg in (-1, 1):
+        d.polygon([(cx + sg * 40 * s, cy - 10 * s), (cx + sg * 96 * s, cy - 92 * s), (cx + sg * 128 * s, cy + 2 * s)], fill=golge)
+    # içindekiler
+    if ic == 'kar':
+        for k, (dx, dy, r) in enumerate([(-72, -14, 42), (70, -12, 44), (-26, -46, 50), (32, -50, 48), (0, -14, 56)]):
+            d.ellipse((cx + (dx - r) * s, cy + (dy - r) * s, cx + (dx + r) * s, cy + (dy + r) * s), fill=(246, 250, 255, A_))
+        for dx, dy, r in [(-40, -38, 18), (44, -34, 16), (6, -66, 14)]:
+            d.ellipse((cx + (dx - r) * s, cy + (dy - r) * s, cx + (dx + r) * s, cy + (dy + r) * s), fill=(208, 224, 246, A_))
+    else:
+        for k, (dx, dy, r) in enumerate([(-80, -12, 36), (78, -12, 38), (-38, -42, 40), (36, -46, 42), (0, -14, 46), (-2, -72, 30)]):
+            n = 0.5 + 0.5 * math.sin(tl * 5 + k * 1.7)
+            d.ellipse((cx + (dx - r) * s, cy + (dy - r) * s, cx + (dx + r) * s, cy + (dy + r) * s), fill=(74, 28, 24, A_))
+            q = r * 0.78
+            d.ellipse((cx + (dx - q) * s, cy + (dy - q) * s, cx + (dx + q) * s, cy + (dy + q) * s),
+                      fill=(255, int(92 + 70 * n), int(24 + 30 * n), A_))
+            q = r * 0.36
+            d.ellipse((cx + (dx - q) * s, cy + (dy - q) * s, cx + (dx + q) * s, cy + (dy + q) * s),
+                      fill=(255, int(205 + 40 * n), int(90 + 60 * n), A_))
+    # ön gövde (torba)
+    pts = [(cx - 136 * s, cy - 4 * s)]
+    for k in range(13):
+        q = k / 12 * math.pi
+        pts.append((cx - 136 * s * math.cos(q), cy + 138 * s * math.sin(q) ** 0.8))
+    pts += [(cx + 136 * s, cy - 4 * s), (cx + 70 * s, cy + 14 * s), (cx, cy + 4 * s), (cx - 70 * s, cy + 14 * s)]
+    d.polygon(pts, fill=beyaz)
+    # ön iki uç (yana sarkan)
+    for sg in (-1, 1):
+        d.polygon([(cx + sg * 96 * s, cy - 2 * s), (cx + sg * 186 * s, cy - 58 * s), (cx + sg * 134 * s, cy + 34 * s)], fill=beyaz)
+        d.line([(cx + sg * 172 * s, cy - 44 * s), (cx + sg * 132 * s, cy + 20 * s)], fill=isleme, width=max(2, int(5 * s)))
+    # kıvrımlar ve kırmızı işleme
+    for dx in (-78, -30, 30, 78):
+        d.line([(cx + dx * s, cy + 22 * s), (cx + dx * 0.55 * s, cy + (118 if abs(dx) < 50 else 96) * s)], fill=golge, width=max(2, int(5 * s)))
+    for dx, dy in ((-54, 62), (0, 54), (54, 62)):
+        r = 13 * s
+        x, y = cx + dx * s, cy + dy * s
+        d.polygon([(x, y - r), (x + r, y), (x, y + r), (x - r, y)], fill=isleme)
+        d.ellipse((x - 4 * s, y - 4 * s, x + 4 * s, y + 4 * s), fill=beyaz)
+
+
+def mendil_dyn(cx=540, cy=980, s=1.6, t0=0.0, ic='kor', ac='#FF9A62'):
+    """Büyük mendil: ic='kor' ise kızıl ışıma ve yükselen kıvılcımlar, ic='kar' ise soğuk ışıma ve süzülen kar taneleri."""
+    rng = random.Random(17)
+    tane = [(rng.uniform(-1, 1), rng.uniform(0, 1), rng.uniform(0.6, 1.0), rng.uniform(0, 6.28)) for _ in range(22)]
+
+    def fn(fr, tl, dur):
+        u = tl - t0
+        if u <= 0:
+            return
+        a = clamp(u / 0.3) * out_alpha(tl, dur)
+        A_ = int(255 * a)
+        sc = s * (0.82 + 0.18 * eback(clamp(u / 0.45)))
+        y = cy + 6 * math.sin(tl * 2.1)
+        g = blob('#FF6A1E' if ic == 'kor' else '#CFE4FF', int(620 * s), 0.75 if ic == 'kor' else 0.5)
+        comp(fr, with_alpha(g, a * (0.82 + 0.18 * math.sin(tl * 7 if ic == 'kor' else tl * 2))), cx - g.width / 2, y - 60 * sc - g.height / 2)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        mendil_ciz(d, cx, y, sc, A_, ic, tl)
+        for (ux, ph, b, f) in tane:
+            q = (ph + tl * (0.5 if ic == 'kor' else 0.22) * b) % 1.0
+            x = cx + ux * 96 * sc + 16 * sc * math.sin(tl * 2 + f)
+            if ic == 'kor':
+                yy, r, renk = y - 90 * sc - q * 190 * sc, (5.5 - 3.5 * q) * b * s ** 0.5, (255, int(220 - 110 * q), 70)
+            else:
+                yy, r, renk = y - 120 * sc - (1 - q) * 120 * sc, 5 * b * s ** 0.5, (255, 255, 255)
+            ak = A_ * math.sin(math.pi * q) * 0.95
+            d.ellipse((x - r, yy - r, x + r, yy + r), fill=renk + (int(ak),))
+    return Dyn(fn)
+
+
+def dervis(d, x, base, s, A_, hirka=(70, 104, 92), oturan=False, el=None):
+    """Yüzsüz ermiş: uzun hırka, ak sakal, sarıklı külah. el: (dx, dy) sağ/sol elin yeri (gövdeye göre, *s ile çarpılır).
+    Ayakta base-262*s, otururken base-206*s ile base arasında."""
+    koyu = tuple(max(0, c - 26) for c in hirka)
+    if oturan:
+        d.ellipse((x - 92 * s, base - 46 * s, x + 92 * s, base + 4 * s), fill=koyu + (A_,))
+        bel, omuz = base - 34 * s, base - 132 * s
+        d.polygon([(x - 56 * s, bel + 8 * s), (x + 56 * s, bel + 8 * s), (x + 32 * s, omuz), (x - 32 * s, omuz)], fill=hirka + (A_,))
+    else:
+        omuz = base - 188 * s
+        d.polygon([(x - 34 * s, omuz), (x + 34 * s, omuz), (x + 60 * s, base - 4 * s), (x - 60 * s, base - 4 * s)], fill=hirka + (A_,))
+        d.line([(x, omuz + 20 * s), (x, base - 6 * s)], fill=koyu + (A_,), width=max(2, int(6 * s)))
+        d.rectangle((x - 42 * s, base - 112 * s, x + 42 * s, base - 98 * s), fill=(226, 214, 190, A_))
+    ex, ey = el if el else (52, 70)
+    for sg in ((1 if ex > 0 else -1), (-1 if ex > 0 else 1)):
+        hx, hy = (x + ex * s, omuz + ey * s) if sg == (1 if ex > 0 else -1) else (x + sg * 50 * s, omuz + 74 * s)
+        d.line([(x + sg * 28 * s, omuz + 14 * s), (hx, hy)], fill=koyu + (A_,), width=max(4, int(19 * s)))
+        d.ellipse((hx - 9 * s, hy - 9 * s, hx + 9 * s, hy + 9 * s), fill=TEN + (A_,))
+    hr, hy = 28 * s, omuz - 18 * s
+    d.ellipse((x - hr, hy - hr, x + hr, hy + hr), fill=TEN + (A_,))
+    # ak sakal
+    d.polygon([(x - hr * 0.98, hy + hr * 0.1), (x + hr * 0.98, hy + hr * 0.1), (x + hr * 0.62, hy + hr * 1.5), (x, hy + hr * 2.35),
+               (x - hr * 0.62, hy + hr * 1.5)], fill=(240, 240, 236, A_))
+    # külah + sarık
+    d.polygon([(x - hr * 0.8, hy - hr * 0.7), (x - hr * 0.5, hy - hr * 2.0), (x + hr * 0.5, hy - hr * 2.0), (x + hr * 0.8, hy - hr * 0.7)],
+              fill=(150, 112, 74, A_))
+    d.rounded_rectangle((x - hr * 1.12, hy - hr * 1.15, x + hr * 1.12, hy - hr * 0.42), radius=int(hr * 0.35), fill=(246, 243, 234, A_))
+
+
+def dervis_dyn(x, base, s, t0=0.0, hirka=(70, 104, 92), tasi=None, t_tasi=0.0, yuru=None, yon=1):
+    """Ayakta ermiş; tasi='kar' / 'kor' ise elinde küçük mendil taşır. yuru=(x_hedef, t_bas, sure)."""
+    def fn(fr, tl, dur):
+        u = tl - t0
+        if u <= 0:
+            return
+        a = clamp(u / 0.3) * out_alpha(tl, dur)
+        A_ = int(255 * a)
+        sc = s * (0.88 + 0.12 * eback(clamp(u / 0.4)))
+        xx, bob = x, 0.0
+        if yuru is not None:
+            hx, tb, su = yuru
+            p = clamp((tl - tb) / su) if tl > tb else 0.0
+            xx = x + (hx - x) * (p * p * (3 - 2 * p))
+            if 0 < p < 1:
+                bob = 7 * s * abs(math.sin(tl * 7))
+        b = base - bob
+        am = clamp((tl - t_tasi) / 0.3) * a if tasi else 0.0
+        mx, my = xx + yon * 92 * sc, b - 116 * sc
+        if am > 0:
+            g = blob('#FF6A1E' if tasi == 'kor' else '#CFE4FF', int(330 * s), 0.8 if tasi == 'kor' else 0.55)
+            comp(fr, with_alpha(g, am * (0.85 + 0.15 * math.sin(tl * 7))), mx - g.width / 2, my - 20 * sc - g.height / 2)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        dervis(d, xx, b, sc, A_, hirka=hirka, el=(yon * 74, 60) if tasi else None)
+        if am > 0:
+            mendil_ciz(d, mx, my, 0.42 * sc, int(255 * am), tasi, tl)
+            if tasi == 'kor':
+                for k in range(5):
+                    q = (tl * 0.6 + k * 0.2) % 1.0
+                    r = (4.5 - 2.8 * q) * s
+                    px, py = mx + 26 * sc * math.sin(k * 2.4 + tl), my - 40 * sc - q * 90 * sc
+                    d.ellipse((px - r, py - r, px + r, py + r), fill=(255, int(215 - 100 * q), 70, int(230 * am * (1 - q))))
+    return Dyn(fn)
+
+
+def _ali_dagi(d, x, base, w, h, A_, renk=(116, 98, 74)):
+    """Ali Dağı: karsız, yuvarlak hatlı, üç tepeli. (x, base): taban ortası."""
+    pts = []
+    for k in range(41):
+        u = -1 + 2 * k / 40
+        govde = (1 - abs(u) ** 1.9) * 0.80
+        tepe = 0.22 * math.exp(-((u + 0.02) / 0.15) ** 2) + 0.13 * math.exp(-((u + 0.38) / 0.12) ** 2) + 0.12 * math.exp(-((u - 0.36) / 0.12) ** 2)
+        pts.append((x + u * w / 2, base - h * min(1.0, govde + tepe)))
+    d.polygon(pts + [(x + w / 2, base), (x - w / 2, base)], fill=renk + (A_,))
+    koyu = tuple(max(0, c - 22) for c in renk)
+    d.polygon([p for p in pts if p[0] >= x] + [(x + w / 2, base), (x + w * 0.10, base)], fill=koyu + (A_,))
+    for k in range(9):  # çalılar
+        u = -0.72 + k * 0.18
+        yy = base - h * (0.12 + 0.2 * ((k * 37) % 10) / 10) * (1 - abs(u) * 0.6)
+        d.ellipse((x + u * w / 2 - 11, yy - 8, x + u * w / 2 + 11, yy + 8), fill=(84, 104, 62, A_))
+
+
+def _hasan_dagi(d, x, base, w, h, A_):
+    """Hasan Dağı: karlı, iki zirveli volkan."""
+    d.polygon([(x - w / 2, base), (x - w * 0.10, base - h), (x - w * 0.02, base - h * 0.93), (x + w * 0.03, base - h * 0.80),
+               (x + w * 0.15, base - h * 0.86), (x + w / 2, base)], fill=(96, 92, 124, A_))
+    d.polygon([(x - w * 0.02, base - h * 0.93), (x + w * 0.03, base - h * 0.80), (x + w * 0.15, base - h * 0.86), (x + w / 2, base),
+               (x + w * 0.06, base)], fill=(76, 72, 102, A_))
+    d.polygon([(x - w * 0.21, base - h * 0.725), (x - w * 0.10, base - h), (x - w * 0.02, base - h * 0.93), (x + w * 0.03, base - h * 0.80),
+               (x + w * 0.15, base - h * 0.86), (x + w * 0.215, base - h * 0.70), (x + w * 0.15, base - h * 0.74), (x + w * 0.09, base - h * 0.64),
+               (x + w * 0.02, base - h * 0.71), (x - w * 0.06, base - h * 0.60), (x - w * 0.13, base - h * 0.72)], fill=(240, 245, 255, A_))
+
+
+def kardes_daglar_dyn(t0=0.0, base=1330, t_ali=0.3, t_hasan=0.6):
+    """Arkada soluk, karlı Erciyes; önde solda Ali Dağı, sağda Hasan Dağı yerden yükselir. Çizim base-640 ile ekranın altı arasında."""
+    def fn(fr, tl, dur):
+        a = _a(tl, dur, t0)
+        if a <= 0:
+            return
+        A_ = int(255 * a)
+        comp(fr, with_alpha(blob('#AFC4FF', 900, 0.35), a), 540 - 450, base - 980)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        z = base - 640
+        d.polygon([(40, base), (330, z + 260), (470, z + 70), (540, z), (610, z + 66), (665, z + 54), (770, z + 230), (1040, base)], fill=(70, 66, 98, A_))
+        d.polygon([(395, z + 172), (470, z + 70), (540, z), (610, z + 66), (665, z + 54), (735, z + 172), (680, z + 150), (640, z + 200),
+                   (580, z + 150), (520, z + 214), (460, z + 156)], fill=(206, 216, 240, A_))
+        for tt, cizim in ((t_hasan, 'h'), (t_ali, 'a')):
+            if tl > tt:
+                p = eback(clamp((tl - tt) / 0.5), 1.2)
+                ad = int(A_ * clamp((tl - tt) / 0.2))
+                if cizim == 'h':
+                    _hasan_dagi(d, 800, base + 10, 560, 380 * p, ad)
+                else:
+                    _ali_dagi(d, 270, base + 10, 560, 310 * p, ad)
+        d.polygon([(0, base - 20), (300, base + 6), (560, base - 24), (820, base + 4), (1080, base - 18), (1080, H), (0, H)], fill=(44, 38, 52, A_))
+    return Dyn(fn)
+
+
+def yol_dyn(t0=0.0, base=1330, sahne='yaz'):
+    """Yol sahnesi. 'yaz': ağustos güneşi, sararmış bozkır, arkada Ali Dağı. 'kis': arkada karlı Hasan Dağı, alacakaranlık."""
+    def fn(fr, tl, dur):
+        a = _a(tl, dur, t0)
+        if a <= 0:
+            return
+        A_ = int(255 * a)
+        if sahne == 'yaz':
+            gx, gy = 880, base - 470
+            comp(fr, with_alpha(blob('#FFC24A', 760, 0.75), a * (0.9 + 0.1 * math.sin(tl * 3))), gx - 380, gy - 380)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        if sahne == 'yaz':
+            for k in range(12):
+                q = k * math.pi / 6 + tl * 0.25
+                d.line([(gx + 92 * math.cos(q), gy + 92 * math.sin(q)), (gx + 128 * math.cos(q), gy + 128 * math.sin(q))], fill=(255, 206, 92, A_), width=10)
+            d.ellipse((gx - 74, gy - 74, gx + 74, gy + 74), fill=(255, 206, 92, A_))
+            _ali_dagi(d, 330, base - 60, 760, 300, A_, renk=(104, 86, 70))
+            d.polygon([(0, base - 60), (360, base - 96), (720, base - 58), (1080, base - 92), (1080, H), (0, H)], fill=(128, 100, 58, A_))
+            d.polygon([(0, base + 40), (400, base + 14), (760, base + 44), (1080, base + 18), (1080, H), (0, H)], fill=(104, 80, 48, A_))
+            for k in range(16):
+                x = (k * 173) % 1080
+                y = base + 80 + (k * 61) % 150
+                for dx in (-8, 0, 8):
+                    d.line([(x, y), (x + dx + 3 * math.sin(tl * 2 + k), y - 26)], fill=(196, 160, 84, A_), width=4)
+        else:
+            _hasan_dagi(d, 650, base - 60, 860, 480, A_)
+            d.polygon([(0, base - 60), (360, base - 96), (720, base - 58), (1080, base - 92), (1080, H), (0, H)], fill=(58, 52, 76, A_))
+            d.polygon([(0, base + 40), (400, base + 14), (760, base + 44), (1080, base + 18), (1080, H), (0, H)], fill=(46, 41, 62, A_))
+    return Dyn(fn)
+
+
+def sohbet_dyn(t0=0.0, base=1340, ac='#FF9A62'):
+    """Gece sohbeti: kilim üstünde karşılıklı oturan Ali Baba ile Hasan Baba; aralarında kor ve kar dolu iki mendil.
+    Çizim base-640 (ay) ile ekranın altı arasında."""
+    rng = random.Random(29)
+    yildiz = [(rng.uniform(40, 1040), rng.uniform(base - 700, base - 330), rng.uniform(1.5, 3.6), rng.uniform(0, 6.28)) for _ in range(34)]
+
+    def fn(fr, tl, dur):
+        a = _a(tl, dur, t0)
+        if a <= 0:
+            return
+        A_ = int(255 * a)
+        comp(fr, with_alpha(blob('#FFF0C4', 420, 0.5), a), 800 - 210, base - 590 - 210)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        d.ellipse((800 - 62, base - 590 - 62, 800 + 62, base - 590 + 62), fill=(255, 240, 200, A_))
+        for (x, y, r, f) in yildiz:
+            if math.hypot(x - 800, y - (base - 590)) > 90:
+                d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, int(A_ * (0.45 + 0.4 * math.sin(tl * 3 + f)))))
+        _ali_dagi(d, 210, base - 90, 620, 250, A_, renk=(72, 62, 70))
+        _hasan_dagi(d, 860, base - 90, 620, 320, A_)
+        d.polygon([(0, base - 90), (360, base - 116), (720, base - 88), (1080, base - 112), (1080, H), (0, H)], fill=(44, 40, 58, A_))
+        # kilim
+        d.polygon([(150, base - 46), (930, base - 46), (1010, base + 74), (70, base + 74)], fill=(150, 44, 50, A_))
+        d.polygon([(186, base - 32), (894, base - 32), (952, base + 58), (128, base + 58)], outline=(236, 190, 90, A_), width=6)
+        for k in range(9):
+            x = 210 + k * 82.5
+            d.polygon([(x, base - 4), (x + 22, base + 14), (x, base + 32), (x - 22, base + 14)], fill=(236, 190, 90, A_) if k % 2 else (60, 96, 110, A_))
+        g = blob(ac, 620, 0.75)
+        comp(fr, with_alpha(g, a * (0.8 + 0.2 * math.sin(tl * 6))), 470 - 310, base - 80 - 310)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        s = 1.35 + 0.01 * math.sin(tl * 2)
+        dervis(d, 250, base + 22, s, A_, hirka=(124, 74, 52), oturan=True, el=(62, 76))
+        dervis(d, 830, base + 22, s, A_, hirka=(64, 98, 122), oturan=True, el=(-62, 76))
+        mendil_ciz(d, 462, base - 36, 0.52, A_, 'kor', tl)
+        mendil_ciz(d, 636, base - 36, 0.52, A_, 'kar', tl)
+        for k in range(8):
+            q = (tl * 0.5 + k / 8) % 1.0
+            r = 5 - 3.2 * q
+            px, py = 462 + 34 * math.sin(k * 2.1 + tl), base - 84 - q * 170
+            d.ellipse((px - r, py - r, px + r, py + r), fill=(255, int(215 - 100 * q), 70, int(A_ * (1 - q))))
+    return Dyn(fn)
+
+
+def parasut_dyn(t0=0.0, base=1180, ac='#FF9A62', t_ucus=0.0):
+    """Bugünkü Ali Dağı: üç tepeli dağın üzerinde süzülen yamaç paraşütleri (pilotlar küçük siluet).
+    Çizim base-560 ile ekranın altı arasında."""
+    col = hexc(ac)[:3]
+    ucan = [(190, 480, 1.25, 12, col, 0.0), (560, 320, 0.95, 8, (92, 190, 230), 2.0), (880, 455, 1.1, 6, (250, 206, 84), 4.1)]
+
+    def fn(fr, tl, dur):
+        a = _a(tl, dur, t0)
+        if a <= 0:
+            return
+        A_ = int(255 * a)
+        comp(fr, with_alpha(blob('#FFCF9A', 1000, 0.4), a), 540 - 500, base - 760)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        _hasan_dagi(d, 830, base - 10, 700, 250, int(A_ * 0.55))
+        _ali_dagi(d, 520, base + 30, 1120, 330, A_, renk=(122, 102, 76))
+        d.polygon([(0, base + 10), (330, base + 34), (640, base + 6), (1080, base + 30), (1080, H), (0, H)], fill=(44, 38, 52, A_))
+        for (x, yy, s, hiz, c, f) in ucan:
+            u = tl - t_ucus
+            px = x + hiz * u + 10 * math.sin(tl * 1.1 + f)
+            py = base - yy + 12 * math.sin(tl * 1.5 + f)
+            koyu = tuple(int(v * 0.72) for v in c)
+            # kanat: yay biçimli kanopi
+            ust, alt = [], []
+            for k in range(13):
+                q = -1 + 2 * k / 12
+                ust.append((px + q * 92 * s, py + (q * q) * 46 * s - 30 * s))
+                alt.append((px + q * 84 * s, py + (q * q) * 40 * s - 2 * s))
+            d.polygon(ust + alt[::-1], fill=tuple(c) + (A_,))
+            for k in range(2, 12, 2):
+                d.line([ust[k], alt[k]], fill=koyu + (A_,), width=max(2, int(3 * s)))
+            for k in (0, 3, 6, 9, 12):
+                d.line([alt[k], (px, py + 118 * s)], fill=(235, 235, 240, int(A_ * 0.7)), width=2)
+            d.ellipse((px - 9 * s, py + 108 * s, px + 9 * s, py + 126 * s), fill=TEN + (A_,))
+            d.rounded_rectangle((px - 11 * s, py + 122 * s, px + 11 * s, py + 158 * s), radius=int(8 * s), fill=koyu + (A_,))
+    return Dyn(fn)
