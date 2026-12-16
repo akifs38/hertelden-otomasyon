@@ -14,10 +14,10 @@ ULUDAG1 = 'File:Uludağ - Olympos Misios.jpg'
 ULUDAG2 = 'File:Uludağ Road.jpg'
 ULUDAG3 = 'File:Uludağ,2018.jpg'
 IZNIK = 'File:İznik.jpg'
-IZNIK_HAVA = 'File:Aerial view of Lake İznik from north-east (IMG 2266).jpg'
+IZNIK_TEPE = 'File:Iznik gölü M.ACAR.jpg'
 IZNIK_YANSIMA = 'File:Lake İznik reflections.jpg'
 IZNIK_SAHIL = 'File:Sahildeniznik.jpg'
-LEYLEK = 'File:White stork (44754931881).jpg'
+LEYLEK = 'File:A White Stork Flying Over Temara, Morocco.jpg'
 KAYIKLAR = 'File:Quadruplum.jpg'
 KAPANIS = 'File:Cumalıkızık, Bursa 6.jpg'
 
@@ -64,7 +64,7 @@ BOLUM = dict(
               'İznik Gölü’nün altında bin altı yüz yıllık bir kilise görüldü. Göl çekilince kalıntılar ortaya çıktı.',
               baslik='Gölün altındaki kilise',
               gorsel=[Foto(IZNIK, odak=(0.5, 0.5), zoom=(1.0, 1.1)),
-                      Foto(IZNIK_HAVA, odak=(0.4, 0.5), zoom=(1.0, 1.12), kel='İki bin'),
+                      Foto(IZNIK_TEPE, odak=(0.55, 0.5), zoom=(1.0, 1.12), kel='İki bin'),
                       Konum('İznik Gölü', 40.4300, 29.5300, kel='İznik'),
                       Foto(IZNIK_YANSIMA, odak=(0.6, 0.5), zoom=(1.0, 1.12), kel='bin altı'),
                       Foto(IZNIK_SAHIL, odak=(0.35, 0.5), zoom=(1.0, 1.1), kel='Göl çekilince')],
@@ -72,7 +72,7 @@ BOLUM = dict(
         Vurus('Ve beş. Leyleğin adı Yaren. İki bin on birde bir balıkçının kayığına kondu, balıkçı da ona balık verdi. '
               'O günden beri her yıl aynı kayığa dönüyor.',
               baslik='Yaren leylek',
-              gorsel=[Foto(LEYLEK, odak=(0.62, 0.45), zoom=(1.0, 1.1)),
+              gorsel=[Foto(LEYLEK, odak=(0.585, 0.5), zoom=(1.0, 1.06)),
                       Foto(KAYIKLAR, odak=(0.4, 0.6), zoom=(1.0, 1.12), kel='İki bin'),
                       Konum('Eskikaraağaç', 40.1864, 28.6125, kel='balıkçı da'),
                       Foto(YAREN, odak=(0.85, 0.42), zoom=(1.02, 1.12), kel='O günden')],
