@@ -48,8 +48,8 @@ BOLUM = dict(
               'Hititler döneminden beri burada tuz çıkarıldığı düşünülüyor.',
               baslik='Yerin altında tuz',
               gorsel=[Foto(TUZ1, odak=(0.5, 0.5), zoom=(1.0, 1.12)),
-                      Konum('Tuz Mağarası', 40.5444, 33.7596, kel='dev'),
-                      Foto(TUZ2, odak=(0.3, 0.45), zoom=(1.0, 1.12), kel='Hititler'),
+                      Foto(TUZ2, odak=(0.3, 0.45), zoom=(1.0, 1.12), kel='dev'),
+                      Konum('Tuz Mağarası', 40.5444, 33.7596, kel='Hititler'),
                       Foto(TUZ3, odak=(0.55, 0.5), zoom=(1.0, 1.12), kel='çıkarıldığı')],
               sayi=Sayi(150, 'yerin altında', kel='yüz elli', sonek=' m')),
         Vurus('İki. Çankırı’nın yaran sohbetleri UNESCO listesinde. '
