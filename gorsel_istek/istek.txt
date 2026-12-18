@@ -1,13 +1,11 @@
-il18_cankiri_3
-giraffe
-Giraffa camelopardalis head
-Giraffe savanna
-Machairodus
-Machairodus aphanistus
-saber-toothed cat skull
-Ceratotherium neumayri
-Adcrocuta
-Cankiri Ulu Cami
-Karatekin
-Miocene diorama
-Çankırı Müzesi
+il18_cankiri_4
+Giraffa
+Giraffe head
+Giraffe Kenya
+Giraffe Tanzania
+Masai giraffe
+Machairodus skull
+sabertooth skull
+Amebelodon
+Cormohipparion
+Gomphothere skull
