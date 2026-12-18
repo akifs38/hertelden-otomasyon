@@ -1,13 +1,13 @@
-il18_cankiri
-Çankırı Tuz Mağarası
-Çankırı salt cave
-Çankırı Ulu Camii
-Çankırı Kalesi
-Çankırı saat kulesi
-Çankırı Taş Mektep
-Ilgaz Dağı
-Ilgaz Mountain
-Çankırı
-Kızılırmak Çankırı
-Çankırı aerial
-Gangra
+il18_cankiri_2
+Cankiri mosque
+Çankırı Grand Mosque
+Cankiri castle
+Yaran sohbeti
+Çorakyerler
+Samotherium skull
+Machairodus skull
+Choerolophodon
+Bohlinia
+giraffe portrait
+Hipparion skeleton
+Cankiri museum
