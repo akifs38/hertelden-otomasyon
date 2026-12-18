@@ -24,7 +24,7 @@ ABIDE2 = 'File:Çanakkale Şehitler Abidesi.jpg'
 
 BOLUM = dict(
     kimlik='il17_canakkale',
-    zaman='2026-12-20 18:00',
+    zaman='2026-12-20 12:00',
     baslik='17 Çanakkale: Bir kral bu denizi neden kırbaçlattı?',
     bicim='belgesel',
     ses='Puck',

@@ -23,7 +23,7 @@ KAPANIS = 'File:Cumalıkızık, Bursa 6.jpg'
 
 BOLUM = dict(
     kimlik='il16_bursa',
-    zaman='2026-12-19 18:00',
+    zaman='2026-12-19 12:00',
     baslik='16 Bursa: Bu leylek neden 15 yıldır aynı kayığa konuyor?',
     bicim='belgesel',
     ses='Puck',

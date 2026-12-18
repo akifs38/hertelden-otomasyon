@@ -55,7 +55,7 @@ Günlükte `Instagram hesabı: @hertelden.60snbilgi` ve `Video yayında: …` sa
 | **Acil durdur** | Settings → Variables → `YAYIN_DURDUR` = `1` (devam için sil). |
 | **Hemen paylaş** | Actions → Yayınla → Run workflow → *kuru* kapalı, *hemen* açık. |
 
-**Saatler:** Akış her gün 17:17'de başlar, videoyu tam **18:00**'de paylaşır (Reels + hikaye). GitHub zamanlayıcısı yoğunlukta birkaç dakika gecikebilir.
+**Saatler:** 18 Aralık 2026'dan beri il bölümleri her gün **12:00**'de paylaşılır (Reels + hikaye). Planlı görev 11:40'ta tetikler; GitHub zamanlayıcısı (11:47, 12:11) yedektir ve yoğunlukta gecikebilir.
 
 Paylaşılan video, önizlemede gördüğün videonun aynısıdır. Bölüm dosyası sonradan değiştiyse video yeniden üretilir.
 
@@ -107,7 +107,10 @@ Kısa ve yer adı içeren sorgular daha iyi sonuç verir. Dikey (portre) fotoğr
 Önizleme Release'inde videoyla birlikte `<kimlik>_kareler.jpg` (her 2 sn'den bir kare) de bulunur; kontrol için ona bakılır.
 
 ## Anadolu Efsaneleri (eski biçim)
-Efsaneler şimdilik eski motorla (`kit.py`, `sablon/ornek_bolum.py`) üretilir: 6 sahne, Puck, hız 1.12.
+**18 Aralık 2026'dan beri durduruldu** (izlenmediği için). Yayınlanmamış bölümler (efs12–efs15) `arsiv/efsaneler/` klasöründe;
+geri almak için dosyaları `bolumler/` içine taşımak yeterli.
+
+Efsaneler eski motorla (`kit.py`, `sablon/ornek_bolum.py`) üretilir: 6 sahne, Puck, hız 1.12.
 Her sahne geçişindeki otomatik "whoosh" kaldırıldı.
 - 1. cümle **soru ya da şok bilgiyle** başlar.
 - **0. saniyede** büyük kanca yazısı + en güçlü görsel ekranda.

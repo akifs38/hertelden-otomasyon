@@ -26,7 +26,7 @@ KAPLAN = 'File:Machairodus giganteus 01.jpg'
 
 BOLUM = dict(
     kimlik='il18_cankiri',
-    zaman='2026-12-21 18:00',
+    zaman='2026-12-21 12:00',
     baslik='18 Çankırı: Burada zürafalar mı yaşıyordu?',
     bicim='belgesel',
     ses='Puck',

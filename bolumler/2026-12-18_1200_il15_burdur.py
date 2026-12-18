@@ -25,7 +25,7 @@ KAPANIS = 'File:Salda Gölü Tabiat Parkı.jpg'
 
 BOLUM = dict(
     kimlik='il15_burdur',
-    zaman='2026-12-18 18:00',
+    zaman='2026-12-18 12:00',
     baslik='15 Burdur: Bu göl neden Mars’a benziyor?',
     bicim='belgesel',
     ses='Puck',
