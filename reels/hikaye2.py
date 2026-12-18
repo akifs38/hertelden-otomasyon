@@ -1729,3 +1729,148 @@ def kiyi_dyn(t0=0.0, base=1250, t_coban=0.2, t_kalp=None):
                     d.ellipse((hx, hy - r, hx + r, hy), fill=c)
                     d.polygon([(hx - r, hy - r * 0.45), (hx + r, hy - r * 0.45), (hx, hy + r)], fill=c)
     return Dyn(fn)
+
+
+# ------------------------------------------------------------ Akdamar ve Tamara 2: fırtınalı gece, başkeşişin sahte feneri
+def _bulut(d, x, y, w, renk, A_):
+    for dx, dy, r in ((-0.36, 0.06, 0.30), (-0.1, -0.12, 0.36), (0.2, -0.04, 0.32), (0.42, 0.08, 0.24), (0.0, 0.12, 0.34)):
+        rx, ry = r * w, r * w * 0.6
+        bx, by = x + dx * w, y + dy * w * 0.6
+        d.ellipse((bx - rx, by - ry, bx + rx, by + ry), fill=renk + (A_,))
+
+
+def kesis_fener(fr, x, base, s, A_, tl, a, isik=1.0):
+    """Yüzsüz başkeşiş, sol eli havada, elinde yanan fener. Fenerin ortasını döndürür."""
+    d = ImageDraw.Draw(fr, 'RGBA')
+    cub, koyu = (50, 44, 62), (34, 30, 44)
+    hr, hy = 28 * s, base - 200 * s
+    d.polygon([(x - 33 * s, base - 172 * s), (x + 33 * s, base - 172 * s), (x + 62 * s, base), (x - 62 * s, base)], fill=cub + (A_,))
+    d.line([(x, base - 150 * s), (x, base - 4 * s)], fill=koyu + (A_,), width=max(2, int(6 * s)))
+    # sağ kol aşağıda, rüzgârda savrulan cübbe ucu
+    d.line([(x + 27 * s, base - 158 * s), (x + 54 * s, base - 92 * s)], fill=koyu + (A_,), width=max(4, int(20 * s)))
+    d.ellipse((x + 47 * s, base - 92 * s, x + 63 * s, base - 76 * s), fill=TEN + (A_,))
+    sav = 10 * s * math.sin(tl * 5.0)
+    d.polygon([(x + 50 * s, base - 30 * s), (x + 62 * s, base), (x + 92 * s + sav, base - 18 * s)], fill=cub + (A_,))
+    # sol kol yukarıda
+    ex, ey = x - 70 * s, base - 214 * s
+    d.line([(x - 27 * s, base - 158 * s), (x - 52 * s, base - 186 * s), (ex, ey)], fill=koyu + (A_,), width=max(4, int(20 * s)), joint='curve')
+    d.polygon([(x - 40 * s, hy + 34 * s), (x - 36 * s, hy - 14 * s), (x, hy - 68 * s), (x + 36 * s, hy - 14 * s), (x + 40 * s, hy + 34 * s)], fill=koyu + (A_,))
+    d.ellipse((x - hr * 0.86, hy - hr * 0.74, x + hr * 0.86, hy + hr * 0.98), fill=TEN + (A_,))
+    d.polygon([(x - hr * 0.86, hy + hr * 0.2), (x + hr * 0.86, hy + hr * 0.2), (x + hr * 0.55, hy + hr * 1.6), (x, hy + hr * 2.4), (x - hr * 0.55, hy + hr * 1.6)],
+              fill=(226, 226, 228, A_))
+    fs = 1.1 * s
+    fx, fy = ex, ey + 36 * fs
+    fener_ciz(fr, fx, fy, fs, a, tl, guc=isik)
+    d = ImageDraw.Draw(fr, 'RGBA')
+    d.ellipse((ex - 9 * s, ey - 9 * s, ex + 9 * s, ey + 9 * s), fill=TEN + (A_,))
+    return fx, fy
+
+
+def firtina_dyn(t0=0.0, cy=1130, ada_x=640, ada_s=1.25, t_kesis=None, fener=None, yuzen=None, simsek=(), ac='#5AD9E6'):
+    """Fırtınalı gece Van Gölü: kara bulutlar, yağmur, şimşek, köpüklü dalgalar, ada ve kilise.
+    t_kesis: başkeşiş elinde fenerle adanın kıyısında belirir (None: hiç yok, negatif: baştan var).
+    fener: (t_bas, genlik, hiz) -> t_bas'tan sonra fener kıyı boyunca sağa sola kayar (genlik px, hiz rad/sn).
+    yuzen: (t_bas, x0, y, s, yorgun) -> yüzen genç ışığın peşinden gider; yorgun (0-1) arttıkça çırpınır.
+    simsek: şimşek çakma anları (sahne içi saniye)."""
+    fx0 = ada_x - 150 * ada_s
+    ks = 0.78 * ada_s
+    tepe = cy - 400
+
+    def kesis_x(tl):
+        if fener is None or tl < fener[0]:
+            return fx0
+        tb, gen, hiz = fener
+        u = tl - tb
+        return fx0 + gen * math.sin(hiz * u) * clamp(u / 0.5)
+
+    def fn(fr, tl, dur):
+        a = _a(tl, dur, t0)
+        if a <= 0:
+            return
+        A_ = int(255 * a)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        # kara bulutlar (ay görünmüyor)
+        for k, (bx, by, w, r) in enumerate(((150, tepe + 60, 400, (40, 44, 70)), (560, tepe + 50, 440, (46, 50, 80)), (960, tepe + 64, 400, (40, 44, 70)),
+                                           (330, tepe + 120, 380, (54, 58, 88)), (800, tepe + 126, 400, (54, 58, 88)))):
+            _bulut(d, (bx + tl * (14 + 6 * k)) % (W + 400) - 200, by, w, r, A_)
+        # karlı dağlar (koyu)
+        for pts, kar in (([(-40, cy), (170, cy - 150), (300, cy - 200), (430, cy - 140), (620, cy)], (300, cy - 200, 64)),
+                         ([(420, cy), (640, cy - 110), (800, cy - 70), (980, cy - 130), (1120, cy - 60), (1120, cy)], None)):
+            d.polygon(pts, fill=(28, 34, 68, A_))
+            if kar:
+                kx, ky, w = kar
+                d.polygon([(kx, ky), (kx - w * 1.05, ky + 25), (kx - w * 0.5, ky + 34), (kx - w * 0.1, ky + 24), (kx + w * 0.45, ky + 42), (kx + w, ky + 28)],
+                          fill=(120, 132, 168, A_))
+        # şimşek (dağların önünde, adanın arkasında)
+        f = 0.0
+        for ts in simsek:
+            u = tl - ts
+            if 0 <= u < 0.4:
+                f = max(f, (1 - u / 0.4) * (0.6 + 0.4 * (u < 0.08 or 0.16 < u < 0.22)))
+                if u < 0.24:
+                    bx = 900 - (int(ts * 7) % 3) * 280
+                    sap = (0, 46, -20, 38, -34, 22, -10)
+                    pts = [(bx + sap[j] + j * 10, tepe + 100 + j * (cy - 110 - tepe - 100) / 6) for j in range(7)]
+                    g = 1 - u / 0.24
+                    comp(fr, with_alpha(blob('#DDE6FF', 420, 0.5), a * g), bx - 210, tepe + 40)
+                    d = ImageDraw.Draw(fr, 'RGBA')
+                    d.line(pts, fill=(190, 210, 255, int(A_ * 0.5 * g)), width=22, joint='curve')
+                    d.line(pts, fill=(255, 252, 230, int(A_ * g)), width=9, joint='curve')
+                    d.line([pts[3], (pts[3][0] + 60, pts[3][1] + 50), (pts[3][0] + 52, pts[3][1] + 96)], fill=(255, 252, 230, int(A_ * g * 0.8)), width=5)
+        # göl (fırtınalı)
+        d.rectangle((0, cy, W, 1480), fill=(16, 40, 88, A_))
+        d.rectangle((0, cy, W, cy + 40), fill=(24, 54, 108, A_))
+        _akdamar_ada(d, ada_x, cy, ada_s, A_, gece=True)
+        # dalgalar
+        for r in range(6):
+            yy = cy + 50 + r * 62
+            h = 14 + 5 * r
+            for k in range(9):
+                xx = (k * 150 + r * 70 + tl * (46 + 12 * r)) % (W + 200) - 100
+                yb = yy + 6 * math.sin(tl * 2.4 + k + r)
+                w = 42 + 6 * r
+                d.polygon([(xx - w, yb), (xx - 8, yb - h), (xx + 6, yb - h + 3), (xx + w, yb)], fill=(30, 70, 132, A_))
+                d.line([(xx - 22, yb - h * 0.55), (xx - 8, yb - h), (xx + 10, yb - h + 4)], fill=(220, 236, 255, int(A_ * 0.55)), width=4)
+        # başkeşiş ve sahte fener
+        fxy = None
+        if t_kesis is not None and tl > t_kesis:
+            u = tl - t_kesis
+            g = clamp(u / 0.35)
+            x = kesis_x(tl)
+            kb = cy - 6 - 3 * math.sin(tl * 3)
+            fxy = kesis_fener(fr, x, kb, ks * (0.88 + 0.12 * eback(clamp(u / 0.4))), int(A_ * g), tl, a * g)
+            d = ImageDraw.Draw(fr, 'RGBA')
+            hx = fxy[0]
+            for k in range(8):
+                w = (40 + 8 * k + 10 * math.sin(tl * 4 + k)) * ada_s
+                yy = cy + 22 + k * 34
+                d.line([(hx - w, yy), (hx + w, yy)], fill=(255, 206, 110, int(130 * a * g * (1 - k / 9))), width=7)
+        # yüzen genç: ışığın peşinden
+        if yuzen is not None and tl > yuzen[0]:
+            tb, x0, yy, s, yorgun = yuzen
+            u = tl - tb
+
+            def xs(t):
+                return x0 + 0.8 * (kesis_x(max(0.0, t - 1.0)) - fx0)
+            x = xs(tl)
+            yon = 1 if xs(tl) - xs(tl - 0.08) >= -0.5 else -1
+            yb = yy + yorgun * 12 * math.sin(tl * 3.4)
+            _yuzen(fr, x, yb, s * (1 - 0.06 * yorgun), int(A_ * clamp(u / 0.35)), tl * (1 + 0.6 * yorgun), yon)
+            d = ImageDraw.Draw(fr, 'RGBA')
+            if yorgun > 0.3:
+                for k in range(4):
+                    q = (tl * 1.3 + k * 0.25) % 1.0
+                    px = x + (k - 1.5) * 34 * s
+                    py = yb - 40 * s - 30 * q * s
+                    d.ellipse((px - 6 * s, py - 6 * s, px + 6 * s, py + 6 * s), fill=(220, 240, 255, int(A_ * (1 - q) * yorgun)))
+        # yağmur
+        for k in range(80):
+            x = (k * 97 + tl * 260) % (W + 200) - 100
+            y = tepe + (k * 131 + tl * 1100) % (1440 - tepe)
+            d.line([(x, y), (x - 14, y + 42)], fill=(176, 196, 236, int(A_ * 0.32)), width=3)
+        if f > 0:
+            for k in range(60):
+                y0 = tepe + 20 + k * 4
+                d.rectangle((0, y0, W, y0 + 4), fill=(220, 230, 255, int(A_ * 0.18 * f * (k + 1) / 60)))
+            d.rectangle((0, tepe + 260, W, 1480), fill=(220, 230, 255, int(A_ * 0.18 * f)))
+    return Dyn(fn)
