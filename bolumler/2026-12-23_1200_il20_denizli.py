@@ -18,7 +18,6 @@ PLUTON2 = 'File:Hierapolis Antik Kenti - Denizli, Türkiye 03.jpg'
 SEHIR = 'File:TR Denizli asv2020-02 img11 view from Teleferik viewpoint.jpg'
 HOROZ = 'File:TR Denizli asv2020-02 img13 The Rooster (cropped).jpg'
 HOROZ_HAVUZ = 'File:Hierapolis Antique Pool and Statue of Denizli rooster.jpg'
-DEV_HOROZ = 'File:Seyir Tepesi Şehir Ormanı Horoz Heykeli.jpg'
 TRAVERTEN = 'File:Hot Springs of Pamukkale Turkey.jpg'
 TRAVERTEN2 = 'File:Hot springs of Pamukkale edit cropped.JPG'
 BEYAZ = 'File:TR Pamukkale White Terraces asv2020-02 img16.jpg'
@@ -48,12 +47,11 @@ BOLUM = dict(
         Vurus('Plaka yirmi: Denizli. İşte bilmediğin beş şey.',
               harita=True,
               gorsel=[Foto(SEHIR, odak=(0.5, 0.55), zoom=(1.0, 1.1), kel='İşte')]),
-        Vurus('Bir. Şehrin simgesi Denizli horozu, daha ilk yılında yirmi saniye ötüyor. Yaşlandıkça süre uzuyor.',
+        Vurus('Bir. Şehrin simgesi Denizli horozu, ilk yılında bile yirmi saniye ötüyor!',
               baslik='Uzun öten horoz',
               gorsel=[Foto(HOROZ, odak=(0.62, 0.3), zoom=(1.0, 1.12)),
-                      Foto(HOROZ_HAVUZ, odak=(0.3, 0.45), zoom=(1.0, 1.12), kel='horozu'),
-                      Foto(DEV_HOROZ, odak=(0.62, 0.62), zoom=(1.0, 1.12), kel='Yaşlandıkça')],
-              sayi=Sayi(20, 'saniye, daha ilk yılında', kel='yirmi', sonek=' sn')),
+                      Foto(HOROZ_HAVUZ, odak=(0.3, 0.45), zoom=(1.0, 1.12), kel='horozu')],
+              sayi=Sayi(20, 'saniye, ilk yılında bile', kel='yirmi', sonek=' sn')),
         Vurus('İki. Pamukkale kar değil, kireç! Sıcak sudan çöken kireç, yüz altmış metrelik teraslar oluşturmuş.',
               baslik='Kar değil, kireç',
               gorsel=[Foto(TRAVERTEN, odak=(0.5, 0.45), zoom=(1.0, 1.12)),
