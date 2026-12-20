@@ -1,12 +1,11 @@
-il20_denizli
-Plutonium Hierapolis
-Ploutonion Hierapolis
-Pamukkale
-Pamukkale travertines
-Cleopatra pool Pamukkale
-Denizli rooster
-Hierapolis sawmill
-Hierapolis theatre
-Denizli
-Hierapolis necropolis
-Pamukkale aerial
+il20_denizli_2
+Plutonion Hierapolis
+Hierapolis Plutonium
+Pluto Hierapolis
+Gate to Hell Hierapolis
+Hierapolis Temple of Apollo
+Ammianos
+Hierapolis water mill relief
+Hierapolis Archaeology Museum
+Denizli horozu
+Denizli chicken
