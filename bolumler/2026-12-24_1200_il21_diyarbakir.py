@@ -25,7 +25,8 @@ KECI = 'File:Diyarbakır old walls Keçi Burcu 2624 in 2005.jpg'
 HEVSEL = 'File:Hevsel Bahçeleri.jpg'
 MINARE = 'File:Minareya Çarling Amed 2010.JPG'
 MINARE_SOKAK = 'File:Dört Ayaklı Minare.jpg'
-MINARE_AYAK = 'File:Diyarbakır Sheikh Matar Mosque 2816.jpg'
+MINARE_CAMI = 'File:Diyarbakır Sheikh Matar Mosque 7932.jpg'
+MINARE_YAZI = 'File:Diyarbakır Sheikh Matar Mosque Minaret in 2024 7019.jpg'
 MALABADI = 'File:Malabadi Bridge 4.jpg'
 MALABADI_YAN = 'File:Turecko most Malabadi (02).jpg'
 MALABADI2 = 'File:Malabadi Bridge 2.jpg'
@@ -67,9 +68,9 @@ BOLUM = dict(
               'Rivayete göre altından yedi kez geçenin dileği kabul olur.',
               baslik='Dört ayaklı minare',
               gorsel=[Foto(MINARE, odak=(0.6, 0.35), zoom=(1.0, 1.12)),
-                      Foto(MINARE_AYAK, odak=(0.15, 0.45), zoom=(1.0, 1.1), kel='sütunun'),
-                      Foto(MINARE_SOKAK, odak=(0.47, 0.45), zoom=(1.0, 1.12), kel='Rivayete'),
-                      Foto(MINARE_AYAK, odak=(0.3, 0.55), zoom=(1.15, 1.25), kel='geçenin')],
+                      Foto(MINARE_SOKAK, odak=(0.47, 0.45), zoom=(1.0, 1.12), kel='sütunun'),
+                      Foto(MINARE_CAMI, odak=(0.2, 0.45), zoom=(1.0, 1.1), kel='Rivayete'),
+                      Foto(MINARE_YAZI, odak=(0.5, 0.5), zoom=(1.0, 1.1), kel='geçenin')],
               sayi=Sayi(7, 'kez geç, dilek tut', kel='yedi', sonek=' kez')),
         Vurus('Ama asıl sürpriz sonda. Dört. Silvan’daki Malabadi Köprüsü’nün tek kemeri otuz sekiz buçuk metre! '
               'Hem de sekiz asırlık.',
