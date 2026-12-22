@@ -121,7 +121,7 @@ def s2(c, t, d, k):
         vinyet(c, .42)
         c.drawRect(skia.Rect(0, 0, W, H), by('#FFFFFF', .30 * (1 - cl((u - i) / .22))))
         s = 1 + .10 * (1 - cl((u - i) / .3))
-        with kon(c, W / 2, 470, s):
+        with kon(c, W / 2, 418, s):
             yaz(c, f'{yil}. YIL', 0, 0, 'siyah', 130, '#FFFFFF', 1, golge=1)
     elif t < b:
         u = t - a
@@ -332,7 +332,7 @@ def s6(c, t, d, k):
         p = yum(ar(t, a, im - .2))
         z = lp(1.0, 1.55, p) + .10 * cik((t - im) / .5) + .03 * max(0, t - im)
         c.save()
-        kamera(c, lp(540, 600, p), lp(700, 1330, p), z, lp(-3, -1.5, p))
+        kamera(c, lp(540, 742, p), lp(700, 1330, p), z, lp(-3, -1.5, p))
         ahsap(c, skia.Rect(-400, -400, 1500, 2600), '#5E3A2A', 'dikey', 14)
         isik(c, 900, 900, 1200, '#FFB65C', .5)
         with kon(c, 110, 170, 1):
