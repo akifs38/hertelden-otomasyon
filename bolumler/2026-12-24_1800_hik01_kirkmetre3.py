@@ -5,9 +5,9 @@ BOLUM = dict(
     zaman='2026-12-24 18:00',
     baslik='Kırk Metre, 3. bölüm',
     bicim='dram',
-    cizim=0,
+    cizim=1,
     ses='Sulafat',
-    hiz=1.0,
+    hiz=1.06,
     stil='Sıcak, içten ve hüzünlü bir hikâye anlatıcısı gibi, sakin ama akıcı oku:',
     dizi='KIRK METRE',
     bolum_no=3,
@@ -22,7 +22,17 @@ BOLUM = dict(
         'O gece Zehra Nine son sırayı ördü. Sonra atkıyı kırk parçaya böldü. Şimdi o kasabada kırk çocuk, aynı kırmızı atkıyla ısınıyor.',
         'Seni de bekleyen biri varsa, yarını bekleme. Bu akşam ara.',
     ],
-    aciklama='',
-    etiketler=[],
-    ilk_yorum='',
+    aciklama='''Zehra Nine, oğlunun dönmeyeceğini 40 yıldır biliyordu. Peki her akşam o istasyona kimin için geldi? 🧣
+
+Bazen iki insan, birbirini üzmemek için aynı yalana tutunur: “Belki yarın.”
+
+Seni de bekleyen biri varsa, yarını bekleme. Bu akşam ara. ❤️ Bu videoyu da ona gönder 📤
+
+📖 Kırk Metre • Son bölüm (3 / 3)
+👆 1. ve 2. bölüm profilde
+Yeni hikâyeler için takip et: @hertelden.60snbilgi
+
+Bu hikâye kurgudur; seslendirme yapay zekâ ile yapıldı.''',
+    etiketler=['#kırkmetre', '#hikaye', '#animasyon', '#duygusal', '#hertelden'],
+    ilk_yorum='Bu akşam kimi arayacaksın? ❤️',
 )

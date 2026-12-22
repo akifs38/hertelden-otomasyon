@@ -199,7 +199,7 @@ def pencere(c, x, y, w, h, g=1.0, golge=None):
     c.drawRoundRect(skia.Rect(x - w / 2 - 26, y - 4, x + w / 2 + 26, y + 24), 6, 6, by('#8A80A0'))
 
 
-def istasyon(c, t, hava='kis', g=1.0, sa=17, dk=40, duman=True, golge=None):
+def istasyon(c, t, hava='kis', g=1.0, sa=17, dk=40, duman=True, golge=None, tabela=True):
     """bina önden; (0,0) zemin ortası. g: iç ışık"""
     h = HAVA[hava]
     d0, d1 = h['duvar'], h['duvar_k']
@@ -264,11 +264,12 @@ def istasyon(c, t, hava='kis', g=1.0, sa=17, dk=40, duman=True, golge=None):
     with kon(c, 0, -1330):
         saat_ciz(c, 104, sa, dk, max(.25, g))
     # tabela
-    c.drawRoundRect(skia.Rect(-330, -930, 330, -790), 14, 14, by('#0B0F28', .5, bulan=10))
-    c.drawRoundRect(skia.Rect(-330, -940, 330, -800), 14, 14, by('#22305F'))
-    c.drawRoundRect(skia.Rect(-316, -926, 316, -814), 9, 9, cz('#EDE6DC', 5))
-    yaz(c, 'KARDELEN', 0, -838, 'kalin', 96, '#F6EFE2', aralik=8)
-    if h['karli']:
+    if tabela:
+        c.drawRoundRect(skia.Rect(-330, -930, 330, -790), 14, 14, by('#0B0F28', .5, bulan=10))
+        c.drawRoundRect(skia.Rect(-330, -940, 330, -800), 14, 14, by('#22305F'))
+        c.drawRoundRect(skia.Rect(-316, -926, 316, -814), 9, 9, cz('#EDE6DC', 5))
+        yaz(c, 'KARDELEN', 0, -838, 'kalin', 96, '#F6EFE2', aralik=8)
+    if h['karli'] and tabela:
         c.drawPath(yl('M -338 -936 C -300 -972 -200 -958 -120 -966 C 0 -976 120 -958 220 -968 C 290 -972 330 -960 338 -936 C 300 -926 -300 -926 -338 -936 Z'), by('#F6F8FF'))
     # duvar lambaları
     for m in (-1, 1):

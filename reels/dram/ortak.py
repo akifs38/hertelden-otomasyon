@@ -33,7 +33,7 @@ def bokeh(c, t, hava='kis', tohum=4, sicak=1.0, kay=0.0):
 
 
 def peron(c, t, kam, hava='kis', g=1.0, zehra=None, atki_z=-2400, atki_gen=112, bank_=True, direk_=True, lamba_g=None, on=None, saat=(17, 40),
-          ray=True, faz=0.0, dalga=330, genlik=250, kar_n=170, kar_h=1.0, ruz=45, golge=None, arka=None):
+          ray=True, faz=0.0, dalga=330, genlik=250, kar_n=170, kar_h=1.0, ruz=45, golge=None, arka=None, tabela=True):
     """istasyon önünde bank; zehra: zehra_otur parametreleri (dict) ya da None. on(c,kam): önde çizilecek ek"""
     h = HAVA[hava]
     fon(c, kam, hava)
@@ -42,7 +42,7 @@ def peron(c, t, kam, hava='kis', g=1.0, zehra=None, atki_z=-2400, atki_gen=112, 
     if arka:
         arka(c, kam)
     with yerde(c, kam, 0, 420):
-        istasyon(c, t, hava, g, *saat, golge=golge)
+        istasyon(c, t, hava, g, *saat, golge=golge, tabela=tabela)
     if g > 0:
         isik_yer(c, kam, -470, 300, 420, .5 * g)
         isik_yer(c, kam, 470, 300, 420, .5 * g)
