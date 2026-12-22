@@ -1,0 +1,219 @@
+{
+ "cekildi": "2026-12-22 18:08",
+ "izlenme_izni": false,
+ "bolumler": {
+  "il01_adana": {
+   "yayin": "2026-12-06 10:40",
+   "temel": {
+    "likes": 2,
+    "comments": 1
+   }
+  },
+  "il02_adiyaman": {
+   "yayin": "2026-12-06 10:45",
+   "temel": {
+    "likes": 2,
+    "comments": 1
+   }
+  },
+  "il03_afyon": {
+   "yayin": "2026-12-06 10:48"
+  },
+  "efs01_sahmeran1": {
+   "yayin": "2026-12-07 14:15",
+   "temel": {
+    "likes": 1,
+    "comments": 1
+   }
+  },
+  "il04_agri": {
+   "yayin": "2026-12-07 18:00",
+   "temel": {
+    "likes": 2,
+    "comments": 1
+   }
+  },
+  "efs02_sahmeran2": {
+   "yayin": "2026-12-08 12:31",
+   "temel": {
+    "likes": 2,
+    "comments": 2
+   }
+  },
+  "il05_amasya": {
+   "yayin": "2026-12-08 18:00",
+   "temel": {
+    "likes": 1,
+    "comments": 1
+   }
+  },
+  "efs03_sahmeran3": {
+   "yayin": "2026-12-09 12:30",
+   "temel": {
+    "likes": 1,
+    "comments": 1
+   }
+  },
+  "il06_ankara": {
+   "yayin": "2026-12-09 18:01",
+   "temel": {
+    "likes": 2,
+    "comments": 1
+   }
+  },
+  "efs04_sahmeran4": {
+   "yayin": "2026-12-10 12:30",
+   "temel": {
+    "likes": 6,
+    "comments": 1
+   }
+  },
+  "il07_antalya": {
+   "yayin": "2026-12-10 18:01",
+   "temel": {
+    "likes": 2,
+    "comments": 2
+   }
+  },
+  "efs05_kizkulesi1": {
+   "yayin": "2026-12-12 04:56",
+   "temel": {
+    "likes": 7,
+    "comments": 1
+   }
+  },
+  "efs06_kizkulesi2": {
+   "yayin": "2026-12-12 12:31",
+   "temel": {
+    "likes": 1,
+    "comments": 3
+   }
+  },
+  "il08_artvin": {
+   "yayin": "2026-12-12 18:01",
+   "temel": {
+    "likes": 3,
+    "comments": 1
+   }
+  },
+  "efs07_kizkulesi3": {
+   "yayin": "2026-12-13 12:30",
+   "temel": {
+    "likes": 3,
+    "comments": 1
+   }
+  },
+  "il09_aydin": {
+   "yayin": "2026-12-13 18:00",
+   "temel": {
+    "likes": 1,
+    "comments": 1
+   }
+  },
+  "efs08_yediuyurlar1": {
+   "yayin": "2026-12-14 12:31",
+   "temel": {
+    "likes": 3,
+    "comments": 1
+   }
+  },
+  "il10_balikesir": {
+   "yayin": "2026-12-14 18:01",
+   "temel": {
+    "likes": 3,
+    "comments": 1
+   }
+  },
+  "efs09_yediuyurlar2": {
+   "yayin": "2026-12-15 12:30",
+   "temel": {
+    "likes": 3,
+    "comments": 1
+   }
+  },
+  "il11_bilecik": {
+   "yayin": "2026-12-15 18:01",
+   "temel": {
+    "likes": 1,
+    "comments": 1
+   }
+  },
+  "efs10_yediuyurlar3": {
+   "yayin": "2026-12-16 12:30",
+   "temel": {
+    "likes": 1,
+    "comments": 1
+   }
+  },
+  "il12_bingol": {
+   "yayin": "2026-12-16 18:01",
+   "temel": {
+    "likes": 0,
+    "comments": 1
+   }
+  },
+  "efs11_erciyes1": {
+   "yayin": "2026-12-17 12:30",
+   "temel": {
+    "likes": 1,
+    "comments": 1
+   }
+  },
+  "il13_bitlis": {
+   "yayin": "2026-12-17 18:01",
+   "temel": {
+    "likes": 14,
+    "comments": 1
+   }
+  },
+  "il14_bolu": {
+   "yayin": "2026-12-17 18:25",
+   "temel": {
+    "likes": 8,
+    "comments": 1
+   }
+  },
+  "il15_burdur": {
+   "yayin": "2026-12-18 12:01",
+   "temel": {
+    "likes": 14,
+    "comments": 2
+   }
+  },
+  "il16_bursa": {
+   "yayin": "2026-12-19 12:01",
+   "temel": {
+    "likes": 1,
+    "comments": 1
+   }
+  },
+  "il17_canakkale": {
+   "yayin": "2026-12-20 12:01",
+   "temel": {
+    "likes": 10,
+    "comments": 1
+   }
+  },
+  "il18_cankiri": {
+   "yayin": "2026-12-21 13:48",
+   "temel": {
+    "likes": 23,
+    "comments": 1
+   }
+  },
+  "il19_corum": {
+   "yayin": "2026-12-22 12:00",
+   "temel": {
+    "likes": 0,
+    "comments": 1
+   }
+  },
+  "hik01_kirkmetre1": {
+   "yayin": "2026-12-22 16:27",
+   "temel": {
+    "likes": 1,
+    "comments": 1
+   }
+  }
+ }
+}
