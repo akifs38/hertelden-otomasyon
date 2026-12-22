@@ -91,12 +91,34 @@ def uret_belgesel(yol, b, cikti, sahte=False):
     return bilgi
 
 
+def uret_dram(yol, b, cikti, sahte=False):
+    """Kısa animasyon hikâyeleri (bicim='dram'): reels/dram altındaki çizim motoru."""
+    os.environ['TTS_HIZ'] = str(b.get('hiz', 1.0))
+    sesler = [ses.sentezle(m, b.get('ses', 'Kore'), b.get('stil', ''), sahte) for m in b['satirlar']]
+    from dram import motor
+    gecici = os.path.join(KOK, '.gecici', b['kimlik'])
+    os.makedirs(cikti, exist_ok=True)
+    mp4 = os.path.join(cikti, f"{b['kimlik']}.mp4")
+    sure = motor.uret(b, sesler, gecici, mp4)
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', '0.5', '-i', mp4, '-frames:v', '1', '-vf', 'scale=540:960',
+                    '-q:v', '4', os.path.join(cikti, f"{b['kimlik']}.jpg")], check=True)
+    kareler(mp4, os.path.join(cikti, f"{b['kimlik']}_kareler.jpg"))
+    bilgi = {'kimlik': b['kimlik'], 'zaman': b['zaman'], 'baslik': b.get('baslik', ''), 'aciklama': aciklama_metni(b),
+             'ilk_yorum': b.get('ilk_yorum', ''), 'sure': round(sure, 2), 'video': f"{b['kimlik']}.mp4"}
+    with open(os.path.join(cikti, f"{b['kimlik']}.json"), 'w', encoding='utf-8') as f:
+        json.dump(bilgi, f, ensure_ascii=False, indent=2)
+    print(f"Hazır: {mp4} ({sure:.1f} sn)")
+    return bilgi
+
+
 def uret(yol, cikti, sahte=False):
     global VIDEO, GECICI
     mod = bolum_yukle(yol)
     b = mod.BOLUM
     if b.get('bicim') == 'belgesel':
         return uret_belgesel(yol, b, cikti, sahte)
+    if b.get('bicim') == 'dram':
+        return uret_dram(yol, b, cikti, sahte)
     satirlar = b['satirlar']
     if b.get('hiz'):
         os.environ['TTS_HIZ'] = str(b['hiz'])  # bölüme özel konuşma hızı
