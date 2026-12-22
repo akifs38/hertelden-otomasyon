@@ -95,7 +95,13 @@ def uret_dram(yol, b, cikti, sahte=False):
     """Kısa animasyon hikâyeleri (bicim='dram'): reels/dram altındaki çizim motoru."""
     os.environ['TTS_HIZ'] = str(b.get('hiz', 1.0))
     sesler = [ses.sentezle(m, b.get('ses', 'Kore'), b.get('stil', ''), sahte) for m in b['satirlar']]
+    from belgesel import sessizlik_kisalt
+    try:
+        import skia  # noqa: F401
+    except ImportError:  # sunucuda OpenGL kitaplıkları yoksa kur
+        subprocess.run('sudo apt-get install -y -qq libegl1 libgl1 libgles2 > /dev/null', shell=True, check=False)
     from dram import motor
+    sesler = [sessizlik_kisalt(x, .34) for x in sesler]  # cümle içi uzun duraklar
     gecici = os.path.join(KOK, '.gecici', b['kimlik'])
     os.makedirs(cikti, exist_ok=True)
     mp4 = os.path.join(cikti, f"{b['kimlik']}.mp4")
