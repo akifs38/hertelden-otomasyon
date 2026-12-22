@@ -101,7 +101,7 @@ def uret_dram(yol, b, cikti, sahte=False):
     except ImportError:  # sunucuda OpenGL kitaplıkları yoksa kur
         subprocess.run('sudo apt-get install -y -qq libegl1 libgl1 libgles2 > /dev/null', shell=True, check=False)
     from dram import motor
-    sesler = [sessizlik_kisalt(x, .34) for x in sesler]  # cümle içi uzun duraklar
+    sesler = [sessizlik_kisalt(x, b.get('sus', .34)) for x in sesler]  # cümle içi uzun duraklar
     gecici = os.path.join(KOK, '.gecici', b['kimlik'])
     os.makedirs(cikti, exist_ok=True)
     mp4 = os.path.join(cikti, f"{b['kimlik']}.mp4")

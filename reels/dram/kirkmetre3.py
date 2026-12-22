@@ -401,10 +401,10 @@ def s7(c, t, d, k):
                 yaz(c, 'Yeni hikâye için takip et', 0, 5, 'sansb', 42, '#FFFFFF', q)
 
 
-SAHNELER = [dict(ciz=s0, bas=.05, son=.45), dict(ciz=s1, bas=.20, son=.45, gecis='eri', gs=.4), dict(ciz=s2, bas=.15, son=.50, gecis='siyah', gs=.35),
-            dict(ciz=s3, bas=.25, son=.35, gecis='siyah', gs=.6), dict(ciz=s4, bas=.15, son=.60, gecis='eri', gs=.4), dict(ciz=s5, bas=.20, son=.65, gecis='siyah', gs=.4, alt_y=984),
-            dict(ciz=s6, bas=.20, son=.50, gecis='siyah', gs=.4), dict(ciz=s7, bas=.20, son=.20, gecis='beyaz', gs=.7)]
-KUYRUK = 2.6
+SAHNELER = [dict(ciz=s0, bas=.05, son=.36), dict(ciz=s1, bas=.20, son=.36, gecis='eri', gs=.4), dict(ciz=s2, bas=.15, son=.41, gecis='siyah', gs=.35),
+            dict(ciz=s3, bas=.25, son=.26, gecis='siyah', gs=.6), dict(ciz=s4, bas=.15, son=.51, gecis='eri', gs=.4), dict(ciz=s5, bas=.20, son=.56, gecis='siyah', gs=.4, alt_y=984),
+            dict(ciz=s6, bas=.20, son=.41, gecis='siyah', gs=.4), dict(ciz=s7, bas=.20, son=.20, gecis='beyaz', gs=.7)]
+KUYRUK = 1.9
 MAJOR = (6, 'Şimdi')
 YOGUNLUK = [(0, 0, .7), (0, 'Peki', .5), (0, 'kimin', .7), (1, 0, .6), (1, 'O gece', .7), (1, 'Trene', .45), (1, 'Şef', .3), (2, 0, .1), (2, 'İsmail', .5), (2, 'Zehra', .6),
             (3, 0, .45), (3, 'örmeye', .7), (4, 0, .55), (4, 'onu ayakta', .75), (4, 'onun', .9), (5, 0, .8), (5, 'aynı', .5), (5, '“Belki', .15), (5, -.2, .1), (6, 0, .5), (6, 'Sonra', .6),

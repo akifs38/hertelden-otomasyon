@@ -116,6 +116,14 @@ Her sahne geçişindeki otomatik "whoosh" kaldırıldı.
 - **0. saniyede** büyük kanca yazısı + en güçlü görsel ekranda.
 - Kancanın cevabı videoda verilir.
 
+## Animasyon hikâyeler ("dram" biçimi, 22 Aralık 2026'dan itibaren)
+Özgün, kurgu, hüzünlü mini diziler. İlk dizi: **Kırk Metre** (3 bölüm, ~60 sn). Bölüm dosyasında `bicim='dram'`; satırlar seslendirilir,
+çizimler `reels/dram/` altında kodla üretilir (Skia), müzik ve efektler de kodla yazılır; hazır görsel ya da kayıt kullanılmaz.
+- `motor.py`: zaman çizelgesi, altyazı, ses karışımı, video. `cizim.py`, `kisiler.py`, `mekan.py`, `ortak.py`: çizim parçaları.
+- `kirkmetre1.py` … `kirkmetre3.py`: bölümlerin sahneleri (satır başına bir sahne; kelimeye bağlı çekimler, efektler, müzik yoğunluğu).
+- Çizim kodu değişince önizleme yenilensin diye bölüm dosyasındaki `cizim` numarasını artır.
+- **Süre 60 sn'yi geçmesin:** daha uzun video Reels olur ama Instagram hikâye olarak kabul etmiyor.
+
 ## Klasörler
 - `bolumler/`: Yayın sırasındaki bölümler. Dosya adı: `YYYY-AA-GG_SSDD_kimlik.py`.
 - `sablon/ornek_il.py`: İl bölümü şablonu (belgesel biçimi). `sablon/ornek_bolum.py`: efsane (eski biçim) şablonu.

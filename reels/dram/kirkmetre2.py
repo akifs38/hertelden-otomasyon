@@ -192,9 +192,9 @@ def s3(c, t, d, k):
         q = cik(ar(t, k('yanına') - .5, k('koydu') + .15))
         with kon(c, lp(900, 250, q), lp(-760, 330, q), .80, lp(24, 5, q)):
             kagit_sayfa(c, 860, 900, satir=150, ust=250)
-            yaz(c, 'Anne,', 130, 232, 'el', 110, '#2B2A5C', hiza='sol')
-            yaz(c, 'burada çok kar var', 130, 382, 'el', 110, '#2B2A5C', hiza='sol')
-            yaz(c, 'ama ben iyiyim.', 130, 532, 'el', 110, '#2B2A5C', hiza='sol')
+            yaz(c, 'Anne,', 130, 232, 'el', 100, '#2B2A5C', hiza='sol')
+            yaz(c, 'burada çok kar var', 130, 382, 'el', 100, '#2B2A5C', hiza='sol')
+            yaz(c, 'ama ben iyiyim.', 130, 532, 'el', 100, '#2B2A5C', hiza='sol')
         c.restore()
         vinyet(c, .55)
     elif t < b:
