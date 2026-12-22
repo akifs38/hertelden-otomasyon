@@ -1,5 +1,5 @@
 """Yayın için videoyu hazırlar: önizlemesi güncelse onu indirir (onaylanan video aynen paylaşılsın diye),
-değilse yeniden üretir. Ayrıca GitHub Pages için küçük bir index.html yazar.
+değilse yeniden üretir. Ayrıca GitHub Pages için sayfa/ klasörünü (ana sayfa, gizlilik politikası) ekler.
 Kullanım: python araclar/hazirla.py bolumler/x.py site
 """
 import os, shutil, subprocess, sys
@@ -16,8 +16,6 @@ if (yayinlanmis or release_surum(kimlik) == s) and gh('release', 'download', f'o
 else:
     print('Güncel önizleme yok, video üretiliyor…')
     subprocess.run([sys.executable, os.path.join(KOK, 'araclar', 'uret.py'), yol, '--cikti', site], check=True)
-with open(os.path.join(site, 'index.html'), 'w', encoding='utf-8') as f:
-    f.write(f'<!doctype html><meta charset="utf-8"><title>hertelden</title>'
-            f'<video src="{kimlik}.mp4" controls playsinline style="max-height:90vh"></video>')
+shutil.copytree(os.path.join(KOK, 'sayfa'), site, dirs_exist_ok=True)  # ana sayfa + gizlilik politikası (Google izin ekranı için)
 os.makedirs('bilgi', exist_ok=True)
 shutil.copy(os.path.join(site, f'{kimlik}.json'), os.path.join('bilgi', f'{kimlik}.json'))
