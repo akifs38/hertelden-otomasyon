@@ -59,6 +59,10 @@ Günlükte `Instagram hesabı: @hertelden.60snbilgi` ve `Video yayında: …` sa
 
 Paylaşılan video, önizlemede gördüğün videonun aynısıdır. Bölüm dosyası sonradan değiştiyse video yeniden üretilir.
 
+## İstatistik
+"İstatistik" iş akışı her gün 21:37'de paylaşılan videoların izlenme, erişim, beğeni, gönderme, kaydetme ve ortalama izlenme süresini
+Instagram'dan okur ve `veri/istatistik.json` dosyasına yazar (`araclar/istatistik.py`). Yalnızca okur; hiçbir şey paylaşmaz.
+
 ## Ayarlar (Variables)
 - `TTS_SES`: Gemini sesi (Kore, Puck, Charon, Aoede…). Değişirse sesler baştan üretilir.
 - `TTS_HIZ`: Konuşma hızı. `1.0` normal, `1.1` %10 hızlı. API'yi tekrar çağırmaz, önizlemeyi yeniler.

@@ -1,0 +1,46 @@
+name: İstatistik
+
+# Paylaşılan videoların izlenme istatistiklerini Instagram'dan okur, veri/istatistik.json'a yazar.
+# Yalnızca okur; hiçbir şey paylaşmaz, anahtarı değiştirmez.
+on:
+  schedule:
+    - cron: '37 18 * * *'   # 21:37 TSİ
+  push:
+    branches: [main]
+    paths: ['araclar/istatistik.py', '.github/workflows/istatistik.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: istatistik
+  cancel-in-progress: false
+
+jobs:
+  istatistik:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install -q requests
+
+      - name: İstatistikleri oku
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+        run: python araclar/istatistik.py
+
+      - name: Kaydet
+        run: |
+          git config user.name "hertelden-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add veri/istatistik.json
+          git diff --cached --quiet && exit 0
+          git commit -m "İstatistikler güncellendi [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
