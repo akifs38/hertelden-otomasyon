@@ -63,6 +63,17 @@ Paylaşılan video, önizlemede gördüğün videonun aynısıdır. Bölüm dosy
 "İstatistik" iş akışı her gün 21:37'de paylaşılan videoların izlenme, erişim, beğeni, gönderme, kaydetme ve ortalama izlenme süresini
 Instagram'dan okur ve `veri/istatistik.json` dosyasına yazar (`araclar/istatistik.py`). Yalnızca okur; hiçbir şey paylaşmaz.
 
+## YouTube Shorts
+Instagram paylaşımı bitince "YouTube" iş akışı aynı videoyu Shorts olarak yükler (`araclar/youtube.py`). Yüklenenler `veri/youtube.json`'da
+tutulur, 22 Aralık 2026 16:00'dan önce paylaşılan eski videolar yüklenmez. Üç sır eklenene kadar hiçbir şey yapmaz:
+
+| Secret | Nereden |
+|---|---|
+| `YT_CLIENT_ID`, `YT_CLIENT_SECRET` | Google Cloud → proje → *YouTube Data API v3* açık → **Google Auth Platform → Clients → Web application**; yönlendirme adresi `https://developers.google.com/oauthplayground` |
+| `YT_REFRESH_TOKEN` | developers.google.com/oauthplayground → ⚙️ *Use your own OAuth credentials* → izinler `youtube.upload` ve `youtube.readonly` |
+
+Kontrol: Actions → YouTube → Run workflow (*kuru* işaretli) → günlükte kanal adı görünmeli.
+
 ## Ayarlar (Variables)
 - `TTS_SES`: Gemini sesi (Kore, Puck, Charon, Aoede…). Değişirse sesler baştan üretilir.
 - `TTS_HIZ`: Konuşma hızı. `1.0` normal, `1.1` %10 hızlı. API'yi tekrar çağırmaz, önizlemeyi yeniler.
