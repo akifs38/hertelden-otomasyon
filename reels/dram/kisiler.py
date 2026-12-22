@@ -225,6 +225,31 @@ def zehra_otur(c, t=0.0, yasli=1.0, orme=1.0, isikyon=1, atki_boy=1.0, bas_a=0.0
             zehra_bas(c, yasli, isikyon, **yk)
 
 
+def zehra_ayakta(c, t=0.0, yasli=1.0, isikyon=1, omuz_atki=True, **kw):
+    """önden, ayakta yaşlı Zehra; omzundan kırmızı atkı sarkar"""
+    for x in (-46, 46):
+        c.drawPath(yl(f'M {x-30} -34 L {x-30} -10 C {x-32} 6 {x+32} 6 {x+30} -10 L {x+30} -34 Z'), by('#2A1C2B'))
+    e = yl('M -112 -392 C -140 -300 -142 -140 -128 -20 C -60 -4 60 -4 128 -20 C 142 -140 140 -300 112 -392 Z')
+    c.drawPath(e, by('#4B2E52'))
+    _kirp(c, e)
+    c.drawRect(skia.Rect(-170, -400, 170, 0), by('#000', .8, shader=dg(-150 * isikyon, 0, 150 * isikyon, 0, [('#150E26', .75), ('#150E26', 0), ('#FFC98A', .32)], [0, .6, 1])))
+    for i in range(34):
+        _cicek(c, -140 + (i * 67) % 290, -380 + (i * 41) % 360, 5, '#B56A86', .55)
+    c.restore()
+    c.save()
+    c.translate(0, -168)
+    c.clipRect(skia.Rect(-400, -900, 400, -196))
+    kw.setdefault('el_bos', True)
+    zehra_otur(c, t, yasli, isikyon=isikyon, **kw)
+    c.restore()
+    if omuz_atki:
+        from .cizim import atki
+        sal = math.sin(t * 1.4) * 5
+        for m, boy in ((-1, 250), (1, 330)):
+            pts = [(62 * m + (sal * (q / 14) ** 2), -588 + boy * q / 14) for q in range(15)]
+            atki(c, pts, 60, sutun=7, golge=.4)
+
+
 def zehra_ayakta_arka(c, t=0.0, yasli=0.0, hirka='#3F4C78', kol=0.0):
     """arkadan, ayakta (tren giderken). kol: el sallama 0-1"""
     c.drawPath(yl('M -96 -330 C -118 -200 -122 -90 -112 -10 C -50 6 50 6 112 -10 C 122 -90 118 -200 96 -330 Z'), by('#4B2E52'))

@@ -151,6 +151,7 @@ def _kare(c, T):
                 cik_ = cl((b - t) / .10)
                 with kon(c, W / 2, s.get('alt_y', 1452) + 14 * (1 - gir_), k * (.94 + .06 * gir_)):
                     x = -top / 2
+                    c.drawRoundRect(skia.Rect(x - 34, -78, -x + 34, 34), 50, 50, by('#05070F', .46 * gir_ * cik_, bulan=30))
                     for m, w, q in zip(metin, kel, gg):
                         akt = w[1] - .05 <= t
                         yaz(c, m, x, 0, ad, boy, '#FFD08A' if (akt and t < w[2] + .04) else '#FFFFFF', gir_ * cik_ * (1 if akt else .62), hiza='sol', golge=1)
@@ -165,7 +166,7 @@ def _parca(is_):
     c = s.getCanvas()
     tmp = yol[:-4] + '.tmp.mp4'
     p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', '1080x1920', '-r', str(FPS), '-i', '-',
-                          '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-g', '60', '-threads', '1', tmp],
+                          '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p', '-g', '60', '-threads', '1', tmp],
                          stdin=subprocess.PIPE)
     for k in range(k0, k1):
         _kare(c, k / FPS)
@@ -186,6 +187,11 @@ def _miks(Z, mod, yol):
     for i, x in enumerate(Z.ses):
         e = np.sqrt(np.convolve(x ** 2, np.ones(win) / win, 'same'))
         x = x / (np.sqrt(np.mean(x[e > e.max() * .15] ** 2)) + 1e-9) * .16
+        # cümle içinde sönen yerleri yumuşakça yükselt (telefonda da anlaşılsın)
+        w2 = int(.40 * SR)
+        e = np.sqrt(np.convolve(x ** 2, np.ones(w2) / w2, 'same')) + 1e-9
+        g = np.where(e > e.max() * .13, np.clip((.15 / e) ** .60, .70, 2.3), 1.0)
+        x = x * np.convolve(g, np.ones(int(.25 * SR)) / int(.25 * SR), 'same')
         i0 = int((Z.t0[i] + Z.bas[i]) * SR)
         L = min(len(x), n - i0)
         ses[i0:i0 + L] += x[:L]
