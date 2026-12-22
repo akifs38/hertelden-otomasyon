@@ -35,6 +35,12 @@ def erisim():
                  'OAuth Playground’dan yenisini al.')
     j = r.json()['access_token']
     print(f'::add-mask::{j}')
+    omur = r.json().get('refresh_token_expires_in')  # yalnızca süreli (test modu) anahtarlarda gelir
+    if omur:
+        print(f'::warning title=YouTube::Yenileme anahtarı süreli: {omur / 86400:.1f} gün sonra ölecek. Google’da uygulama "In production" iken '
+              'OAuth Playground’dan yeni anahtar alıp YT_REFRESH_TOKEN sırrını güncelle.')
+    else:
+        print('Yenileme anahtarı süresiz görünüyor.')
     return {'Authorization': f'Bearer {j}'}
 
 
