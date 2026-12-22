@@ -101,14 +101,25 @@ def main():
                     b['hikaye'] = o
         bolumler[kimlik] = b
     olculen = [x for x in bolumler.values() if x.get('reels')]
-    if hatalar and len(hatalar) == len([1 for k in yay.values() if k.get('medya')]):
-        sys.exit('İstatistik okunamadı. Anahtarda "instagram_business_manage_insights" (ya da instagram_manage_insights) izni '
-                 'olmayabilir; Meta panelinden bu izinle yeni anahtar üret. İlk hata: ' + hatalar[0])
+    izin_yok = bool(hatalar) and len(hatalar) == len([1 for k in yay.values() if k.get('medya')])
+    if izin_yok:  # izlenme izni gelene kadar temel izinle okunabilen beğeni ve yorum sayıları
+        print('::warning title=İstatistik::Anahtarda izlenme izni yok (instagram_manage_insights). Meta panelinden bu izinle yeni anahtar '
+              'üretilip IG_TOKEN güncellenince izlenmeler de gelir. Şimdilik yalnızca beğeni ve yorum okunuyor. Hata: ' + hatalar[0])
+        hatalar = []
+        for kimlik, k in yay.items():
+            r = requests.get(f"{ig.API}/{k.get('medya')}", params={'fields': 'like_count,comments_count', 'access_token': token}, timeout=30)
+            if r.status_code == 200:
+                bolumler[kimlik]['temel'] = {'likes': r.json().get('like_count'), 'comments': r.json().get('comments_count')}
+        olculen = [x for x in bolumler.values() if x.get('temel')]
     for h in hatalar:
         print('Uyarı: ' + h)
     with open(CIKTI, 'w', encoding='utf-8') as f:
-        json.dump({'cekildi': simdi.strftime('%Y-%m-%d %H:%M'), 'bolumler': bolumler}, f, ensure_ascii=False, indent=1)
-    print(f'\n{len(olculen)} bölüm ölçüldü ({simdi:%d.%m.%Y %H:%M}). İzlenmeye göre:')
+        json.dump({'cekildi': simdi.strftime('%Y-%m-%d %H:%M'), 'izlenme_izni': not izin_yok, 'bolumler': bolumler}, f, ensure_ascii=False, indent=1)
+    print(f'\n{len(olculen)} bölüm ölçüldü ({simdi:%d.%m.%Y %H:%M}). Çoktan aza:')
+    if izin_yok:
+        for kimlik, b in sorted(bolumler.items(), key=lambda q: -((q[1].get('temel') or {}).get('likes') or 0)):
+            print(f"{kimlik:24} beğeni {(b.get('temel') or {}).get('likes')}, yorum {(b.get('temel') or {}).get('comments')}")
+        return
     print(f"{'bölüm':24}{'izlenme':>9}{'erişim':>8}{'beğeni':>8}{'gönderme':>10}{'kayıt':>7}{'ort. izleme':>13}")
     for kimlik, b in sorted(bolumler.items(), key=lambda q: -((q[1].get('reels') or {}).get('views') or 0)):
         o = b.get('reels') or {}
