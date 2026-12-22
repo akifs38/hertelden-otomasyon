@@ -47,8 +47,8 @@ BOLUM = dict(
     vuruslar=[
         Vurus('Edirne’de beş yüz yıl önce, hastalar müzikle tedavi ediliyordu. Nasıl? Cevabı videonun sonunda.',
               kanca=['500 YIL ÖNCE', '*MÜZİKLE TEDAVİ*'], kanca_y=1300,
-              gorsel=[Foto(SIFAHANE, odak=(0.5, 0.4), zoom=(1.0, 1.14)),
-                      Foto(HEKIM, odak=(0.5, 0.4), zoom=(1.0, 1.12), kel='Nasıl')]),
+              gorsel=[Foto(HEKIM, odak=(0.5, 0.35), zoom=(1.0, 1.14)),
+                      Foto(SIFAHANE, odak=(0.5, 0.72), zoom=(1.0, 1.12), kel='Nasıl')]),
         Vurus('Plaka yirmi iki: Edirne. İşte bilmediğin beş şey.',
               harita=True,
               gorsel=[Foto(HAVADAN, odak=(0.5, 0.35), zoom=(1.0, 1.1), kel='İşte')]),
@@ -85,14 +85,14 @@ BOLUM = dict(
               'Evliya Çelebi’ye göre on kişilik saz heyeti, haftada üç gün çalardı.',
               baslik='Müzikle tedavi',
               gorsel=[Konum('II. Bayezid Külliyesi', 41.6857, 26.5486),
-                      Foto(SIFAHANE, odak=(0.5, 0.55), zoom=(1.0, 1.12), kel='su'),
+                      Foto(SIFAHANE, odak=(0.5, 0.72), zoom=(1.0, 1.12), kel='su'),
                       Foto(AVLU, odak=(0.5, 0.5), zoom=(1.0, 1.12), kel='müzikle'),
                       Foto(HEKIM, odak=(0.45, 0.45), zoom=(1.0, 1.12), kel='Evliya'),
                       Foto(SIFAHANE, odak=(0.3, 0.6), zoom=(1.3, 1.4), kel='haftada')],
               sayi=Sayi(10, 'kişilik saz heyeti, haftada 3 gün', kel='on')),
         Vurus('Edirneli bir arkadaşına gönder, bakalım biliyor mu? Yarın plaka yirmi üç: Elazığ.',
               kapanis=True,
-              gorsel=[Foto(GECE, odak=(0.5, 0.45), zoom=(1.0, 1.1))]),
+              gorsel=[Foto(GECE, odak=(0.45, 0.68), zoom=(1.0, 1.1))]),
     ],
     aciklama='''Edirne’de 500 yıl önce hastalar müzikle tedavi ediliyordu! 🎶 Plaka 22: Edirne!
 
