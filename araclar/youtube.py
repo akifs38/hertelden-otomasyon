@@ -59,7 +59,8 @@ def ust_veri(kimlik, b):
     if kimlik.startswith('hik'):
         baslik += ' | Hüzünlü animasyon hikâye'
     metin = b['aciklama'].replace('Takip et: @hertelden.60snbilgi', 'Abone ol! Instagram: @hertelden.60snbilgi') \
-        .replace('takip et: @hertelden.60snbilgi', 'abone ol! Instagram: @hertelden.60snbilgi')
+        .replace('takip et: @hertelden.60snbilgi', 'abone ol! Instagram: @hertelden.60snbilgi') \
+        .replace('yarın 18:00’de', 'çok yakında')  # YouTube'a yükleme günü farklı olabilir
     temiz = lambda s: s.replace('<', '').replace('>', '')
     etiket = [w[1:] for w in metin.split() if w.startswith('#')]
     return {'snippet': {'title': temiz(baslik)[:91] + ' #shorts', 'description': temiz(metin)[:4900], 'tags': etiket[:10],

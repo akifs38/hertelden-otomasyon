@@ -3,13 +3,14 @@ name: YouTube
 # Instagram paylaşımı ("Yayınla") bitince aynı videoyu YouTube Shorts'a yükler.
 # YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN sırları yoksa hiçbir şey yapmadan biter.
 # Kod değişince ya da elle "kuru" çalıştırınca yalnızca anahtarı ve kanalı kontrol eder.
+# Beklemeden yüklemek için: komut/youtube.txt değiştirilir, commit mesajına [youtube-yukle] yazılır.
 on:
   workflow_run:
     workflows: ['Yayınla']
     types: [completed]
   push:
     branches: [main]
-    paths: ['araclar/youtube.py', '.github/workflows/youtube.yml']
+    paths: ['araclar/youtube.py', '.github/workflows/youtube.yml', 'komut/youtube.txt']
   workflow_dispatch:
     inputs:
       kuru:
@@ -47,7 +48,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          KURU: ${{ (github.event_name == 'push' || inputs.kuru) && '1' || '0' }}
+          KURU: ${{ ((github.event_name == 'push' && !contains(github.event.head_commit.message, '[youtube-yukle]')) || inputs.kuru) && '1' || '0' }}
         run: python araclar/youtube.py
 
       - name: Kaydı güncelle
