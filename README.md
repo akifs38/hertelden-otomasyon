@@ -55,7 +55,7 @@ Günlükte `Instagram hesabı: @hertelden.60snbilgi` ve `Video yayında: …` sa
 | **Acil durdur** | Settings → Variables → `YAYIN_DURDUR` = `1` (devam için sil). |
 | **Hemen paylaş** | Actions → Yayınla → Run workflow → *kuru* kapalı, *hemen* açık. |
 
-**Saatler:** 18 Aralık 2026'dan beri il bölümleri her gün **12:00**'de paylaşılır (Reels + hikaye). Planlı görev 11:40'ta tetikler; GitHub zamanlayıcısı (11:47, 12:11) yedektir ve yoğunlukta gecikebilir.
+**Saatler:** 18 Aralık 2026'dan beri il bölümleri her gün **12:00**'de, animasyon hikâyeler **18:00**'de paylaşılır (Reels + hikaye). Planlı görev 11:40'ta tetikler; GitHub zamanlayıcısı (11:47, 12:11) yedektir ve yoğunlukta gecikebilir.
 
 Paylaşılan video, önizlemede gördüğün videonun aynısıdır. Bölüm dosyası sonradan değiştiyse video yeniden üretilir.
 
@@ -137,7 +137,59 @@ Her sahne geçişindeki otomatik "whoosh" kaldırıldı.
 - `motor.py`: zaman çizelgesi, altyazı, ses karışımı, video. `cizim.py`, `kisiler.py`, `mekan.py`, `ortak.py`: çizim parçaları.
 - `kirkmetre1.py` … `kirkmetre3.py`: bölümlerin sahneleri (satır başına bir sahne; kelimeye bağlı çekimler, efektler, müzik yoğunluğu).
 - Çizim kodu değişince önizleme yenilensin diye bölüm dosyasındaki `cizim` numarasını artır.
-- **Süre 60 sn'yi geçmesin:** daha uzun video Reels olur ama Instagram hikâye olarak kabul etmiyor.
+- **Süre 60 sn'yi geçmesin:** daha uzun video Reels olur ama Instagram hikâye olarak kabul etmiyor. Ölçü: Sulafat, hız 1.12, `sus=.28` ile
+  ~245 hece ≈ 59,6 sn. Bölüm başına **en fazla ~240 hece** yaz.
+
+**Diziler**
+
+| Dizi | Bölüm | Yayın | Dosyalar |
+|---|---|---|---|
+| Kırk Metre | 3 | 22–24 Aralık 18:00 | `kirkmetre1-3.py` (+ `ortak.py`, `kisiler.py`, `mekan.py`) |
+| Sözün Özü 1: Üç Denizci | 1 | 24 Aralık (elle erken) | `yelken.py` |
+| **Her Gün İlk Kez** | 3 | 25–27 Aralık 18:00 | `hergun1-3.py` + `hergun_ortak.py` |
+
+**Her Gün İlk Kez** (aşk + ters köşe): Yusuf her sabah sahildeki çay bahçesine bir papatyayla gelir ve Nermin'le "ilk kez" tanışır.
+2. bölümde ters köşe: unutan Yusuf'tur, Nermin 50 yıllık eşiyle yedi yıldır her gün yeniden tanışır. Finalde Yusuf bir sabahlığına
+hatırlar ("Günaydın Nermin"), ertesi sabah yine "Ben Yusuf" der. Ölüm, şiddet yok.
+- `hergun_ortak.py`: sahil çay bahçesi (gök, deniz, korkuluk, ampuller, çınar), saat/hava renkleri (`sabah`, `bulut`, `sonbahar`, `kis`,
+  `aksam`, `ani`), Yusuf ve Nermin (yaşlı/genç; oturan ve ayakta), kareli masa, ince belli çay bardağı, papatya, defter, ceket cebi,
+  fotoğraf çerçevesi, bitiş kartı. Hazır çekimler: `iki_kisi` (masa başı), `yakin` (yüz yakın), `bos_masa`, `el_ele`.
+- `sesler.py`'ye iki efekt eklendi: `bardak` (çay bardağı tabağa değer), `kalem` (kâğıda yazı).
+
+**Hikâye türü seçimi (25 Aralık 2026 araştırması):** Kendi verimizde Kırk Metre 1–2 68 ve 32 beğeni aldı; il bölümlerinin en
+yükseği 23 (izlenme izni olmadığı için beğeni). Dikey mini dizilerde (ReelShort, DramaBox) en çok izlenen tür açık ara **aşk**;
+doğaüstü çoğunlukla aşkın içinde (vampir, kurt adam), bilim kurgu için veri yok ve çizimi pahalı. Paylaşım araştırmasına göre
+(Berger & Milkman) saf hüzün paylaşmayı azaltır; merak, hayranlık ve gerilim artırır. Kural: **hüzünle aç, sırla merak uyandır,
+ters köşe ve içi ısıtan bir sonla bitir.** Sıra: duygusal dram + ters köşe > aşk > (aşkın içinde) doğaüstü > bilim kurgu.
+
+## Para kazanma (Aralık 2026 araştırması)
+Kısaca: Bu boyutta platformdan doğrudan gelir yok; önce takipçi ve izlenme. En yakın kapılar YouTube'un hayran desteği katmanı ve Instagram Hediyeler.
+
+| Platform | Özellik | Şart | Türkiye |
+|---|---|---|---|
+| YouTube | Hayran desteği (üyelik, Super Thanks, Shopping; reklam payı yok) | 500 abone + 90 günde 3 video + 90 günde **3 milyon** Shorts izlenmesi (ya da 12 ayda 3.000 saat) | Var |
+| YouTube | Reklam geliri (YPP) | 1.000 abone + 90 günde **10 milyon** Shorts izlenmesi; 2 adımlı doğrulama, ihtar yok, AdSense | Var |
+| YouTube | Reklam geliri, **1 Şubat 2027'den** yeni başvuranlar | 1.000 abone + 90 günde **20 milyon** Shorts izlenmesi (ya da 8.000 saat); Shorts havuzundan pay için 90 günde 10 milyon | Var |
+| YouTube | Shorts payı | Ayrılan gelirin %45'i | |
+| Instagram | Reels reklam payı / bonus | Yok (yalnızca ABD, Japonya, Kore; davetle) | Yok |
+| Instagram | Hediyeler (Gifts) | ~500 takipçi, 18+, profesyonel hesap | Var (Kasım 2023) |
+| Instagram | Abonelik | ~10.000 takipçi, 18+ | Var |
+| Instagram | İçerik üreticisi pazar yeri (marka iş birliği) | 18+, profesyonel hesap, "ciddi takipçi" | Var (Mayıs 2024) |
+| Facebook | İçerik Para Kazanma (reklamlar + Reels + bonus) | Davetle; Profesyonel Pano → Para kazanma'dan ilgi bildirilir | Büyük olasılıkla var |
+
+**Dikkat edilecekler**
+- **YouTube "özgün olmayan içerik" kuralı (Temmuz 2025):** "şablonla seri üretilmiş izlenimi veren" yapay zekâ içerikleri ve
+  anlatısı zayıf fotoğraf slaytları reklam gelirine alınmıyor. Her il videosu kendi araştırılmış hikâyesiyle, farklı görsellerle
+  kalmalı. Özgün animasyon hikâyeler bu açıdan en güvenli içerik.
+- **Etiket:** YouTube'da açıkça animasyon/kurgu olan içerik için "değiştirilmiş/sentetik içerik" etiketi gerekmez. Meta, gerçekçi
+  yapay zekâ ses/görüntü için "AI info" etiketi istiyor (Gemini sesi bu kapsama girebilir); paylaşımlarda etiketi açmak güvenli taraf.
+- **Facebook:** Artvin videosu Facebook'ta ~3.000 izlenme aldı; Profesyonel Pano'dan İçerik Para Kazanma'ya ilgi bildirmek bedava.
+  Başka uygulamaların filigranı olan video kullanma (özgün olmayan içerik cezası).
+- **Türkiye:** 1 Ağustos 2026'dan beri sponsorlu paylaşımlarda "reklam / iş birliği / sponsorlu içerik" ibaresi zorunlu. Sosyal medya
+  gelirleri için GVK 20/B istisnası: gelir bu iş için açılan banka hesabına gelir, banka %15 stopaj keser (ayrıntı için mali müşavir).
+
+Kaynaklar: support.google.com/youtube (13429240, 72851, 12843009, 12504220, 1311392, 14328491), blog.youtube (10 Ağustos 2026),
+creators.facebook.com (Gifts 2023, Content Monetization, unoriginal content 2025), help.instagram.com/761121959519495, ticaret.gov.tr.
 
 ## Klasörler
 - `bolumler/`: Yayın sırasındaki bölümler. Dosya adı: `YYYY-AA-GG_SSDD_kimlik.py`.

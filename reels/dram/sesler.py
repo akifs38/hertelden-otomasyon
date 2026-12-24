@@ -272,4 +272,21 @@ def efekt(tur):
             faz = 2 * np.pi * np.cumsum(f) / SR
             x += g * z * (np.sin(faz) + .45 * np.sin(2 * faz) + .2 * np.sin(3 * faz))
         return alcak(x, 4200) / (np.abs(x).max() + 1e-9) * .35
+    if tur == 'bardak':     # ince belli çay bardağının tabağa değmesi (Her Gün İlk Kez)
+        u = _e(1.4)
+        x = np.zeros(len(u))
+        for f, g, d in ((2950, 1.0, 5.5), (4180, .55, 7), (5420, .35, 9), (1480, .25, 4)):
+            x += g * np.sin(2 * np.pi * f * u) * np.exp(-u * d)
+        x += .5 * bant(r.normal(0, 1, len(u)), 1500, 7000, 2) * np.exp(-u * 60)
+        return x / (np.abs(x).max() + 1e-9) * .45
+    if tur == 'kalem':      # kâğıda yazan kalem
+        u = _e(1.8)
+        z = np.zeros(len(u))
+        t0 = 0.0
+        while t0 < 1.6:
+            L = .08 + .14 * r.random()
+            z += np.sin(np.pi * np.clip((u - t0) / L, 0, 1)) ** 2 * ((u >= t0) & (u < t0 + L)) * (.5 + .5 * r.random())
+            t0 += L + .03 + .08 * r.random()
+        x = bant(r.normal(0, 1, len(u)), 1800, 6500, 2) * z
+        return x / (np.abs(x).max() + 1e-9) * .30
     raise KeyError(tur)
