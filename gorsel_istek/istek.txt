@@ -1,13 +1,13 @@
-il24_erzincan_3
-Mama Hatun Türbesi
-Tercan Mama Hatun
-Tercan caravanserai
-Erzincan merkez
-Erzincan Ulu Cami
-Erzincan panorama
-Erzincan 1939
-Taş Yolu Kemaliye
-Kemaliye Eğin
-Girlevik
-Erzincan ovası
-Altıntepe
+il24_erzincan_4
+Tercan Mama Hatun Türbesi
+Mama Hatun tomb Tercan
+Mamahatun
+Tercan türbe
+Erzincan downtown
+Erzincan Cumhuriyet Meydanı
+Erzincan railway station
+Erzincan Atatürk Parkı
+Erzincan street
+Erzincan Ulu Camii
+Kemaliye houses
+Eğin Kemaliye Fırat
