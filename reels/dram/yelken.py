@@ -929,7 +929,7 @@ def s7(c, t, d, k):
 
 SAHNELER = [dict(ciz=s0, bas=.05, son=.40), dict(ciz=s1, bas=.20, son=.35, gecis='siyah', gs=.35), dict(ciz=s2, bas=.18, son=.40, gecis='eri', gs=.35),
             dict(ciz=s3, bas=.18, son=.50, gecis='eri', gs=.35), dict(ciz=s4, bas=.10, son=.45), dict(ciz=s5, bas=.45, son=.80, gecis='siyah', gs=.6, altyazi=False),
-            dict(ciz=s6, bas=.20, son=.45, gecis='eri', gs=.5), dict(ciz=s7, bas=.15, son=.20, gecis='eri', gs=.45)]
+            dict(ciz=s6, bas=.20, son=.45, gecis='eri', gs=.5), dict(ciz=s7, bas=.15, son=.20)]
 KUYRUK = 1.6
 MAJOR = (4, 'limana')
 YOGUNLUK = [(0, 0, .55), (0, 'yalnızca', .7), (1, 0, .45), (1, 'Neden', .6), (2, 0, .4), (2, 'Nasılsa', .5), (2, 'Ve', .35), (3, 0, .35), (3, 'Kalktı', .5),
