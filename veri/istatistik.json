@@ -1,5 +1,5 @@
 {
- "cekildi": "2026-12-24 02:27",
+ "cekildi": "2026-12-25 02:12",
  "izlenme_izni": false,
  "bolumler": {
   "il01_adana": {
@@ -211,7 +211,7 @@
   "hik01_kirkmetre1": {
    "yayin": "2026-12-22 16:27",
    "temel": {
-    "likes": 68,
+    "likes": 70,
     "comments": 1
    }
   },
@@ -225,8 +225,29 @@
   "hik01_kirkmetre2": {
    "yayin": "2026-12-23 12:43",
    "temel": {
-    "likes": 32,
+    "likes": 34,
     "comments": 2
+   }
+  },
+  "soz01_yelken": {
+   "yayin": "2026-12-24 09:14",
+   "temel": {
+    "likes": 4,
+    "comments": 1
+   }
+  },
+  "il21_diyarbakir": {
+   "yayin": "2026-12-24 12:01",
+   "temel": {
+    "likes": 6,
+    "comments": 1
+   }
+  },
+  "hik01_kirkmetre3": {
+   "yayin": "2026-12-24 18:01",
+   "temel": {
+    "likes": 24,
+    "comments": 1
    }
   }
  }
