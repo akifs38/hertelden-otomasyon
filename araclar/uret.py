@@ -93,15 +93,20 @@ def uret_belgesel(yol, b, cikti, sahte=False):
 
 def uret_dram(yol, b, cikti, sahte=False):
     """Kısa animasyon hikâyeleri (bicim='dram'): reels/dram altındaki çizim motoru."""
-    os.environ['TTS_HIZ'] = str(b.get('hiz', 1.0))
-    sesler = [ses.sentezle(m, b.get('ses', 'Kore'), b.get('stil', ''), sahte) for m in b['satirlar']]
+    # satir_ses={5: dict(ses='Charon', stil='…', hiz=1.0, sus=.5)}: o satırı başka bir ses/stil/hızla okut
+    ozel = b.get('satir_ses', {})
+    sesler = []
+    for i, m in enumerate(b['satirlar']):
+        o = ozel.get(i, {})
+        os.environ['TTS_HIZ'] = str(o.get('hiz', b.get('hiz', 1.0)))
+        sesler.append(ses.sentezle(m, o.get('ses', b.get('ses', 'Kore')), o.get('stil', b.get('stil', '')), sahte))
     from belgesel import sessizlik_kisalt
     try:
         import skia  # noqa: F401
     except ImportError:  # sunucuda OpenGL kitaplıkları yoksa kur
         subprocess.run('sudo apt-get install -y -qq libegl1 libgl1 libgles2 > /dev/null', shell=True, check=False)
     from dram import motor
-    sesler = [sessizlik_kisalt(x, b.get('sus', .34)) for x in sesler]  # cümle içi uzun duraklar
+    sesler = [sessizlik_kisalt(x, ozel.get(i, {}).get('sus', b.get('sus', .34))) for i, x in enumerate(sesler)]  # cümle içi uzun duraklar
     gecici = os.path.join(KOK, '.gecici', b['kimlik'])
     os.makedirs(cikti, exist_ok=True)
     mp4 = os.path.join(cikti, f"{b['kimlik']}.mp4")

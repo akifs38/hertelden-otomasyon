@@ -237,4 +237,39 @@ def efekt(tur):
             w = np.clip(u - t0, 0, None)
             x += np.sin(2 * np.pi * (2100 + 260 * (k % 3)) * w) * np.exp(-w * 20) * (u >= t0)
         return x * .22
+    if tur == 'gok':        # gök gürültüsü: çatırtı + uzun gümbürtü
+        u = _e(4.5)
+        cat = bant(r.normal(0, 1, len(u)), 900, 6500, 2) * np.exp(-u * 22) * (1 + .8 * np.sin(2 * np.pi * 31 * u))
+        mod = 1 + .7 * np.sin(2 * np.pi * 1.3 * u + .5) * np.sin(2 * np.pi * .55 * u + 1.2)
+        gum = alcak(r.normal(0, 1, len(u)), 150, 3) * np.minimum(1, u / .12) * np.exp(-u * .85) * mod
+        x = .5 * cat / (np.abs(cat).max() + 1e-9) + gum / (np.abs(gum).max() + 1e-9)
+        return x * 1.1
+    if tur == 'dalga':      # kabarıp kırılan dalga
+        u = _e(2.8)
+        z = np.minimum(1, (u / .55) ** 2) * np.exp(-np.clip(u - .55, 0, None) * 1.6)
+        x = bant(r.normal(0, 1, len(u)), 180, 2600, 2) * z + .5 * bant(r.normal(0, 1, len(u)), 2500, 8000, 2) * z * np.exp(-u * .8)
+        return x / (np.abs(x).max() + 1e-9) * .9
+    if tur == 'yelken':     # yelkenin rüzgârla dolması: çırpınma → tok bir "fump"
+        u = _e(1.4)
+        cir = bant(r.normal(0, 1, len(u)), 300, 3000, 2) * (.5 + .5 * np.sign(np.sin(2 * np.pi * (16 * u - 5 * u * u)))) * np.exp(-u * 4) * (u < .45)
+        w = np.clip(u - .42, 0, None)
+        fump = (np.sin(2 * np.pi * (70 * w + 40 / 14 * (1 - np.exp(-14 * w)))) * np.exp(-w * 9) + .6 * bant(r.normal(0, 1, len(u)), 120, 1400, 2) * np.exp(-w * 14)) * (u >= .42)
+        x = .55 * cir / (np.abs(cir).max() + 1e-9) + fump / (np.abs(fump).max() + 1e-9)
+        return x * .9
+    if tur == 'halat':      # halatın ellerden kayması
+        u = _e(.32)
+        x = bant(r.normal(0, 1, len(u)), 700, 4800, 2) * np.sin(np.pi * u / .32) ** 2 * (.7 + .3 * np.sin(2 * np.pi * 55 * u))
+        x += .3 * np.sin(2 * np.pi * (210 + 90 * u) * u) * np.sin(np.pi * u / .32)
+        return x / (np.abs(x).max() + 1e-9) * .6
+    if tur == 'marti':      # uzakta iki martı çığlığı
+        u = _e(1.3)
+        x = np.zeros(len(u))
+        for t0, f0, g in ((.0, 1750, 1.0), (.42, 1600, .8), (.62, 1650, .55)):
+            w = np.clip(u - t0, 0, None)
+            L = .30
+            z = np.sin(np.pi * np.clip(w / L, 0, 1)) ** 1.5 * (w < L)
+            f = f0 * (1 - .32 * w / L) * (1 + .012 * np.sin(2 * np.pi * 28 * w))
+            faz = 2 * np.pi * np.cumsum(f) / SR
+            x += g * z * (np.sin(faz) + .45 * np.sin(2 * faz) + .2 * np.sin(3 * faz))
+        return alcak(x, 4200) / (np.abs(x).max() + 1e-9) * .35
     raise KeyError(tur)

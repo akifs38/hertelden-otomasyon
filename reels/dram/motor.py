@@ -236,7 +236,7 @@ def _surec(b, sesler, gecici):
     dosya = os.path.join(gecici, 'ses.npz')
     np.savez(dosya, **{f's{i}': x for i, x in enumerate(sesler)})
     mod_ad = b.get('cizim_modulu') or b['kimlik'].split('_', 1)[1]
-    ust = f"{b['dizi']} · {b['bolum_no']}/{b['bolum_sayisi']}"
+    ust = b.get('ust') or f"{b['dizi']} · {b['bolum_no']}/{b['bolum_sayisi']}"
     return (mod_ad, list(b['satirlar']), dosya, ust)
 
 
