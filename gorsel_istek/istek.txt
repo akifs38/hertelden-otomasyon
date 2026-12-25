@@ -1,13 +1,12 @@
-il25_erzurum
-Tortum Waterfall
-Tortum Şelalesi
-Tortum Lake
-Oltu stone
-Oltu taşı
-Narman
-Narman peribacaları
-Erzurum winter
-Palandöken
-Çifte Minareli Medrese Erzurum
-Erzurum Castle
-Erzurum
+il25_erzurum_2
+Oltu
+Oltu taşı tespih
+Oltu stone rosary
+Erzurum kar
+Erzurum snow
+Palandöken kayak
+Erzurum Kalesi
+Çifte Minare
+Üç Kümbetler
+Erzurum Lalapaşa
+Tortum
