@@ -21,6 +21,7 @@ SELALE = 'File:Erzurum tortum şelalesi.jpg'
 SELALE2 = 'File:Tortum Waterfall 2.jpg'
 GOL = 'File:Tortum Gölü Erzurum.jpg'
 GOL_KIS = 'File:Tortum Lake Feb.JPG'
+GOL_DELTA = 'File:Şubat Ayında Tortum Gölü ve Karlı Dağlar.jpg'
 VADI = 'File:Tortumtal 02 08 1991 Tortum-See.jpg'
 CIFTE = 'File:Erzurum 12 06 1990 Çifte Minare mit Palandöken Dağları.jpg'
 CIFTE_KAPI = 'File:Erzurum, Çifte Minare Medresesi (13. Jhdt.) (40381779271).jpg'
@@ -73,8 +74,9 @@ BOLUM = dict(
         Vurus('Üç. Yirmi dört yıl önce bugün Erzurum’da termometre eksi otuz yedi virgül iki dereceye indi. '
               'Bu, şehrin soğuk rekoru!',
               baslik='Rekor soğuk',
-              gorsel=[Foto(GAR, odak=(0.5, 0.45), zoom=(1.0, 1.12)),
-                      Foto(KAMPUS, odak=(0.3, 0.45), zoom=(1.0, 1.12), kel='termometre'),
+              gorsel=[Konum('Erzurum', 39.9043, 41.2679),
+                      Foto(GAR, odak=(0.5, 0.45), zoom=(1.0, 1.12), kel='termometre'),
+                      Foto(KAMPUS, odak=(0.3, 0.45), zoom=(1.0, 1.12), kel='virgül'),
                       Foto(GOL_KIS, odak=(0.5, 0.35), zoom=(1.0, 1.12), kel='şehrin')],
               sayi=Sayi(yazi='-37,2 °C', etiket='28 Aralık 2002', kel='eksi')),
         Vurus('Ama asıl sürpriz sonda. Dört. Erzurum’un eski adı Theodosiopolis’ti. Türkler ona Erzen dedi. '
@@ -90,7 +92,7 @@ BOLUM = dict(
               baslik='Heyelandan doğan şelale',
               gorsel=[Foto(VADI, odak=(0.4, 0.45), zoom=(1.0, 1.12)),
                       Foto(GOL, odak=(0.5, 0.65), zoom=(1.1, 1.2), kel='Gölü'),
-                      Konum('Tortum Şelalesi', 40.6600, 41.6630, kel='Taşan'),
+                      Foto(GOL_DELTA, odak=(0.55, 0.5), zoom=(1.0, 1.12), kel='Taşan'),
                       Foto(SELALE2, odak=(0.45, 0.35), zoom=(1.0, 1.12), kel='kırk'),
                       Foto(SELALE, odak=(0.45, 0.3), zoom=(1.15, 1.28), kel='Şelalesi')],
               sayi=Sayi(48, 'metreden dökülüyor', kel='kırk', sonek=' m')),
