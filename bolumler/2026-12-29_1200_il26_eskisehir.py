@@ -20,10 +20,8 @@ from belgesel import *
 #   UNESCO 2023); TRT Haber 22.9.2023 (Riyad'daki 45. oturumda "Anadolu'nun Orta Çağ Dönemi Ahşap Direkli ve Kirişli
 #   Camileri" adıyla beş cami: Sivrihisar, Afyon Ulu Cami, Ahi Şerafettin, Eşrefoğlu, Mahmut Bey).
 HOCA_AK = 'File:Turkey-1424 (2215838801) (2).jpg'
-HOCA_AK2 = 'File:The statue of Nasreddin 1.jpg'
 HOCA_TABELA = 'File:The statue of Nasreddin and Akşehir city sign.jpg'
 HOCA_ES = 'File:Nasreddin Hodja 02.jpg'
-HOCA_ES2 = 'File:Nasreddin Hodja 01.jpg'
 PORSUK = 'File:Eskişehir Porsuk Çayı.jpg'
 ADALAR = 'File:Eskişehir, Adalar nehri edited.jpg'
 ODUN = 'File:Odunpazarı, Eskişehir, Turkey 12.jpg'
@@ -37,6 +35,7 @@ DEVRIM = 'File:Devrim car in Eskişehir.jpg'
 DEVRIM_ON = 'File:Odunpazarı, Eskişehir, Turkey 15.jpg'
 CAMI_IC = 'File:Sivrihisar Ulu Camii 2047.jpg'
 CAMI_DIS = 'File:Sivrihisar Ulu Camii 2041.jpg'
+CAMI_DIREK = 'File:Sivrihisar Ulu Camii 1148.jpg'
 
 BOLUM = dict(
     kimlik='il26_eskisehir',
@@ -52,9 +51,9 @@ BOLUM = dict(
     sonraki=('27', 'Gaziantep'),
     vuruslar=[
         Vurus('Nasreddin Hoca’yı herkes Akşehirli bilir. Peki nerede doğdu? Cevabı videonun sonunda.',
-              kanca=['NASREDDİN HOCA', '*AKŞEHİRLİ Mİ?*'],
+              kanca=['NASREDDİN HOCA', '*AKŞEHİRLİ Mİ?*'], kanca_y=1150,
               gorsel=[Foto(HOCA_AK, odak=(0.5, 0.3), zoom=(1.0, 1.12)),
-                      Foto(HOCA_AK2, odak=(0.5, 0.3), zoom=(1.05, 1.18), kel='Peki')]),
+                      Foto(HOCA_AK, odak=(0.5, 0.28), zoom=(1.3, 1.42), kel='Peki')]),
         Vurus('Plaka yirmi altı: Eskişehir. İşte bilmediğin beş şey.',
               harita=True,
               gorsel=[Foto(PORSUK, odak=(0.45, 0.5), zoom=(1.0, 1.1), kel='İşte')]),
@@ -87,13 +86,13 @@ BOLUM = dict(
               gorsel=[Foto(ADALAR, odak=(0.5, 0.4), zoom=(1.0, 1.12)),
                       Konum('Sivrihisar', 39.4508, 31.5378, kel='Sivrihisar'),
                       Foto(CAMI_IC, odak=(0.5, 0.5), zoom=(1.0, 1.12), kel='altmış'),
-                      Foto(CAMI_DIS, odak=(0.45, 0.55), zoom=(1.0, 1.1), kel='UNESCO')],
+                      Foto(CAMI_DIREK, odak=(0.6, 0.45), zoom=(1.0, 1.12), kel='UNESCO')],
               sayi=Sayi(67, 'ahşap direk', kel='altmış')),
         Vurus('Ve beş. Kültür Bakanlığı’na göre Nasreddin Hoca, Sivrihisar’ın Hortu köyünde doğdu, '
               'Akşehir’e sonra yerleşti. Köyün bugünkü adı: Nasrettinhoca!',
               baslik='Hoca’nın doğduğu yer',
-              gorsel=[Foto(HOCA_ES2, odak=(0.55, 0.4), zoom=(1.0, 1.12)),
-                      Foto(HOCA_ES, odak=(0.5, 0.35), zoom=(1.0, 1.12), kel='Hortu'),
+              gorsel=[Foto(HOCA_ES, odak=(0.5, 0.4), zoom=(1.0, 1.12)),
+                      Foto(CAMI_DIS, odak=(0.45, 0.55), zoom=(1.0, 1.1), kel='Sivrihisar’ın'),
                       Foto(HOCA_TABELA, odak=(0.5, 0.5), zoom=(1.0, 1.1), kel='Akşehir’e'),
                       Foto(HOCA_ES, odak=(0.5, 0.22), zoom=(1.25, 1.38), kel='Köyün')],
               sayi=Sayi(yazi='1208', etiket='Hortu, Sivrihisar', kel='Hortu')),
