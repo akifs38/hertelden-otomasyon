@@ -1,5 +1,5 @@
 {
- "cekildi": "2026-12-26 02:10",
+ "cekildi": "2026-12-27 01:20",
  "izlenme_izni": false,
  "bolumler": {
   "il01_adana": {
@@ -260,7 +260,21 @@
   "hik02_hergun1": {
    "yayin": "2026-12-25 19:00",
    "temel": {
-    "likes": 4,
+    "likes": 6,
+    "comments": 1
+   }
+  },
+  "il23_elazig": {
+   "yayin": "2026-12-26 12:01",
+   "temel": {
+    "likes": 21,
+    "comments": 1
+   }
+  },
+  "hik02_hergun2": {
+   "yayin": "2026-12-26 18:18",
+   "temel": {
+    "likes": 6,
     "comments": 1
    }
   }
