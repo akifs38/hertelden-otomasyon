@@ -1,12 +1,11 @@
-il26_eskisehir_2
-Nasreddin Hoca
-Nasreddin Hodja statue
-Sivrihisar Ulu Camii
-Sivrihisar Grand Mosque
-Meerschaum
-Meerschaum pipe
-Devrim car
-Midas Monument
-Midas City Yazılıkaya
-Odunpazarı
-Sivrihisar
+il26_eskisehir_3
+Devrim automobile
+Devrim Eskişehir
+Midas Monument Eskişehir
+Midas Şehri
+Yazılıkaya Han
+Nasreddin Hoca heykeli
+Sivrihisar Eskişehir
+Odunpazarı Eskişehir
+Lületaşı pipo
+Eskişehir Odunpazarı Modern Museum
