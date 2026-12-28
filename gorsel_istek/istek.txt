@@ -1,13 +1,6 @@
-il28_giresun
-Giresun Adası
-Giresun Island
+il28_giresun_2
 Giresun
 Şebinkarahisar
-Şebinkarahisar Kalesi
-Giresun fındık
-Hazelnuts tree
-Cherries tree
+Hazelnuts
+Cherries
 Giresun Kalesi
-Argonauts
-Giresun aerial
-Kiraz
