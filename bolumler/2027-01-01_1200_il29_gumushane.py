@@ -55,7 +55,7 @@ BOLUM = dict(
     vuruslar=[
         Vurus('Gümüşhane’de bir tarladan çıkan tanrıça, bugün Londra’da. Nasıl mı? Cevabı videonun sonunda.',
               kanca=['TARLADAN ÇIKTI', '*LONDRA’DA!*'], kanca_y=1330,
-              gorsel=[Foto(AFRODIT, odak=(0.5, 0.36), zoom=(1.0, 1.12)),
+              gorsel=[Foto(AFRODIT, odak=(0.5, 0.58), zoom=(1.2, 1.3)),
                       Foto(SATALA_KEMERLER, odak=(0.3, 0.55), zoom=(1.0, 1.1), kel='Nasıl')]),
         Vurus('Plaka yirmi dokuz: Gümüşhane. İşte bilmediğin beş şey.',
               harita=True,
