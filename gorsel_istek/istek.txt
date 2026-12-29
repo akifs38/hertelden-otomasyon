@@ -1,13 +1,11 @@
-il29_gumushane
-Satala Aphrodite
-Gümüşhane
-Karaca Cave
-Zigana Tunnel
-Satala
-Kelkit
+il29_gumushane_2
+Karaca Mağarası
+Zigana Tüneli
 Torul
-Pestil
-Köme
-Gümüşhane Süleymaniye
-Tomara waterfall
-Zigana
+Kelkit
+Anahita British Museum
+pestil
+köme
+Eski Gümüşhane
+Süleymaniye Gümüşhane
+Akçe Süleyman
