@@ -1,5 +1,5 @@
 {
- "cekildi": "2026-12-28 01:37",
+ "cekildi": "2026-12-29 05:04",
  "izlenme_izni": false,
  "bolumler": {
   "il01_adana": {
@@ -246,14 +246,14 @@
   "hik01_kirkmetre3": {
    "yayin": "2026-12-24 18:01",
    "temel": {
-    "likes": 24,
+    "likes": 25,
     "comments": 1
    }
   },
   "il22_edirne": {
    "yayin": "2026-12-25 12:01",
    "temel": {
-    "likes": 2,
+    "likes": 3,
     "comments": 1
    }
   },
@@ -287,6 +287,13 @@
   },
   "hik02_hergun3": {
    "yayin": "2026-12-27 18:40",
+   "temel": {
+    "likes": 0,
+    "comments": 1
+   }
+  },
+  "il25_erzurum": {
+   "yayin": "2026-12-28 12:01",
    "temel": {
     "likes": 0,
     "comments": 1
