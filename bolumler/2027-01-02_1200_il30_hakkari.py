@@ -21,7 +21,7 @@ STEL_KANCA = 'File:Stele hakkari, 1500 ac ca., figura di guerriero con copricapo
 STEL_BAHCE = 'File:Van Museum from Hakkâri 3961.jpg'
 STEL_SAPKA = 'File:Stele hakkari, 1500 ac ca., figura di guerriero con cappello, cinturone, pugnale, lancia, bastone, ascia, bastone ricurvo, lingotto, bambino e anumali 01.jpg'
 STEL_CADIR = 'File:Stele hakkari, 1500 ac ca., figura di guerriero con copricapo, cinturone, pugnale, lancia, accetta, lingotto, tenda, figurette umane e capra di montagna.jpg'
-STEL_HANCER = 'File:Stele hakkari, 1500 ac ca., figura di guerriero con copricapo tipo keffiyah, cinturone, pugnale, lancia, lingotti, coltello a serramanico 02 perizoma.jpg'
+STEL_KADIN = 'File:Stele hakkari, 1500 ac ca., figura di donna 00.jpg'
 LALE_DIKEY = 'File:Corona imperial (Fritillaria imperialis), Jardín Botánico, Múnich, Alemania 2012-04-21, DD 01.JPG'
 LALE_KAYA = 'File:.Fritillaria imperialis.jpg'
 LALE_TEK = 'File:Fritillaria imperialis-0418.jpg'
@@ -92,7 +92,7 @@ BOLUM = dict(
               gorsel=[Konum('Hakkari Kalesi', 37.5745, 43.7405),
                       Foto(STEL_CADIR, odak=(0.5, 0.35), zoom=(1.0, 1.08), kel='on'),
                       Foto(STEL_SAPKA, odak=(0.5, 0.35), zoom=(1.0, 1.08), kel='savaşçı'),
-                      Foto(STEL_HANCER, odak=(0.5, 0.5), zoom=(1.0, 1.1), kel='Anadolu’da')],
+                      Foto(STEL_KADIN, odak=(0.5, 0.35), zoom=(1.0, 1.08), kel='Anadolu’da')],
               sayi=Sayi(yazi='3.000 YIL', etiket='Anadolu’da benzeri görülmemişti', kel='Uzmanlara')),
         Vurus('Hakkarili bir arkadaşına gönder, bakalım biliyor mu? Yarın plaka otuz bir: Hatay.',
               kapanis=True,
