@@ -162,6 +162,17 @@ doğaüstü çoğunlukla aşkın içinde (vampir, kurt adam), bilim kurgu için 
 (Berger & Milkman) saf hüzün paylaşmayı azaltır; merak, hayranlık ve gerilim artırır. Kural: **hüzünle aç, sırla merak uyandır,
 ters köşe ve içi ısıtan bir sonla bitir.** Sıra: duygusal dram + ters köşe > aşk > (aşkın içinde) doğaüstü > bilim kurgu.
 
+## Uzun yatay YouTube videoları ("uzun" biçimi, 1 Ocak 2027'den itibaren)
+Yalnızca YouTube için, 1920x1080, 7–10 dakika. **Instagram sırasına girmez** (dosyalar `bolumler/` dışında). İlk video: `reels/uzun/uz01_hizir.py`
+(Hz. Musa ile Hızır). Amaç: Shorts akışındaki süre YouTube'un izlenme saati şartına sayılmıyor, uzun videonunki sayılıyor.
+- `reels/uzun/uzNN_<ad>.py`: metin (`satirlar`), bölüm başlıkları, açıklama ({bolumler} yerine zaman damgaları yazılır), YouTube etiketleri.
+- `reels/dram/yatay.py`: motor (uzun paragrafta kelime eşleme, altyazı + konuşan etiketi, müzik, kapak). `reels/dram/kissa_sanat.py`: yeniden
+  kullanılabilir çizimler (gök, deniz, gemi, şehir, duvar, sandık, harita…). `reels/dram/hizir.py`: bu videonun sahneleri.
+- Push edince "Önizleme" videoyu üretir (~35 dk) ve `onizleme-<kimlik>` Release'ine koyar. Çizim değişince dosyadaki `cizim` numarasını artır.
+- **Yükleme:** `komut/youtube.txt` içine `uzun <kimlik> <not>` yaz, commit mesajına `[youtube-yukle]` ekle. Kapak da yüklenir; aynı video iki kez yüklenmez.
+- **Dini kıssa kuralları:** Peygamberler (ve Hızır) hiçbir karede gösterilmez, gölge olarak bile; bindikleri gemide insan figürü de olmaz.
+  Kur'an'da geçen ile hadis/rivayet ayrı söylenir. Kaynaklar açıklamaya yazılır. Meal metni aynen kopyalanmaz.
+
 ## Para kazanma (Aralık 2026 araştırması)
 Kısaca: Bu boyutta platformdan doğrudan gelir yok; önce takipçi ve izlenme. En yakın kapılar YouTube'un hayran desteği katmanı ve Instagram Hediyeler.
 
