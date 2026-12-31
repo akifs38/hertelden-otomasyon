@@ -87,6 +87,45 @@ def yukle(kimlik, bas):
         return r.json()
 
 
+def uzun_istegi():
+    """komut/youtube.txt "uzun <kimlik> [not]" ise ve bu çalışma o dosyanın push'undan geldiyse kimliği döner."""
+    yol = os.path.join(KOK, 'komut', 'youtube.txt')
+    if os.environ.get('GITHUB_EVENT_NAME') != 'push' or not os.path.exists(yol):
+        return None
+    p = open(yol, encoding='utf-8').read().split()
+    return p[1] if len(p) > 1 and p[0] == 'uzun' else None
+
+
+def uzun_yukle(kimlik, bas):
+    """Yatay uzun video: Release'teki mp4 + kapak (.jpg) + bilgi (.json). Dönen: YouTube yanıtı"""
+    with tempfile.TemporaryDirectory() as d:
+        gh('release', 'download', f'onizleme-{kimlik}', '-D', d, check=False)
+        mp4, bilgi, kapak = (os.path.join(d, kimlik + u) for u in ('.mp4', '.json', '.jpg'))
+        if not (os.path.exists(mp4) and os.path.exists(bilgi)):
+            raise RuntimeError(f'{kimlik}: video Release’te bulunamadı')
+        b = json.load(open(bilgi, encoding='utf-8'))
+        y = b.get('youtube', {})
+        temiz = lambda s: s.replace('<', '').replace('>', '')
+        v = {'snippet': {'title': temiz(b['baslik'])[:100], 'description': temiz(b['aciklama'])[:4900], 'tags': y.get('etiketler', [])[:15],
+                         'categoryId': y.get('kategori', '27'), 'defaultLanguage': 'tr', 'defaultAudioLanguage': 'tr'},
+             'status': {'privacyStatus': 'public', 'selfDeclaredMadeForKids': False, 'embeddable': True}}
+        r = requests.post(YUKLE, params={'uploadType': 'resumable', 'part': 'snippet,status'}, json=v, timeout=60,
+                          headers={**bas, 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': str(os.path.getsize(mp4))})
+        if r.status_code != 200:
+            raise RuntimeError('Yükleme başlatılamadı: ' + hata(r))
+        with open(mp4, 'rb') as f:
+            r = requests.put(r.headers['Location'], data=f, headers={**bas, 'Content-Type': 'video/mp4'}, timeout=1500)
+        if r.status_code not in (200, 201):
+            raise RuntimeError('Yükleme tamamlanamadı: ' + hata(r))
+        yanit = r.json()
+        if os.path.exists(kapak):
+            with open(kapak, 'rb') as f:
+                r = requests.post('https://www.googleapis.com/upload/youtube/v3/thumbnails/set', params={'videoId': yanit['id']}, data=f,
+                                  headers={**bas, 'Content-Type': 'image/jpeg'}, timeout=120)
+            print('Kapak yüklendi.' if r.status_code == 200 else '::warning title=YouTube::Kapak yüklenemedi: ' + hata(r))
+        return yanit
+
+
 def main():
     eksik = [k for k in ('YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN') if not os.environ.get(k)]
     if eksik:
@@ -95,6 +134,21 @@ def main():
     bas = erisim()
     kanal(bas)
     kayit = json.load(open(KAYIT, encoding='utf-8')) if os.path.exists(KAYIT) else {}
+    uzun = uzun_istegi()
+    if uzun:
+        if uzun in kayit:
+            print(f'{uzun} zaten yüklü: {kayit[uzun]}')
+            return
+        if os.environ.get('KURU') == '1':
+            print(f'KURU ÇALIŞMA: {uzun} yüklenmedi.')
+            return
+        y = uzun_yukle(uzun, bas)
+        durum = y.get('status', {}).get('privacyStatus')
+        print(f"::notice title=YouTube::Uzun video yüklendi: https://youtu.be/{y['id']} ({durum})")
+        kayit[uzun] = {'video': y['id'], 'yayin': datetime.now(TZ).strftime('%Y-%m-%d %H:%M'), 'durum': durum, 'uzun': True}
+        with open(KAYIT, 'w', encoding='utf-8') as f:
+            json.dump(kayit, f, ensure_ascii=False, indent=2)
+        return
     sira = sorted((v['yayin'], k) for k, v in yayinlananlar().items() if v.get('medya') and v.get('yayin', '') >= BASLANGIC and k not in kayit)
     print('Yüklenecek: ' + (', '.join(k for _, k in sira) or 'yok'))
     if os.environ.get('KURU') == '1':

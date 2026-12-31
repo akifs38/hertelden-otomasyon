@@ -2,13 +2,26 @@
 Kullanım: python araclar/degisen.py [bolumler/belirli.py]   →  GITHUB_OUTPUT: dosyalar=<boşlukla ayrılmış liste>
 """
 import sys
-from ortak import bekleyenler, cikti_yaz, release_surum, surum
+import glob, json, os
+from ortak import KOK, bekleyenler, bolum_bilgi, cikti_yaz, release_surum, surum
+
+
+def uzunlar():
+    """reels/uzun/ altındaki yatay YouTube videoları (Instagram sırasına girmez); YouTube'a yüklenmiş olanlar atlanır."""
+    kayit = os.path.join(KOK, 'veri', 'youtube.json')
+    yuklu = json.load(open(kayit, encoding='utf-8')) if os.path.exists(kayit) else {}
+    out = []
+    for yol in sorted(glob.glob(os.path.join(KOK, 'reels', 'uzun', 'uz*.py'))):
+        b = bolum_bilgi(yol)
+        if b and b[0] not in yuklu:
+            out.append((b[1], os.path.relpath(yol, KOK), b[0]))
+    return out
 
 
 def main():
     belirli = sys.argv[1].strip() if len(sys.argv) > 1 else ''
     liste = []
-    for _, yol, kimlik in bekleyenler():
+    for _, yol, kimlik in bekleyenler() + uzunlar():
         if belirli and yol != belirli:
             continue
         s, r = surum(yol), release_surum(kimlik)
