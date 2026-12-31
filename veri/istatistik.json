@@ -1,5 +1,5 @@
 {
- "cekildi": "2026-12-31 02:56",
+ "cekildi": "2027-01-01 02:51",
  "izlenme_izni": false,
  "bolumler": {
   "il01_adana": {
@@ -303,6 +303,13 @@
    "yayin": "2026-12-29 12:01",
    "temel": {
     "likes": 2,
+    "comments": 1
+   }
+  },
+  "il27_gaziantep": {
+   "yayin": "2026-12-31 12:02",
+   "temel": {
+    "likes": 11,
     "comments": 1
    }
   }
