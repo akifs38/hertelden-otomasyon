@@ -1281,7 +1281,7 @@ def s7(c, t, d, k):
         ('Musa verdiği', ck_ufuk(AKSAM, ('#7A5A70', '#1A2444'), (960, 600))),
     ])
     a = k('Musa verdiği')
-    haklar(c, 3 if t < k('Unuttum') else 2, cl((t - a) / .6), max(0, t - k('Unuttum')))
+    haklar(c, 3 if t < k('Unuttum') else 2, cl((t - a) / .6), t - k('Unuttum') if t >= k('Unuttum') else 9)
 
 
 def s8(c, t, d, k):
@@ -1293,7 +1293,7 @@ def s8(c, t, d, k):
         ('Musa bu kez', ck_ufuk(GECE, ('#2C4680', '#070F2A'), (1430, 300))),
     ])
     a, b = k('Musa bu kez'), k('Bundan')
-    haklar(c, 2 if t < b else 1, cl((t - a) / .6), max(0, t - b))
+    haklar(c, 2 if t < b else 1, cl((t - a) / .6), t - b if t >= b else 9)
 
 
 def s9(c, t, d, k):
@@ -1310,7 +1310,7 @@ def s9(c, t, d, k):
         ('İşte', ck_yol_ayrimi()),
     ])
     a, z = k('Bu üçüncüydü'), k('İşte')
-    haklar(c, 0 if t > a + .5 else 1, cl((t - a) / .4) * (1 - cl((t - z) / .5)), max(0, t - a - .5))
+    haklar(c, 0 if t > a + .5 else 1, cl((t - a) / .4) * (1 - cl((t - z) / .5)), t - a - .5 if t > a + .5 else 9)
 
 
 def s10(c, t, d, k):
