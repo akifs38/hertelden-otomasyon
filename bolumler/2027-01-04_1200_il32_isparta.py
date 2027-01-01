@@ -1,4 +1,5 @@
 from belgesel import *
+# Not: harita vuruşunun ilk TTS sesi 50 sn'lik bozuk çıktı; önbellekten silinip yeniden üretildi.
 
 # Fotoğraflar: Wikimedia Commons (lisans ve yazar açıklamaya otomatik eklenir)
 # Kaynaklar: Gül yağı: TÜRKPATENT "Başarı Hikâyeleri: Isparta Gül Yağı" (Ocak 2023; "Yaklaşık 3-4 ton taze gül çiçeğinden
