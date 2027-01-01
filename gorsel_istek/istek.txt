@@ -1,13 +1,13 @@
-il32_isparta
-Isparta rose
-Isparta gül
-Rosa damascena Isparta
-Eğirdir
-Eğirdir Gölü
-Yeşilada Eğirdir
-Kuyucak lavanta
-Isparta lavender
-Isparta apple
-Isparta
-Isparta halı
-Davraz
+il32_isparta_2
+Isparta rose harvest
+Egirdir
+Lake Egirdir
+Egirdir Yesilada
+Eğirdir lake
+Can Adası Eğirdir
+Kuyucak Isparta
+lavender field Turkey
+Isparta elma
+apple orchard Egirdir
+Gülbirlik
+rose oil Turkey
