@@ -1,7 +1,7 @@
-il32_isparta_8
-Isparta apple
-Isparta apple
-Eğirdir apple
-apple orchard
-Isparta rose
-Isparta rose
+il32_isparta_9
+Isparta elması
+elma hasadı
+apples on tree
+Eğirdir elma bahçesi
+Malus domestica Turkey
+apple orchard Turkey
