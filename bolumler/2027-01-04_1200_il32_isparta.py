@@ -1,5 +1,6 @@
 from belgesel import *
 # Not: harita cümlesi noktayla bitince TTS iki kez 45-50 sn'lik bozuk ses üretti; cümle ünlemle bitiriliyor.
+# Süre 62,1 sn çıktı; 2. bilgideki coğrafi işaret cümlesi çıkarıldı (açıklamada duruyor).
 
 # Fotoğraflar: Wikimedia Commons (lisans ve yazar açıklamaya otomatik eklenir)
 # Kaynaklar: Gül yağı: TÜRKPATENT "Başarı Hikâyeleri: Isparta Gül Yağı" (Ocak 2023; "Yaklaşık 3-4 ton taze gül çiçeğinden
@@ -29,7 +30,6 @@ GOL_HAVA = 'File:Yedi Renkli Göl – Eğirdir.jpg'
 GOL_DAG = 'File:Panoramic view of Eğirdir and Lake Eğirdir from Akpınar, March 2024 08.jpg'
 GOL_AKSAM = 'File:Lake Eğirdir waterfront in Eğirdir, March 2024 04.jpg'
 ADALAR = 'File:Lake Egirdir.jpg'
-GOL_GUNEY = 'File:Southern end of Lake Eğirdir from Akpınar, March 2024 03.jpg'
 ELMA1 = 'File:Apples.jpg'
 ELMA2 = 'File:Apples in basket 2018 G2.jpg'
 LAVANTA = 'File:Isparta Kuyucak Köyü Lavanta Bahçeleri.jpg'
@@ -65,12 +65,10 @@ BOLUM = dict(
                       Foto(GOL_DAG, odak=(0.6, 0.55), zoom=(1.0, 1.1), kel='ikinci'),
                       Foto(GOL_AKSAM, odak=(0.45, 0.5), zoom=(1.0, 1.1), kel='Rengi')],
               sayi=Sayi(yazi='2. BÜYÜK', etiket='tatlı su gölü', kel='ikinci')),
-        Vurus('İki. Türkiye’de yetişen her dört elmadan biri Isparta’dan çıkıyor. '
-              'Isparta elması coğrafi işaretle tescilli.',
+        Vurus('İki. Türkiye’de yetişen her dört elmadan biri Isparta’dan çıkıyor.',
               baslik='Her dört elmadan biri',
               gorsel=[Foto(ELMA1, odak=(0.5, 0.45), zoom=(1.0, 1.1)),
-                      Foto(ELMA2, odak=(0.5, 0.5), zoom=(1.0, 1.1), kel='Isparta’dan'),
-                      Foto(GOL_GUNEY, odak=(0.5, 0.55), zoom=(1.0, 1.1), kel='coğrafi')],
+                      Foto(ELMA2, odak=(0.5, 0.5), zoom=(1.0, 1.1), kel='Isparta’dan')],
               sayi=Sayi(25, 'Türkiye elmasının (TÜİK 2022)', kel='dört', onek='%')),
         Vurus('Üç. Türkiye’de lavanta tarımı ilk kez Kuyucak köyünde başladı. '
               'İki yüz elli kişilik köye bir yazda yedi yüz elli bin kişi geldi.',
