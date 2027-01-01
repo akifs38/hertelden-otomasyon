@@ -1,5 +1,5 @@
 from belgesel import *
-# Not: harita vuruşunun ilk TTS sesi 50 sn'lik bozuk çıktı; önbellekten silinip yeniden üretildi.
+# Not: harita cümlesi noktayla bitince TTS iki kez 45-50 sn'lik bozuk ses üretti; cümle ünlemle bitiriliyor.
 
 # Fotoğraflar: Wikimedia Commons (lisans ve yazar açıklamaya otomatik eklenir)
 # Kaynaklar: Gül yağı: TÜRKPATENT "Başarı Hikâyeleri: Isparta Gül Yağı" (Ocak 2023; "Yaklaşık 3-4 ton taze gül çiçeğinden
@@ -55,7 +55,7 @@ BOLUM = dict(
               kanca=['4 TON ÇİÇEK', '*1 KİLO?*'],
               gorsel=[Foto(YAPRAK, odak=(0.5, 0.5), zoom=(1.0, 1.08)),
                       Foto(GUL, odak=(0.55, 0.62), zoom=(1.0, 1.08), kel='Nedir')]),
-        Vurus('Plaka otuz iki: Isparta. İşte bilmediğin beş şey.',
+        Vurus('Plaka otuz iki: Isparta. İşte bilmediğin beş şey!',
               harita=True,
               gorsel=[Foto(SEHIR, odak=(0.5, 0.55), zoom=(1.0, 1.1), kel='İşte')]),
         Vurus('Bir. Eğirdir Gölü, Türkiye’nin ikinci büyük tatlı su gölü. '
