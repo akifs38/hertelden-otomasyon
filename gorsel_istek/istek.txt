@@ -1,7 +1,7 @@
-il32_isparta_9
-Isparta elması
-elma hasadı
-apples on tree
-Eğirdir elma bahçesi
-Malus domestica Turkey
-apple orchard Turkey
+il32_isparta_10
+apples
+red apples
+Isparta carpet
+elmalar
+apple
+Isparta apples
