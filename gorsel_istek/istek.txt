@@ -1,6 +1,7 @@
-il32_isparta_7
-elma
-apple tree fruit
-Keçiborlu
-rose petals
-Eğirdir
+il32_isparta_8
+Isparta apple
+Isparta apple
+Eğirdir apple
+apple orchard
+Isparta rose
+Isparta rose
