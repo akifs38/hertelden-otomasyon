@@ -1,5 +1,5 @@
 {
- "cekildi": "2027-01-01 02:51",
+ "cekildi": "2027-01-02 03:01",
  "izlenme_izni": false,
  "bolumler": {
   "il01_adana": {
@@ -162,7 +162,7 @@
   "il13_bitlis": {
    "yayin": "2026-12-17 18:01",
    "temel": {
-    "likes": 14,
+    "likes": 13,
     "comments": 1
    }
   },
@@ -310,6 +310,13 @@
    "yayin": "2026-12-31 12:02",
    "temel": {
     "likes": 11,
+    "comments": 1
+   }
+  },
+  "il28_giresun": {
+   "yayin": "2027-01-01 12:00",
+   "temel": {
+    "likes": 2,
     "comments": 1
    }
   }
