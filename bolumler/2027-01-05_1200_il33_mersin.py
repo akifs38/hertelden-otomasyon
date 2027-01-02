@@ -52,7 +52,7 @@ BOLUM = dict(
     sonraki=('34', 'İstanbul'),
     vuruslar=[
         Vurus('Cennetle cehennem arasında yalnızca yetmiş beş metre var! Cevabı videonun sonunda.',
-              kanca=['CENNETLE CEHENNEM', '*75 METRE!*'], kanca_y=1300,
+              kanca=['CENNETLE CEHENNEM', '*75 METRE!*'], kanca_y=640,
               gorsel=[Foto(CENNET_IC, odak=(0.47, 0.45), zoom=(1.0, 1.08)),
                       Foto(CEHENNEM, odak=(0.5, 0.42), zoom=(1.0, 1.08), kel='yetmiş')]),
         Vurus('Plaka otuz üç: Mersin. İşte bilmediğin beş şey.',
@@ -65,7 +65,7 @@ BOLUM = dict(
                       Konum('Tarsus', 36.9156, 34.8900, kel='Tarsus’ta'),
                       Foto(KAPI, odak=(0.5, 0.55), zoom=(1.0, 1.1), kel='Kapısı'),
                       Foto(KAPI2, odak=(0.5, 0.55), zoom=(1.05, 1.15), kel='yirminci')],
-              sayi=Sayi(yazi='MÖ 41', etiket='Kleopatra Tarsus’ta', kel='Tarsus’ta')),
+              sayi=Sayi(yazi='20. YÜZYIL', etiket='kapıya Kleopatra’nın adı verildi', kel='Kapısı')),
         Vurus('İki. Kızkalesi denizin içinde, bir adada. '
               'Rivayete göre bir kral, kızını yılandan korumak için yaptırdı.',
               baslik='Denizdeki kale',
@@ -82,14 +82,14 @@ BOLUM = dict(
               'Göksu Nehri’nde boğuldu.',
               baslik='Nehirde biten sefer',
               gorsel=[Foto(GOKSU_VADI, odak=(0.5, 0.5), zoom=(1.0, 1.1)),
-                      Foto(ANIT, odak=(0.5, 0.45), zoom=(1.0, 1.1), kel='Alman'),
-                      Konum('Göksu Nehri', 36.3957, 33.8434, kel='Göksu')],
+                      Konum('Göksu Nehri', 36.3957, 33.8434, kel='Haçlı'),
+                      Foto(ANIT, odak=(0.5, 0.45), zoom=(1.0, 1.1), kel='Barbarossa')],
               sayi=Sayi(yazi='1190', etiket='imparator Göksu’da boğuldu', kel='Barbarossa')),
         Vurus('Ve beş. Cevap: Silifke! Cennet Obruğu’na merdivenle iniliyor, dibinde bin beş yüz yıllık kilise var. '
               'Yetmiş beş metre ötedeki Cehennem’e ise inilmiyor. '
               'Rivayete göre Zeus, canavar Tifon’u burada hapsetti.',
               baslik='Cennet ve Cehennem',
-              gorsel=[Foto(CENNET_DIS, odak=(0.5, 0.5), zoom=(1.0, 1.1)),
+              gorsel=[Foto(CENNET_DIS, odak=(0.78, 0.45), zoom=(1.0, 1.1)),
                       Foto(CENNET_IC, odak=(0.47, 0.45), zoom=(1.05, 1.15), kel='dibinde'),
                       Foto(CEHENNEM2, odak=(0.5, 0.5), zoom=(1.0, 1.1), kel='Yetmiş'),
                       Foto(CEHENNEM, odak=(0.5, 0.45), zoom=(1.05, 1.15), kel='Rivayete')],
